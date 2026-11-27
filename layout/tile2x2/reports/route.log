@@ -1,0 +1,49 @@
+reserved pins: 54
+net p1a    2 pins  4.2s
+net p1ab   2 pins  3.4s
+net p1     2 pins  1.6s
+net p1b    2 pins  1.3s
+net p2     3 pins  4.0s
+net p2b    3 pins  2.6s
+net qb     3 pins  2.6s
+net q      4 pins  3.0s
+net clkd   2 pins  0.6s
+net cc     2 pins  0.6s
+net qd     2 pins  0.4s
+net vin    2 pins  4.0s
+net vrp    2 pins  5.0s
+net vrn    2 pins  6.1s
+net ena    2 pins  0.2s
+net rst_n  2 pins  0.2s
+net code0  2 pins  0.3s
+net code1  2 pins  0.3s
+net code2  2 pins  0.3s
+net code3  2 pins  0.3s
+net code4  2 pins  0.3s
+net code5  2 pins  0.2s
+net code6  2 pins  0.3s
+net code7  2 pins  0.3s
+net code8  2 pins  0.4s
+net oe0    2 pins  0.2s
+net code9  2 pins  0.3s
+net oe1    2 pins  0.2s
+net clk    3 pins  4.5s
+net t      3 pins  0.7s
+net g      3 pins  0.7s
+net b      3 pins  0.6s
+net dac    3 pins  0.8s
+net vcm    4 pins  4.0s
+net out    4 pins  6.7s
+net vddl   4 pins  17.1s
+net gnd   28 pins  42.3s
+net vdda  13 pins  20.4s
+pad spacing fix met3 fixed 0 unfixable 0
+pad spacing fix met4 fixed 2 unfixable 0
+min-area met3 lengthened 15 stuck 0
+min-area met4 lengthened 0 stuck 0
+notch fill met1 34 skipped 0
+notch fill met2 0 skipped 0
+notch fill met3 2 skipped 0
+notch fill met4 2 skipped 0
+failures: {}
+wrote /tmp/claude-0/-home-claude/318a3e76-7672-5f8b-ba26-845f3f4acbe9/scratchpad/w3/tt-dsm-adc/layout/tile2x2/tile_ties.gds

@@ -1,0 +1,121 @@
+
+Magic 8.3 revision 704 - Compiled on Wed Nov 18 18:56:07 PST 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime issues [rlim_cur=20000]
+Using NULL graphics device.
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Loading "drc_tile.tcl" from command line.
+Warning: Calma reading is not undoable!  I hope that's OK.
+Library written using GDS-II Release 6.0
+Library name: LIB
+Reading "sky130_fd_sc_hd__buf_2".
+Reading "sky130_fd_sc_hd__conb_1".
+Reading "sky130_fd_sc_hd__or3_2".
+Reading "sky130_fd_sc_hd__o221a_2".
+Reading "sky130_fd_sc_hd__o21bai_2".
+Reading "sky130_fd_sc_hd__o211ai_2".
+Reading "sky130_fd_sc_hd__o22ai_2".
+Reading "sky130_fd_sc_hd__o22a_2".
+Reading "sky130_fd_sc_hd__a221o_2".
+Reading "sky130_fd_sc_hd__nand3b_2".
+Reading "sky130_fd_sc_hd__a21bo_2".
+Reading "sky130_fd_sc_hd__clkbuf_16".
+Reading "sky130_fd_sc_hd__a2bb2o_2".
+Reading "sky130_fd_sc_hd__o2bb2ai_2".
+Reading "sky130_fd_sc_hd__a211o_2".
+Reading "sky130_fd_sc_hd__clkbuf_4".
+Reading "sky130_fd_sc_hd__clkdlybuf4s25_1".
+Reading "sky130_fd_sc_hd__nand3_2".
+Reading "sky130_fd_sc_hd__o21a_2".
+Reading "sky130_fd_sc_hd__a32o_2".
+Reading "sky130_fd_sc_hd__o32a_2".
+Reading "sky130_fd_sc_hd__or4b_2".
+Reading "sky130_fd_sc_hd__clkbuf_8".
+Reading "sky130_fd_sc_hd__nand4_2".
+Reading "sky130_fd_sc_hd__o21ba_2".
+Reading "sky130_fd_sc_hd__a22o_2".
+Reading "sky130_fd_sc_hd__o31ai_2".
+Reading "sky130_fd_sc_hd__a21o_2".
+Reading "sky130_fd_sc_hd__inv_2".
+Reading "sky130_fd_sc_hd__and3b_2".
+Reading "sky130_fd_sc_hd__nand2b_2".
+Reading "sky130_fd_sc_hd__and2b_2".
+Reading "sky130_fd_sc_hd__o21ai_2".
+Reading "sky130_fd_sc_hd__and4_2".
+Reading "sky130_fd_sc_hd__nand2_2".
+Reading "sky130_fd_sc_hd__or2_2".
+Reading "sky130_fd_sc_hd__a31o_2".
+Reading "sky130_fd_sc_hd__xnor2_2".
+Reading "sky130_fd_sc_hd__dlygate4sd3_1".
+Reading "sky130_fd_sc_hd__a21oi_2".
+Reading "sky130_fd_sc_hd__nor2_2".
+Reading "sky130_fd_sc_hd__dfxtp_2".
+Reading "sky130_fd_sc_hd__and3_2".
+Reading "sky130_fd_sc_hd__xor2_2".
+Reading "sky130_fd_sc_hd__and2_2".
+Reading "sky130_fd_sc_hd__fill_2".
+Reading "sky130_fd_sc_hd__fill_1".
+Reading "sky130_fd_sc_hd__tapvpwrvgnd_1".
+Reading "sky130_fd_sc_hd__decap_3".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_5XJSMP".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_BTZ5PE".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_RJ9VG4".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_9BDQA4$1".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_NQQZ82".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_2GJDY8".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_MXRB4E".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_JZRWPF".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_ET2AWD".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_7LT2GF".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_99RJQ2".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_FKTA3B$1".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_QUWD6C".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_P7LTMB".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_P2LHF6".
+Reading "sky130_fd_pr__cap_mim_m3_1_64QFDR".
+Reading "sky130_fd_pr__cap_mim_m3_1_MHCNCU".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_9BDQA4".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_WB2VJZ".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_YJRXUS$1".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_KYRSGX".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_HKK92S".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_2PPV84$1".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_FKTA3B".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_9HGTJJ".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_4L8FHD".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_C8JDP9".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_RQVLVT".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_YJRXUS".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_2PPV84".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_Z77CMW".
+Reading "sky130_fd_pr__cap_mim_m3_1_JS2Y8Z".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_7N2TME".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_8T3SAF".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_5P4MW7".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_XDK3YF".
+Reading "tt_um_cic2_decimator".
+Reading "levelshift".
+Reading "tg_x0p5_mf".
+Reading "vcm_replica".
+Reading "clkgen".
+Reading "comp_compact".
+Reading "cap_array".
+Reading "ota_core".
+Reading "tt_um_alexandercoabad_dsm_adc".
+CIF file read warning: CIF style sky130(): units rescaled by factor of 5 / 1
+DRC style is now "drc(full)"
+Loading DRC CIF style.
+DRC_COUNT: {sky130_fd_sc_hd__fill_1 1} {sky130_fd_sc_hd__o211ai_2 11} {sky130_fd_sc_hd__or3_2 9} {sky130_fd_sc_hd__o31ai_2 10} {sky130_fd_sc_hd__a211o_2 8} {sky130_fd_sc_hd__buf_2 6} {sky130_fd_sc_hd__and4_2 9} {sky130_fd_sc_hd__o32a_2 9} {sky130_fd_sc_hd__o21a_2 8} {sky130_fd_sc_hd__dfxtp_2 22} {sky130_fd_sc_hd__o21ba_2 10} {sky130_fd_sc_hd__conb_1 1} {sky130_fd_sc_hd__o21ai_2 8} {sky130_fd_sc_hd__a2bb2o_2 10} {sky130_fd_sc_hd__a31o_2 8} {sky130_fd_sc_hd__a221o_2 10} {sky130_fd_sc_hd__and2_2 8} {sky130_fd_sc_hd__a21bo_2 10} {sky130_fd_sc_hd__a22o_2 9} {sky130_fd_sc_hd__a21oi_2 8} {sky130_fd_sc_hd__nand3_2 9} {sky130_fd_sc_hd__o221a_2 10} {sky130_fd_sc_hd__nand2b_2 9} {sky130_fd_sc_hd__nand2_2 6} {sky130_fd_sc_hd__clkbuf_16 22} {sky130_fd_sc_hd__and3_2 9} {sky130_fd_sc_hd__o22ai_2 10} {sky130_fd_sc_hd__or4b_2 13} {sky130_fd_sc_hd__xnor2_2 14} {sky130_fd_sc_hd__fill_2 1} {sky130_fd_sc_hd__a21o_2 7} {sky130_fd_sc_hd__clkbuf_8 12} {sky130_fd_sc_hd__and2b_2 9} {sky130_fd_sc_hd__nor2_2 6} {sky130_fd_sc_hd__decap_3 3} {sky130_fd_sc_hd__o2bb2ai_2 13} {sky130_fd_sc_hd__nand4_2 11} {sky130_fd_sc_hd__o22a_2 9} {sky130_fd_sc_hd__or2_2 7} {sky130_fd_sc_hd__nand3b_2 11} {sky130_fd_sc_hd__inv_2 4} {sky130_fd_sc_hd__clkdlybuf4s25_1 9} {sky130_fd_sc_hd__xor2_2 14} {sky130_fd_sc_hd__a32o_2 9} {sky130_fd_sc_hd__clkbuf_4 7} {sky130_fd_sc_hd__and3b_2 11} {sky130_fd_sc_hd__dlygate4sd3_1 8} {sky130_fd_sc_hd__o21bai_2 10}
+No errors found.
