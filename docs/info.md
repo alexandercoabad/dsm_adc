@@ -1,20 +1,11 @@
-<!---
-
-This file is used to generate your project datasheet. Please fill in the information below and delete any unused
-sections.
-
-You can also include images in this folder and reference them in the markdown. Each image must be less than
-512 kb in size, and the combined size of all images must be less than 1 MB.
--->
-
 ## How it works
 
-Explain how your project works
+A first-order, single-bit switched-capacitor delta-sigma modulator (3.3 V, self-biased inverter integrator, StrongARM comparator, 1.024 MHz clock, OSR 128) feeds a 2nd-order CIC decimator (R = 128, 1.8 V) through thick-oxide level shifters. The output is a 10-bit code at 8 kS/s in a 4 kHz band.
 
 ## How to test
 
-Explain how to use your project
+Apply 3.3 V to VAPWR and 1.8 V to VDPWR. Drive ua[4] with a 1.024 MHz, 3.3 V clock, ua[1]/ua[2]/ua[3] with the reference and common-mode voltages, and ua[0] with the input. Read the code on uo_out[7:0] and uio_out[1:0].
 
 ## External hardware
 
-List external hardware used in your project (e.g. PMOD, LED display, etc), if any
+A bench supply or source for each analog pin. (To be updated once the bias-resistor question in docs/TT_PORT_NOTES.md is settled.)

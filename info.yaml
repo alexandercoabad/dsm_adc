@@ -1,28 +1,22 @@
 # Tiny Tapeout project information
 project:
-  title:        ""      # Project title
-  author:       ""      # Your name
-  discord:      ""      # Your discord username, for communication and automatically assigning you a Tapeout role (optional)
-  description:  ""      # One line description of what your project does
-  language:     "Analog" # other examples include Verilog, Amaranth, VHDL, etc
-  clock_hz:     0       # Clock frequency in Hz (or 0 if not applicable)
+  title:        "SD ADC: 1-bit delta-sigma modulator + CIC2 decimator"
+  author:       "Alexander Co Abad"
+  discord:      ""
+  description:  "First-order switched-capacitor delta-sigma modulator (3.3 V) with a 2nd-order CIC decimator (1.8 V), OSR 128, 4 kHz band"
+  language:     "Analog"
+  clock_hz:     0
 
-  # How many tiles your design occupies? A single tile is about 167x108 uM.
-  tiles: "1x2"          # Valid values for analog projects: 1x2, 2x2
+  # The ttsky analog template (ttsky26d) lists only 1x2 and 2x2 as valid. 3x2 is NOT valid there; 2x2 is the largest option (see docs/TT_PORT_NOTES.md).
+  tiles: "2x2"
+  analog_pins: 6
+  uses_vapwr: true
 
-  # How many analog pins does your project use?
-  analog_pins: 2        # Valid values: 0 to 6
-  uses_vapwr: false       # Set to true if your project uses second analog power supply (VAPWR) in addition to 1.8V (VDPWR)
+  top_module:  "tt_um_alexandercoabad_dsm_adc"
 
-  # Your top module name must start with "tt_um_". Make it unique by including your github username:
-  top_module:  "tt_um_example"
-
-  # List your project's source files here. Source files must be in ./src and you must list each source file separately, one per line:
-  source_files:        
+  source_files:
     - "project.v"
 
-# The pinout of your project. Leave unused pins blank. DO NOT delete or add any pins.
-# This section is for the datasheet/website. Use descriptive names (e.g., RX, TX, MOSI, SCL, SEG_A, etc.).
 pinout:
   # Inputs
   ui[0]: ""
@@ -34,19 +28,19 @@ pinout:
   ui[6]: ""
   ui[7]: ""
 
-  # Outputs
-  uo[0]: ""
-  uo[1]: ""
-  uo[2]: ""
-  uo[3]: ""
-  uo[4]: ""
-  uo[5]: ""
-  uo[6]: ""
-  uo[7]: ""
+  # Outputs: decimated 10-bit code at 8 kS/s
+  uo[0]: "code[0]"
+  uo[1]: "code[1]"
+  uo[2]: "code[2]"
+  uo[3]: "code[3]"
+  uo[4]: "code[4]"
+  uo[5]: "code[5]"
+  uo[6]: "code[6]"
+  uo[7]: "code[7]"
 
   # Bidirectional pins
-  uio[0]: ""
-  uio[1]: ""
+  uio[0]: "code[8] (output)"
+  uio[1]: "code[9] (output)"
   uio[2]: ""
   uio[3]: ""
   uio[4]: ""
@@ -54,13 +48,13 @@ pinout:
   uio[6]: ""
   uio[7]: ""
 
-  # Analog pins - make sure to also set "analog_pins" above, else the pins won't be connected
-  ua[0]: ""
-  ua[1]: ""
-  ua[2]: ""
-  ua[3]: ""
-  ua[4]: ""
-  ua[5]: ""
+  # Analog pins
+  ua[0]: "vin: analog input, centred on vcm"
+  ua[1]: "vrp: positive reference"
+  ua[2]: "vrn: negative reference"
+  ua[3]: "vcm: common-mode reference"
+  ua[4]: "clk3v3: 1.024 MHz modulator clock, 3.3 V swing"
+  ua[5]: "probe: integrator output (out)"
 
 # Do not change!
 yaml_version: 6

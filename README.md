@@ -1,36 +1,14 @@
-![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg)
+# SD ADC for Tiny Tapeout: 1-bit delta-sigma modulator (Sky130, 3.3 V) + CIC2 decimator (1.8 V)
 
-# Tiny Tapeout Analog Project Template
+Work in progress. This repository is the Tiny Tapeout packaging of the SMACD 2027 open-source design-contest entry. It is **not yet ready for the Tiny Tapeout GDS action**: the tile top level (`gds/`, `lef/`) is missing; see `docs/TT_PORT_NOTES.md` for what is done, what is blocked and why.
 
-- [Read the documentation for project](docs/info.md)
+| Folder | Content |
+|---|---|
+| `layout/modulator/` | met5-free modulator GDS (DRC/LVS re-checked) and its schematic netlist |
+| `layout/levelshift/` | 3.3 V to 1.8 V level shifter |
+| `layout/decimator/` | hardened CIC2 decimator macro (GDS, LEF, gate netlist) from the Tiny Tapeout flow |
+| `layout/tools/strip_met5.py` | removes met5 and via4 shapes |
+| `reports/` | LVS and DRC logs of the met5-free modulator |
+| `info.yaml`, `src/project.v` | Tiny Tapeout metadata and stub (tile size is an assumption) |
 
-## What is Tiny Tapeout?
-
-Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital designs manufactured on a real chip.
-
-To learn more and get started, visit https://tinytapeout.com.
-
-## Analog projects
-
-For specifications and instructions, see the [analog specs page](https://tinytapeout.com/specs/analog/).
-
-## Enable GitHub actions to build the results page
-
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
-
-## Resources
-
-- [FAQ](https://tinytapeout.com/faq/)
-- [Digital design lessons](https://tinytapeout.com/digital_design/)
-- [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
-- [Join the community](https://tinytapeout.com/discord)
-
-## What next?
-
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
+License: Apache-2.0 (code), see `LICENSE`.
