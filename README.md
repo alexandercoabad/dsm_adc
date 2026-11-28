@@ -1,16 +1,247 @@
-# SD ADC for Tiny Tapeout: 1-bit delta-sigma modulator (Sky130, 3.3 V) + CIC2 decimator (1.8 V)
+# Delta-sigma ADC with CIC decimator on Sky130, built with open tools
 
-Work in progress. This repository is the Tiny Tapeout packaging of the SMACD 2027 open-source design-contest entry. `gds/` and `lef/` now hold the **routed 2x2 tile** (modulator, level shifters and the decimator macro, met3/met4 routing only, no met5, the 12 unused digital outputs tied to VGND), built by `layout/tile2x2/`. Checked locally (28 Nov 2026): KLayout `sky130A_mr` deck 0 items, Magic `drc(full)` no error in the top cell, flat Netgen LVS against the schematic composed from the block netlists "Circuits match uniquely" (5577 devices, 2802 nets, six fault-injected references all detected), pin positions against the template DEF. **Not yet run:** the Tiny Tapeout GDS action and its precheck on this tile, extraction of the tile's parasitics and any post-layout simulation (the 60.2 dB and 56.7 dB figures of the SMACD entry are for the earlier layout). Open items and design risks: `docs/TT_PORT_NOTES.md`.
+Entry to the SMACD 2027 Open-Source Design Challenge. Tiny Tapeout design `tt_um_alexandercoabad_dsm_adc` (2x2 analog tile, 3.3 V, Sky130A).
 
-| Folder | Content |
+> **Status (28 Nov 2026): the submitted design is the routed Tiny Tapeout 2x2 tile** (`gds/tt_um_alexandercoabad_dsm_adc.gds`, 319.24 x 225.76 um): 1st-order switched-capacitor delta-sigma modulator (3.3 V), two 3.3 V to 1.8 V level shifters and the hardened CIC2 decimator macro (1.8 V) in one GDS, routed on met3/met4 only. Nothing here is silicon-proven, and the design is **not** sent to the Tiny Tapeout shuttle of 30 Nov 2026.
+> What is checked on the tile: official Tiny Tapeout precheck (GitHub Actions run #4, commit 06fa10d, 17 of 17 tests, `reports/tt_precheck/`); KLayout `sky130A_mr` deck 0 items and Magic top-level DRC clean; flat Netgen LVS "Circuits match uniquely" (5577 devices, 2802 nets) with six fault-injected references rejected (`layout/tile2x2/lvs/`); post-layout extraction of the modulator in the tile (wiring C only) with closed-loop checks at tt, ss and ff and a sine SNDR run (`layout/tile2x2/pex/`).
+> **Not done:** wire resistance on the tile, thermal noise at transistor level, mismatch beyond the comparator offset, supply-ripple case, the gate loads of the decimator and level shifters in the post-layout netlist, I/O pins driven by real sources. The `10 Gohm` bias resistor is not in the tile (see below).
+> Sections below the line are the SMACD README of the earlier floorplans (wip90/wip91): their layout numbers (modulator 320.4 x 129.2 um, `adc_top` 532.9 x 172.8 um, SNDR 60.2 dB, 1599 fF) describe those floorplans, not the tile.
+
+## The tile
+
+| Item | Value |
 |---|---|
-| `layout/modulator/` | met5-free modulator GDS (DRC/LVS re-checked) and its schematic netlist |
-| `layout/levelshift/` | 3.3 V to 1.8 V level shifter |
-| `layout/decimator/` | hardened CIC2 decimator macro (GDS, LEF, gate netlist) from the Tiny Tapeout flow |
-| `layout/tools/strip_met5.py` | removes met5 and via4 shapes |
-| `layout/tile2x2/` | the tile: `topdef.py` (floorplan and nets), `top_route.py` (router), `fix_slits_tile.py` and `patch_tile.py` (post-route DRC repair), `gen_tile_sch.py` and `make_neg_tile.py` (LVS reference and fault injections), `ext_tile.tcl`, `lvs/` (netgen output), `reports/` |
-| `reports/` | LVS and DRC logs of the met5-free modulator |
-| `def/` | official `tt_analog_2x2_3v3.def` (319.24 x 225.76 um) and `magic_init_project.tcl` from tt-support-tools |
-| `info.yaml`, `src/project.v` | Tiny Tapeout metadata and stub (2x2 with VAPWR) |
+| Tile | Tiny Tapeout 2x2 with VAPWR (`tt_analog_2x2_3v3`, 319.24 x 225.76 um = 0.0721 mm2, blocks use 57 %) |
+| Contents | modulator blocks (clkgen, vcm replica, 6 transmission gates, Cs/Ci array, inverter OTA, StrongARM comparator), 2 level shifters, CIC2 decimator macro |
+| Routing | own grid router `layout/tile2x2/top_route.py` (met3/met4 only, no met5), power stripes VGND/VDPWR/VAPWR on met4 at x = 296-310 um |
+| Analog pins | ua[0] vin, ua[1] vrp, ua[2] vrn, ua[3] vcm, ua[4] 3.3 V clock (1.024 MHz), ua[5] probe of the integrator output (`out`; connecting an instrument loads the node) |
+| Digital pins | uo_out[7:0] and uio_out[1:0]: 10-bit code at 8 kS/s (code = 512 + 640 x vin); unused uio_out/uio_oe tied to VGND |
+| Supplies | VAPWR 3.3 V (modulator), VDPWR 1.8 V (decimator), VGND |
+| Bias | no bias resistor and no `g` pin: the integrator input node is internal and sets its own bias (below) |
 
-License: Apache-2.0 (code), see `LICENSE`.
+### Checks (tile)
+
+| Check | Result | Where |
+|---|---|---|
+| Tiny Tapeout precheck (Magic DRC, KLayout FEOL/BEOL/offgrid/pin-label/zero-area, pin, boundary, power-pin, layer, cell-name, nwell checks, analog pin, Verilog) | 17 / 17 passed | `reports/tt_precheck/`, Actions run #4 |
+| KLayout official deck, Magic DRC (top cell) | 0 items / no error | `layout/tile2x2/reports/` |
+| Netgen flat LVS vs the composed schematic | match, 5577 devices, 2802 nets; 6 fault-injected references fail as they must | `layout/tile2x2/lvs/` |
+| Closed loop, extracted modulator, 3 DC levels, 16 counted bits | density 0.500 / 0.688 / 0.250 = ideal at tt (vcm 1.631 V), ss 125 C 3.0 V (1.512 V), ff -40 C 3.6 V (1.767 V) | `layout/tile2x2/pex/loop_tile_*.json` |
+| Power-up without bias element, g = 0 V and 3.3 V at t = 0 | recovers; g range 1.51-1.75 V in both | `layout/tile2x2/pex/psr_tile_*.json` |
+| Sine SNDR, extracted tile modulator, tt, 4096 samples, 0.4 V at 1.75 kHz | {{SNDR}} | `layout/tile2x2/pex/results/` |
+
+Method and limits of the tile extraction (`layout/tile2x2/pex/README.md`): Magic flat extraction of `tile.gds` with the decimator and level shifters removed, coupling and substrate capacitance, no wire resistance, 297 fF of Cs/Ci plate overlap removed (it is inside the MIM device models), 417 couplings < 1 fF lumped to ground, 1843 fF total (wip90 extraction: 1599 fF). It is not a sign-off RC extraction. Single-run SNDR varies by several dB with junction-area handling and start phase (the wip90 study moved it 56.7 to 60.2 dB), so do not rank results that differ by a few dB. The thesis INL/DNL are not compared.
+
+### Reproduce the tile
+```
+cd layout/tile2x2 && klayout -b -r top_route.py   # router (needs layout/blocks/*.gds, included)
+# post-route repair: fix_slits_tile.py, patch_tile.py; LVS: gen_tile_sch.py then lvs/; negative tests: make_neg_tile.py
+# TT flow: push to GitHub, workflow .github/workflows/gds.yaml (tt-gds-action@ttsky26d)
+```
+
+---
+
+## Earlier README (wip91: modulator-only and adc_top floorplans)
+
+
+Entry to the SMACD 2027 Open-Source Design Challenge.
+
+> **Status (24 Nov 2026): entry candidate, not yet public or submitted.** A complete ADC exists as layout: the 1st-order switched-capacitor
+> modulator `dsm_top` (320.4 x 129.2 um = 41,410 um2) and the hardened CIC2 decimator are joined through two 3.3 V to 1.8 V level shifters in
+> `layout/adc_top/` (`adc_top.gds`, 532.9 x 172.8 um = 92,083 um2). Every cell and both integration levels are DRC-clean in Magic and in the official
+> KLayout deck and match their schematics in Netgen, with deliberately wrong layouts and netlists rejected (`reports/layout_signoff/SUMMARY.md`).
+> The modulator is extracted (wiring capacitance only) and simulated post-layout at tt, ss and ff; the whole chip is verified by flat LVS and an interface timing test.
+> **Not done:** wire resistance in the headline netlists (an RC run exists, see `layout/top_compact/pex/README.md`: with identical junction parameters the tt SNDR is 56.71 dB without and 56.78 dB with wire R, so the effect is below 0.1 dB at tt; the single-run SNDR itself moves by several dB with junction-area details), thermal noise at transistor level, mismatch of anything but the comparator (capacitor ratio is a calculation from the PDK model), the extracted-layout SNDR at sf/fs, 110 C and 3.0 V (a transistor-level corner screen without layout exists in `dsm1/README.md` and shows 49 dB at sf and fs, 48 dB at tt/110 C and 41 dB at ss/110 C/3.0 V, against 54.7 dB at tt for the same configuration), the supply-ripple case on the final floorplan (it did not converge in ngspice),
+> the bias resistor and input/reference sources as real circuits (ideal here), place-and-route of the decimator beyond the hardened Tiny Tapeout macro, a CI workflow, a pinned container, and the IHP port. Nothing here is silicon-proven.
+> The checklist at the bottom is kept current; nothing below claims more than it lists as done.
+
+## The design
+
+| Block | What | State |
+|---|---|---|
+| Modulator | Single-ended 1st-order switched-capacitor delta-sigma, 1 bit, OSR 128, fclk 1.024 MHz, 4 kHz band, Cs/Ci = 2 pF/4 pF, 3.3 V. Integrator OTA is a self-biased CMOS inverter (Sky130 `g5v0d10v5`, L = 2 um, WN = 32 um, WP = 128 um) | Pre-layout transistor simulation, TT/27 C/3.3 V only (`dsm1/`). Laid out and extracted (`layout/top_compact/`); post-layout SNDR 60.2 dB at tt, 51.8 dB at ss, 58.6 dB at ff (single runs, capacitance only, `layout/top_compact/AUDIO.md`) |
+| Decimator | 2nd-order CIC, R = 128, 1-bit input, 15-bit word, 10-bit output code (`rtl/`). Ideal resolution of this architecture is about 9.2 ENOB at -6 dBFS (57.3 dB), so the 10-bit word is a format, not a resolution claim | RTL bit-exact against `model/cic_model.py`. Hardened in a separate Tiny Tapeout repo (`alexandercoabad/CIC2` @ `89669b1`, LibreLane 3.0.14, `sky130_fd_sc_hd`, 1.8 V): 450 cells, 90 flip-flops, 6510 um2 placed, Magic DRC 0, Netgen LVS match, gate-level cocotb 3/3, setup/hold met at 9 corners (constrained at 50 MHz, not 1.024 MHz; the flow's power figure is not representative). Integrated with the modulator in `layout/adc_top/` through level shifters (the macro uses only rst_n, the data input and clk; its other inputs are tied). Evidence and caveats: `reports/cic2_tiny_tapeout/README.md` |
+| Comparator, clock generator | StrongARM + isolated NOR SR latch; cross-coupled-NOR two-phase generator with delay chains (`analog/`) | Block-level corner runs at 5 corners (`analog/README.md`); laid out (`layout/comp_compact/`, `layout/clkgen/`) and run inside the extracted modulator at tt, ss and ff; comparator offset Monte Carlo at transistor level (sigma 13.0 mV, 78 runs, `dsm1/README.md`); no thermal noise at transistor level |
+| Bias, input and reference sources | `vcm` replica bias and the Cs/Ci capacitors are laid out (`layout/vcm/`, `layout/mim/`); `Vin` and `+/-Vref` are ideal (external). The 10 Gohm bias resistor is not needed: extracted closed-loop runs without it recover from power-up with `g` at 0 V or 3.3 V (`layout/top_compact/tb_psr_loop.py`, `results/psr_*.json`; short 24-clock runs, typical corner, no SNDR claim) | Sources and resistor not designed |
+
+Target: a complete ADC (modulator + decimator) from a 2011 0.35 um thesis design, rebuilt and verified with open tools.
+
+## Prior work, disclosed
+
+The architecture and the parameters (OSR 128, 4 kHz, 1.024 MHz clock, Cs/Cf ratio 0.5, 2nd-order CIC with a 15-bit word) come
+from A. C. Abad, *A 0.35 um Low Voltage ADC using Delta-Sigma Modulator with CIC Decimation Filter*, M.Sc. thesis, De La Salle
+University, Manila, 2011 (simulated only, not fabricated, proprietary tools). The integrator OTA is the self-biased inverter amplifier of the Tiny Tapeout SKY 25a project `tt_um_alexandercoabad_mixedsignal` (A. C. Abad and I. R. Sta Rita, selectable-gain amplifier, referred to as v1 [2]), modified by scripts for Chipalooza Challenge 4 (device sizes, enable header/footer, switched banks); only the core and the transmission gate are reused here (`common/`). What this entry adds: the open-tool flow, the
+transistor-level FFT verification, the decimator in open RTL, and (planned) layout, DRC/LVS and post-layout results.
+
+## Related submission, disclosed
+
+The modulator alone (without the decimator and level shifters) was submitted as a block proposal to the Chipalooza Challenge #4 (separate public repository `chipalooza4-dsm-modulator`, closed on 23 Nov 2026). That entry describes the first floorplan (`layout/top/`, 0.061 mm2); this repository contains the later tight floorplan and the integrated chip, which are not part of that entry. `docs/chipalooza4_modulator_proposal/` holds the proposal as submitted.
+
+## Open tools and PDK
+
+| | Version |
+|---|---|
+| PDK | Sky130; device models `google/skywater-pdk-libs-sky130_fd_pr` @ `f62031a1be9aefe902d6d54cddd6f59b57627436` |
+| Simulation | ngspice 42, Python 3 + numpy/scipy/matplotlib |
+| RTL | Icarus Verilog 12, Yosys 0.33 (Ubuntu 24.04 packages) |
+| Layout / DRC / LVS | Magic 8.3.704 @ 4205ad2, open_pdks @ 0c1f823, KLayout 0.28.16 with the official `sky130A_mr.drc` deck, Netgen 1.5.133 (apt `netgen-lvs`); build script `tools/setup_open_pdks.sh`; a tagged IIC-OSIC-TOOLS image is not used |
+| Proprietary tools | None used |
+
+## Reproduce what exists today
+
+```
+make reproduce      # a few minutes: fetches the pinned PDK, runs the decimator check, synthesis, smoke test, ideal reference
+make stepcheck      # about 4 minutes: per-step accuracy of the modulator
+make comparator     # about 15 s: StrongARM offset, hysteresis, delay, current (TT)
+make analog-corners # about 4 min: comparator and clock generator at five corners
+```
+
+Expected: decimator "bit-exact: True", smoke test 25.50 dB, ideal reference 57.3 dB (N = 8192) and 55.2 dB (N = 4096).
+Modulator SNDR runs (`dsm1/README.md`, about 3.5 min each) are documented there.
+
+Layout: `tools/setup_open_pdks.sh` builds Magic, open_pdks and Netgen; then `make layout-tg-mf layout-ota layout-mim layout-comp layout-comp-compact layout-vcm layout-top-compact layout-adc-top` (the last needs the `sky130_fd_sc_hd` cell library, see `layout/adc_top/README.md`). `python3 tools/collect_signoff.py` gathers the logs into `reports/layout_signoff/`. The clock generator and level shifter are built with `build.sh`, `lvs.sh`, `drc.sh` in their directories.
+
+## Results (pre-layout rows: `dsm1/README.md`; post-layout rows: `layout/top_compact/`)
+
+| Case (TT, 27 C, 3.3 V, OSR 128, -6 dBFS) | SNDR |
+|---|---|
+| Ideal 1st-order model | 55.2 dB (N = 4096) / 57.3 dB (N = 8192) |
+| Transistor level, original switch sizes (baseline) | 45.9 dB |
+| Transistor level, all transmission gates x0.5 | 54.7 dB |
+| Transistor level incl. **real comparator and clock generator**, all transmission gates x0.5 | 56.9 dB (SFDR 61.0 dB) |
+| **Extracted layout** (wiring C, no wire R in the headline netlist; see the wire-R rows below), tt/27 C/3.3 V, 0.4 V sine, N = 4096 | 60.2 dB |
+| Extracted layout, tt, junction areas (ad/as/pd/ps) removed (control) | 56.7 dB |
+| Same, with wire R (553 R, supply nets lumped) | 56.8 dB (wire R effect < 0.1 dB; 52.8 dB with the areas as extracted by the RC flow, 47.6 dB with R = 1 mohm: junction-area assignment, not R) |
+| Extracted layout, ss / 125 C / 3.0 V | 51.8 dB |
+| Extracted layout, ff / -40 C / 3.6 V | 58.6 dB |
+
+Post-layout rows are single 4096-sample runs with 16 in-band bins; INL is 1.96 LSB10 max at a 2 LSB10 measurement resolution. Run-to-run pattern variation is a few dB; do not rank results that differ by 2-3 dB (56.9 dB with the real blocks is **not** evidence of beating the ideal reference). The real-block runs need `reltol=1e-4` and take about 35 min each; at default tolerances ngspice gave wrong decisions (`dsm1/README.md`). No noise (thermal, kT/C, jitter) is included.
+
+## Layout of this repository
+
+| Path | Contents |
+|---|---|
+| `dsm1/` | Modulator netlist generator, FFT/SNDR scripts, results |
+| `layout/` | Scripted Magic layout with DRC, extraction and LVS per cell: transmission gate, OTA core, Cs/Ci capacitors, comparators, vcm replica, clock generator, level shifter, modulator top `top_compact/` (submitted) and the whole chip `adc_top/` (submitted); `*_verified/` and `top/` are earlier floorplans kept as fallbacks, `adc_top_below/` is an unused placement experiment |
+| `reports/layout_signoff/` | DRC/LVS evidence of every cell and of both integration levels, `SUMMARY.md` (generated by `tools/collect_signoff.py`) |
+| `analog/` | Transistor-level comparator and clock generator, testbenches (`analog/README.md`) |
+| `common/` | Device and netlist helpers (`amp_core.py`, `simlib.py`, `mylib.py`) for the inverter amplifier core of [2], which the modulator reuses |
+| `rtl/`, `tb/`, `model/` | CIC decimator RTL, testbench, bit-accurate model and check |
+| `reports/cic2_tiny_tapeout/` | Decimator hardening run (GDS, LEF, netlist, metrics, DRC/LVS, gate-level results, precheck) with caveats |
+| `results/` | Summary plots and result files |
+| `docs/` | `PLAN.md` (gaps and schedule), Chipalooza proposal, earlier README |
+| `paper/` | SMACD paper source (IEEE format) |
+
+## Plans (24 Nov 2026)
+
+Deadlines from the call: submit by **19 Feb 2027**; camera-ready and DOI by **30 Apr 2027**. Items are in the order they should be done; each one that changes a number also changes the paper.
+
+| # | Plan | Why | Effort | State |
+|---|---|---|---|---|
+| 1 | Fill the paper placeholder (repository URL; affiliation and email are filled) and rebuild `paper/main.pdf` | The paper cannot be submitted with TODO text | 15 min | open (needs the public URL) |
+| 2 | Push this repository public; clean-clone test (`make reproduce`, `make layout-*`, `tools/collect_signoff.py`) from the public URL | A repository without a public URL cannot win; judges score reproducibility | 1 h | open |
+| 3 | CI workflow that runs `make reproduce` and the DRC/LVS summary; pin the tool versions in a container recipe | Checklist items still unchecked; judges score pinned versions | 2-3 h | written (`.github/workflows/ci.yml`, `Dockerfile`), never run on GitHub or built; omits adc_top (needs the sky130_fd_sc_hd cell library) |
+| 4 | Post-layout simulation with wire resistance (RC extraction of the modulator) at tt/ss/ff | Today only wiring capacitance is simulated; this is the largest honest gap in "post-layout" | about 1 day (extraction) + about 3 h per corner for the 4096-sample SNDR | tt done 24-25 Nov: matched pair 56.71 dB (C only) vs 56.78 dB (with wire R), effect < 0.1 dB; ss/ff and the full 7170-R netlist open |
+| 5 | Supply-ripple case on the final floorplan (did not converge in ngspice); retry with other solver settings or a shorter record | Only a gap in the audio-use checks | 2-3 h | open, may stay a documented limitation |
+| 6 | Noise (kT/C, comparator) and mismatch (small Monte Carlo of the capacitors and comparator offset), sf/fs corners, 110 C | Without them the 60 dB SNDR is a noiseless number | 1-2 days | partly done 24 Nov (`dsm1/README.md`: comparator offset Monte Carlo at tt, MIM ratio from the PDK model, behavioural study with those sigmas, sf/fs/110 C/3.0 V screen at transistor level without layout); open: thermal noise at transistor level, offset Monte Carlo at the extremes, extracted-layout corners |
+| 7 | Compare the thesis design on the same input (thesis behavioural 57.9 dB vs the extracted circuit) and tidy the comparison table | Already in the README and paper; keep the caveats | 1 h | done once, recheck against item 4 |
+| 8 | Port sketch for the IHP SG13G2 run: devices, supplies, MIM, padframe, DRC/LVS decks (a written plan, not a port): `docs/IHP_PORT_PLAN.md`, written 24 Nov 2026, SG13G2 facts marked "check" | The call fabricates winners only after a port to IHP | half a day for the plan | plan written, no port |
+| 9 | Freeze the repository, archive with a DOI (Zenodo), put the DOI in the paper | Camera-ready requirement | 1 h | after acceptance |
+
+Order of work and what each step must not break:
+- Items 1-3 are the submission minimum and should be finished by mid-January 2027.
+- Items 4-6 change the post-layout numbers; if any SNDR, INL or audio result moves, update `layout/top_compact/AUDIO.md`, this README and the paper together, keep the old results in a dated subfolder, and report both.
+- `layout/top_compact_verified/` and `layout/adc_top_verified/` keep the previous floorplan with its own results; do not delete them before the paper and README agree on one set of numbers.
+- Nothing in this list is silicon-proven; the README must keep saying so.
+
+## Checklist against the challenge requirements
+
+- [x] Open tools only / open PDK, named with commit
+- [x] GDS of the whole design: `layout/adc_top/adc_top.gds` (modulator `layout/top_compact/dsm_top.gds`, decimator macro `reports/cic2_tiny_tapeout/openlane_final/`)
+- [x] Clean DRC reports (open tools) in `reports/layout_signoff/`: Magic and the official KLayout deck, 0 for every cell, the modulator and the chip (standard-cell Magic noise explained in `layout/adc_top/README.md`; DRC is not a foundry sign-off)
+- [x] Clean LVS reports (open tool) in `reports/layout_signoff/`: Netgen match for every cell, flat match for the modulator and the whole chip, wrong layouts rejected (LVS cannot see pins without devices; those were checked by KLayout connectivity probes)
+- [x] One command reproduces the pre-layout results (`make reproduce`); [x] layout checks per cell and per level (`make layout-*`, `python3 tools/collect_signoff.py`); [ ] post-layout simulations have scripts (`layout/top_compact/run_all.sh`, `run_quality.sh`) but no single make target (about 8 h)
+- [~] CI workflow `.github/workflows/ci.yml` has jobs for `make reproduce`, the DRC/LVS flow and the container; written 24 Nov 2026 but NOT yet run on GitHub (needs the public repo)
+- [~] `Dockerfile` pins Magic/open_pdks/PDK commits via `tools/setup_open_pdks.sh`; the base image digest is not pinned and the image has NOT been built yet
+- [x] Comparator and clock generator at transistor level, laid out, and simulated in the extracted loop at tt, ss and ff
+- [ ] Post-layout simulation with wire resistance, sf/fs/110 C corners on the extracted netlist, whole-loop transistor-level noise and mismatch (not done; comparator-offset Monte Carlo, behavioural noise study and a layout-free corner screen are done, see `dsm1/README.md`); [x] post-layout SNDR, INL, closed loop at tt/ss/ff
+- [x] Sources Apache-2.0 (`LICENSE`); [x] documentation CC-BY-4.0 (License section)
+- [ ] Repository public, paper submitted (EasyChair, "Open-source Design Challenge"), DOI archive at camera-ready
+
+## Fabrication route
+
+The design is in Sky130A. For the IHP open-source MPW run it would have to be ported to SG13G2 or SG13CMOS5L: device sizes and thick-oxide supplies (3.3 V analog, 1.8 V digital here), MIM capacitors, DRC/LVS decks and the IHP padframe. This port is not done. The chip is 0.092 mm2 (532.9 x 172.8 um), well below the 5 mm2 limit.
+
+## License
+
+Sources: Apache-2.0 (`LICENSE`). Documentation (this README, `docs/`, the paper source): CC-BY-4.0.
+
+
+**Pre-layout INL/DNL** (DC sweep, ideal comparator/clock, TT): INL about +/-1.1 LSB10 at the 1-LSB measurement floor, gain error -0.66 %; see `dsm1/README.md` (INL / DNL) and `dsm1/results/inl_dnl.png`.
+
+**Layout so far** (`layout/README.md`): transmission gate (single and multifinger), OTA core, the Cs/Ci capacitor array, the vcm replica, the comparator (a scripted large version and a compact multifinger version, 2701 um2, see below) and the analog top level `dsm_top` (all blocks placed and routed, flat LVS match) are DRC-clean in Magic and the official KLayout deck and match their schematics in Netgen (with negative tests). Cs/Ci = 2.0006/4.0013 pF extracted, ratio 0.5000 in all cap corners; the INL/DNL was re-run with the capacitor array's extracted substrate parasitics and did not change within its 1-LSB floor (`dsm1/README.md`).
+
+
+## Where it could be used, and what is missing first
+
+This is a 10-bit-class, 4 kHz-band, 8 kS/s converter (1.024 MHz clock, OSR 128). Measured pre-layout: 56.9 dB SNDR (about 9.2 ENOB), TT, no noise or mismatch; 60.2 dB on the extracted layout (single run, capacitance only; 56.7 dB without junction areas, so several dB of uncertainty; wire R changes it by < 0.1 dB at tt). Nothing here is silicon-proven.
+
+**Voice band.** Telephone-grade speech (4 kHz) is the intended use and fits the SNDR. It is not suitable for music or hi-fi audio: the band stops at 4 kHz and 57 dB is far below the 90-100 dB expected of audio converters.
+
+**Sensor ADC (best fit).** A first-order delta-sigma loop is inherently linear and accurate at DC, and the 8 kS/s output rate is far more than most sensors need, so the design suits slowly varying signals:
+
+| Application | Why it fits | What the system needs around it |
+|---|---|---|
+| Temperature (thermistor, RTD, PTAT or bandgap sensor) | DC-accurate, kS/s is plenty | Bridge or bias, scaling to the +/-0.4 V input range, gain and offset calibration |
+| Battery or supply monitor, potentiometer position | Low-rate DC measurement | Resistive divider to the input range |
+| Light, gas, humidity and soil-moisture sensors | Slow signals; averaging over several outputs lowers noise | Transimpedance or other front end; sensor-specific biasing |
+| Strain gauge, pressure bridge | Bridge output is differential and small | Instrumentation amplifier with gain (the ADC alone cannot resolve microvolts) |
+| Vibration and condition monitoring | 4 kHz bandwidth covers low-frequency machine vibration | Anti-alias filter, accelerometer interface |
+| Low-rate biosignals (ECG, EMG, EEG) | Band is well inside 4 kHz | 9 ENOB is marginal for ECG and low for EEG; high-gain low-noise preamp and DC blocking needed |
+
+**What is missing before any of these (these are open items, not guarantees):**
+- **Antialiasing.** The CIC2 gives about 26 dB at the first alias lobe, so a real input needs an analog low-pass filter in front; none is included.
+- **Passband droop.** The CIC2 rolls off across the band and there is no compensation filter (acceptable for DC sensors, a mild effect on speech).
+- **Noise.** Thermal (kT/C) and amplifier noise were only simulated in a behavioural loop (no effect on SNDR there; comparator noise and reference asymmetry are assumed values) and not at transistor level (`dsm1/README.md`). 1/f noise and drift matter for sensors and were not studied.
+- **Mismatch, parasitics and corners.** The laid-out modulator `dsm_top` is extracted (capacitance only, no wire R, not a signoff RC deck) and passes a short closed-loop DC check at tt, ss/125 C/3.0 V and ff/-40 C/3.6 V (`layout/top_compact/pex/README.md` for the tight floorplan that is submitted (previous floorplan: `layout/top_compact_verified/`), `layout/top/pex/README.md` for the first one); no mismatch on the extracted netlist and no sf/fs corners on it (a transistor-level screen without layout gives lower SNDR at sf, fs, hot and 3.0 V: `dsm1/README.md`). A sine-input run on the extracted netlist (tt, 4096 samples, 0.4 V at 1.75 kHz) gives 60.2 dB SNDR in the 4 kHz band for the tight floorplan (58.4 dB for the previous one, 59.3 dB for the first; INL, the audio levels and the ss/ff corners were re-run on it, the supply-ripple case did not converge there; see `layout/top_compact/AUDIO.md`), one run with 16 in-band bins and no noise sources.
+- **Input range and calibration.** The input must be biased at `vcm` with about +/-0.4 V swing. The pre-layout sweep shows about +1 LSB offset and -0.66 % gain error, which a sensor system must calibrate out.
+- **Known loop issue.** The `vcm` replica node is kicked by the switches (see `dsm1/README.md`) and is a likely source of comparator decision errors; the fix is not built.
+- **Integration.** A 3.3 V to 1.8 V level shifter is laid out (`layout/levelshift/`: DRC 0, KLayout 0, LVS match, 5 negative tests, 9-condition sim); it is placed with the decimator in a combined `adc_top` (`layout/adc_top/`, 23 Nov: KLayout DRC 0, Magic DRC 0, flat LVS of the whole chip matches with 5 fault injections detected, shifter-to-flop timing margin about 11 ns), the supply of the decimator side must stay within 1.62 to 1.89 V, and the Tiny Tapeout 3.3 V template changes are not done; the clock generator is laid out but the bias is not.
+
+## Comparison with the 0.35 um thesis design
+
+Same architecture (1st-order SC delta-sigma, 2nd-order CIC, OSR 128, 4 kHz band, 1.024 MHz clock). Different process and supply, and different simulation levels, so this is context, not a ranking.
+
+| | Thesis (0.35 um, 1.5 V) | This design (Sky130, 3.3 V) |
+|---|---|---|
+| SNR / SNDR | 57.9 dB (MATLAB Delta-Sigma Toolbox model, 1024 samples) | 56.9 dB (transistor-level ngspice, N=4096, real comparator and clock, TT) |
+| ENOB | 9.33 bits | about 9.2 bits |
+| Dynamic range | 59.8 dB | not measured |
+| INL | not compared (the thesis figures may contain typing errors) | about +/-1.1 LSB10, at a 1-LSB measurement floor (33 DC levels, ideal comparator and clock) |
+| DNL | not compared (same reason) | step DNL 0.03 LSB (a slope check, not code-width DNL) |
+| Power | 2.7 mW average, 29.4 mW peak | not measured |
+
+The thesis INL/DNL values are deliberately not compared; no noise, mismatch or parasitics are included in the numbers here. The other thesis numbers are from its Chapter 6.
+
+**Compact comparator layout** (`layout/comp_compact/`): 69.9 x 38.6 um = 2701 um2 versus 5033 um2 for the first scripted layout; Magic DRC 0, official KLayout deck 0, Netgen LVS match (27 devices) with three fault injections detected. Extracted-capacitance simulation (TT, wire capacitance to substrate only, no wire resistance): offset -1.25 mV, no hysteresis, decision delay 2.8 ns, versus -3.25 mV and 2.9 ns for the first layout and +/-0.25 mV and 2.2-2.7 ns for the schematic (`results/analog/comp_postlayout.jsonl`, `layout/README.md`).
+
+## References
+
+[1] A. C. Abad, *A 0.35 um Low Voltage ADC using Delta-Sigma Modulator with CIC Decimation Filter*, M.Sc. thesis, De La Salle University, Manila, 2011.
+
+[2] A. C. Abad and I. R. Sta Rita, selectable-gain inverter amplifier `tt_um_alexandercoabad_mixedsignal`, Tiny Tapeout SKY 25a (2025). The selectable-gain network is not used in this entry; only the inverter core is reused.
+
+
+## Integrator bias (wip91)
+The 10 Gohm resistor between `out` and `g` used in the earlier results is not required. `layout/top_compact/tb_psr_loop.py` runs the extracted modulator (`pex/dsm_top_pex_pruned.spice`) with the element removed (`none`) or replaced by an anti-parallel pFET pair (`pair`), starting from a DC solution or from a power-up (Vdda ramp 0 to 3.3 V in 2 us, clock from 4 us, `g` initially 0 V or 3.3 V). 24 clocks per input level, typical corner, 27 C:
+
+| case | density at vin = 0 / +0.3 / -0.4 V (ideal 0.50 / 0.69 / 0.25) | g range |
+|---|---|---|
+| none, power-up, g0 = 0 V | 0.50 / 0.75 / 0.25 | 1.51-1.75 V |
+| none, power-up, g0 = 3.3 V | 0.50 / 0.75 / 0.25 | 1.51-1.75 V |
+| **tile** (`layout/tile2x2/pex/`), none, power-up, g0 = 0 V | 0.50 / 0.75 / 0.25 | 1.51-1.75 V |
+| **tile**, none, power-up, g0 = 3.3 V | 0.50 / 0.625 / 0.25 | 1.51-1.75 V |
+| pFET pair, DC start | 0.50 / 0.625 / 0.25 | 1.51-1.75 V |
+| pFET pair, power-up, g0 = 0 V | 0.50 / 0.75 / 0.25 | 1.51-1.75 V |
+
+Limits: counts from 24 clocks are coarse; only the typical corner; leakage on `g` is whatever the PDK models give; the SNDR figures elsewhere in this README were taken with the 10 Gohm resistor. The two **tile** rows use the extraction of the Tiny Tapeout tile (decimator and level shifters removed, wiring C only, 1843 fF; `layout/tile2x2/pex/`); the other rows are the wip90 floorplan.
