@@ -1,3 +1,5 @@
+![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg)
+
 # Delta-sigma ADC with CIC decimator on Sky130, built with open tools
 
 Entry to the SMACD 2027 Open-Source Design Challenge. Tiny Tapeout design `tt_um_alexandercoabad_dsm_adc` (2x2 analog tile, 3.3 V, Sky130A).
