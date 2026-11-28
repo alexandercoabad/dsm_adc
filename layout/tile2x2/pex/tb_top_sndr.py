@@ -1,8 +1,8 @@
 """Sine-input SNDR of the laid-out modulator (extracted netlist, wiring capacitance, no wire R): vin = vcm + A sin(2 pi fin t), A = 0.4 V, vref 0.8 V, 1.024 MHz, q sampled 0.4 T after each clock edge.
 N = 4096 samples (+ 64 start-up), fin = 7 bins = 1.75 kHz (coherent), Hann window, band 0..4 kHz (OSR 128, as the CIC2 decimator), signal = peak bin +-2, DC and bin 1 excluded from the noise.
-usage: tb_top_sndr.py rcs|rc|pexp|pex|nopar [corner] [temp] [vdd] [N]   -> results/top_sndr_<kind>_<corner>.json ; ~0.7 s per clock cycle on the 2-core cloud machine (about 50 min for N = 4096)"""
+usage: [LEAK=1e10] tb_top_sndr.py pexp|pexn [corner] [temp] [vdd] [N]   -> results/top_sndr_<kind>_<corner>.json ; ~0.7 s per clock cycle on the 2-core cloud machine (about 50 min for N = 4096)"""
 import sys, os, json, numpy as np
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', 'common')); import simlib
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', '..', 'common'))   # SMACD common/ (mylib.py, simlib.py); needs SKY130PR = path of skywater-pdk-libs-sky130_fd_pr; import simlib
 def check_complete(a, so, ncyc, T):
     if a[-1, 0] < ncyc*T*0.999: raise RuntimeError('ngspice stopped early at %.4g of %.4g s:\n%s' % (a[-1, 0], ncyc*T, so[-600:]))
 def sndr(bits, f, fin_bin, osr=128, amp_ref=None):
@@ -10,10 +10,11 @@ def sndr(bits, f, fin_bin, osr=128, amp_ref=None):
     band = N//(2*osr); k0 = fin_bin
     sig = X[k0-2:k0+3].sum(); mask = np.ones(band+1, bool); mask[:2] = False; mask[k0-2:k0+3] = False
     noise = X[:band+1][mask].sum(); return 10*np.log10(sig/noise), band
-DIV = int(os.environ.get('TSTEP_DIV', '50'))   # time step = T/DIV; the ff corner needs 100 (see AUDIO.md)
+DIV = int(os.environ.get('TSTEP_DIV', '50'))   # time step = T/DIV
+# LEAK=1e10 adds the 10 Gohm out-g resistor of the SMACD testbench.  The tile has none; WITHOUT it ngspice stops at 80.57 us (clock fall of cycle 82): see SNDR_NOTES.md   # time step = T/DIV; the ff corner needs 100 (see AUDIO.md)
 def run(kind='pexp', corner='tt', temp=27, vdd=3.3, N=4096, A=0.4, vref=0.8, f=1.024e6, fin_bin=7, start=int(os.environ.get('START', '64'))):
     T = 1/f; fin = fin_bin*f/N; ncyc = N + start
-    inc = os.path.join(HERE, 'pex', {'pexn': 'dsm_top_pexn_pruned.spice', 'rcsn': 'dsm_top_rcsn_pruned.spice', 'rcz': 'dsm_top_rcz_pruned.spice', 'rcs': 'dsm_top_rcs_pruned.spice', 'rc': 'dsm_top_rc_pruned.spice', 'pexp': 'dsm_top_pex_pruned.spice', 'pex': 'dsm_top_pex_sim.spice', 'nopar': 'dsm_top_nopar_sim.spice'}[kind])
+    inc = os.path.join(HERE, {'pexp': 'tile_pex_pruned.spice', 'pexn': 'tile_pexn_pruned.spice'}[kind])   # pexn = the same netlist without ad/as/pd/ps
     b = f".include {inc}\nVdda vdda 0 {vdd}\nVclk clk 0 PULSE(0 {vdd} 0 {T/400:.3g} {T/400:.3g} {T/2 - T/400:.6g} {T:.6g})\n"
     b += f"Bvin vin 0 V = v(vcm) + {A}*sin(2*3.14159265358979*{fin:.9g}*time)\nBvrp vrp 0 V = v(vcm) + {vref}\nBvrn vrn 0 V = v(vcm) - {vref}\n" + (f"Rleak out g {os.environ['LEAK']}\n" if os.environ.get('LEAK') else "")
     b += f"Xd vdda 0 clk vin vrp vrn vcm q qb g out dsm_top_pex\n.options reltol=1e-4 vntol=1e-7 {os.environ.get('SOLVEROPT', '')}\n.control\nsave v(q) v(out)\ntran {T/DIV:.6g} {ncyc*T:.6g} 0 {T/DIV:.6g}\nwrdata OUT v(q) v(out)\n.endc\n"
