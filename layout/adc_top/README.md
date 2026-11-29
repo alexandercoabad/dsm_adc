@@ -1,0 +1,45 @@
+# adc_top: dsm_top + 2 x levelshift + tt_um_cic2_decimator (wip50, 23 Nov 2026; signal path left to right, shifters between the two voltage domains)
+
+`build_adc_top.py` (klayout -b -r, inputs `layout/top_compact/dsm_top.gds` (the tight floorplan; `DSM_DIR=top_compact_verified` rebuilds the previous arrangement, kept in `../adc_top_verified/`), `layout/levelshift/levelshift.gds`, `reports/cic2_tiny_tapeout/openlane_final/tt_um_cic2_decimator.gds`) -> `adc_top.gds`, **532.9 x 172.8 um = 92,083 um2** (110,160 um2 for the previous arrangement, -16 %; the 532.4 in the experiment README was a rounding slip). The modulator is at the left, both level shifters sit in the gap between it and the decimator macro (q shifter at y = 62, clock shifter at y = 125, 8.5 um apart in x so the met5 verticals keep 1.6 um spacing), the macro 29.5 um to the right of the q shifter, and the supply lanes at y = 162 to 172 um run above.
+Floorplan and wiring as in the script header: `q` and the modulator clock go through one level shifter each (3.3 V -> 1.8 V), supplies on met5 verticals and met4 lanes above the modulator, decimator power by via4 onto its PDN stripes. The decimator macro itself is met4-only (Tiny Tapeout flow: `PDN_MULTILAYER False`, `RT_MAX_LAYER met4`; its GDS has no met5 or via4 shapes, checked 27 Nov 2026); the met5 and via4 shapes are this chip-level wiring only, so the macro would not be changed if it were used as a Tiny Tapeout tile.
+
+**Fix in this version.** The previous `adc_top.gds` had no via4 where the three met5 verticals of the clock shifter (`C_CLK`, `C_GND`, `C_VDD`) cross their met4 lanes (the `q` shifter had them). Result: the modulator clock did not reach the clock shifter input, and the clock shifter had no `gnd` or `vddl`. Three `sq('via4', ...)` lines added. Nothing else changed (the rebuild from the same inputs reproduced the earlier GDS exactly before the edit).
+
+## Checks (all on `adc_top.gds` rebuilt from the three inputs; Magic 8.3.704, official sky130A KLayout deck; re-run 23 Nov on the tight floorplan, `make layout-adc-top`; the same checks on the previous arrangement gave the same results)
+
+| Check | Result |
+|---|---|
+| KLayout `sky130A_mr.drc` feol + beol + offgrid | 0 items |
+| Magic `drc(full)` (`drc_adc.tcl`) | 0 errors in `adc_top` and every cell below it. The `sky130_fd_sc_hd` cells contain no well taps (the tap cells are placed separately), so checked as stand-alone cells they violate nwell.4, LU.2 and LU.3; `drc_adc.tcl` therefore flattens them at read (`gds flatglob`), which checks the macro as the placed circuit. Explanation run (`drc_std_explain.tcl`, cells hierarchical): 48 cell types, only those three rules (48 x nwell.4, 45 x LU.2, 45 x LU.3), nothing else |
+| Magic sanity | three 0.05 um met1 slivers injected into a copy (`drc_sanity.py`): reported, so the check runs |
+| **Flat LVS of the whole chip** (`lvs.sh`: Magic `extract unique` of `adc_top.gds`, Netgen against `adc_top_sch.spice` from `gen_adc_sch.py`) | **Circuits match uniquely**: 5577 devices, 2802 nets, 24 chip ports. The reference is composed from `dsm_top_sch.spice`, `levelshift_sch.spice` and the decimator's own post-layout gate netlist converted with the sky130_fd_sc_hd cell SPICE (3609 instances, 49 cell types); the decimator's internals are therefore the flow's netlist, compared against the layout the flow produced |
+| Negative tests (`make_neg_adc.py`, each must fail) | clock shifter input on `q`, `din` taken from the unshifted `q`, shifter on `vdda` instead of `vddl`, `rst_n` tied to gnd, one decimator flip-flop D swapped with another: all five detected |
+| Metal connectivity of the interface pins (`connectivity_adc.py`, li1 to met5) | exactly the intended groups: `gnd` {dsm gnd pad, both shifters, decimator VGND, the 16 tied-off inputs}, `vddl` {both shifters, decimator VPWR, vddl pad}, `q` before shifter {dsm q pad, shifter in}, `q` after {shifter out, decimator din}, `clk` before and after likewise, `rst_n` {decimator, pad}; every other probed pin (vin, vrp, vrn, vcm, vdda, g, out, qb) alone |
+
+Tie-offs and pad (this version): only `clk`, `ui_in[0]` (din) and `rst_n` have a load inside the macro (`ena`, `ui_in[1..7]`, `uio_in[0..7]` are not connected to any cell in the gate netlist). `rst_n` goes to a 8 x 8 um met4 pad at (515.7, 154) (1.8 V input); the 16 unused inputs are tied to gnd by their own via4 onto a met5 bus. `uo_out[7:0]` and `uio_out[2:0]` (code[9:0] and `code_valid`) carry labels only, no pads yet.
+
+## Interface timing (`tb_interface.py`, `tb_interface.log`; re-run 23 Nov)
+
+The bench contains the two extracted level shifters, the flop and fixed lane R and C, not the chip-level geometry, so its results are identical to those of the previous arrangement (the log was compared line by line and is identical); the new lanes are shorter, so the fixed 100 ohm + 100 fF is, if anything, pessimistic.
+
+Test bench: both extracted level shifters, the real transistor-level `sky130_fd_sc_hd__dfxtp_2` (the decimator's input flip-flop), 100 ohm + 100 fF on the clock lane and 100 ohm + 50 fF on the data lane ahead of the flop. Data edge swept against the clock edge, both measured at the shifter inputs.
+The flop's sampling aperture sits between **-0.5 and +0.25 ns** (new data captured if it changes up to 0 ns after the clock edge, old data if it changes 0.25 ns or later), for both data polarities at tt/27 C/3.3 V/1.8 V, ss/125 C/3.0 V/1.62 V and ff/-40 C/3.6 V/1.89 V: the two shifters have the same delay, so their skew cancels and what is left is the flop's own aperture.
+In operation `q` changes after the comparator clock `cc`, which rises 12 to 69 ns after `p2` falls (`layout/clkgen/README.md`, extracted layout, all corners; a fresh run there gave 30 ns, the discrepancy noted there stays) plus the comparator's 2 to 4 ns decision, i.e. at least about 12 ns after the clock edge that starts the phases and at most about 75 ns: **hold margin at least about 11 ns** (against 0.25 ns), and setup margin more than 400 ns (half a period is 488 ns). Both margins are large because the 1.024 MHz system is slow; they do not depend on the decimator's 50 MHz STA, which this test does not replace.
+Limits: one flop, not the decimator's clock tree (the flow reports 23 clock buffers; their delay adds to the clock arrival and so moves the aperture later by a few hundred ps to 1 ns, still far inside 11 ns); lane R and C are bounds, not extraction results of the final lane (see below).
+
+## Lanes (`lanes/`): measured on the previous arrangement, NOT re-extracted for this chip
+
+The numbers below were measured on `../adc_top_verified/`; the lanes of this chip differ (shorter modulator clock lane, stacked shifters), so they are indicative only until `lanes/mk_lanes.py` is re-run here. The shifter power-up order test (`tb_powerup.py`, copied unchanged) depends on the shifters only and was not repeated.
+
+Capacitance of the chip-level wiring alone (Magic extraction of `adc_top`'s own shapes, `lanes/mk_lanes.py`, `lanes.tcl`, no block contents, so crossings of block metal are missing): the modulator clock lane and its met5 verticals total about 37 fF to substrate plus about 17 fF coupling to the gnd lane; the vddl lane about 24 fF; the other chip-level nets are small (`q` 2.6 fF, `rst_n` 4.9 fF).
+Resistance by geometry (met4 0.047 ohm/sq, 1.6 um lane, met5 0.029 ohm/sq): clock lane about 520 um long, about 15 ohm plus about 5 ohm of met5; gnd lane about 15 ohm; vddl lane about 4 ohm. RC of the clock lane is below 1 ps; the decimator's own current (flow report 0.59 mW at 50 MHz, far less at 1 MHz) across 15 ohm of ground lane is a few mV at most. Order of magnitude only; no extresist run on the final lane.
+
+## Level-shifter supply range
+
+The shifter output overshoots `vddl` by +0.03 to +0.04 V for a few ns after the input edge (extracted, ff/-40 C/3.6 V input): peak 1.921 V at vddl = 1.89 V, 1.989 V at 1.95 V, 2.023 V at 1.98 V. The `sky130_fd_sc_hd` library is rated for 1.95 V, so **specify vddl 1.62 to 1.89 V (1.8 V -10 %/+5 %)**; at 1.95 V the spike already exceeds the rating.
+
+## Not covered
+- The decimator's internal LVS is the flow's own (its netlist stands in for the schematic); the chip-level LVS proves that the shifters, tie-offs, pads and wiring are as intended and that nothing in the interface is shorted or open.
+- The 11 code outputs `uo_out[7:0]`/`uio_out[2:0]` have 8 x 8 um met4 pads (rows y = 142 and 154, x = 454.5 + 4.5 i, pins sorted left to right) fed by a met3 staircase (0.65 um level pitch) from the macro's top-edge pins; Magic DRC 0, KLayout 0, LVS MATCH (5577 devices, 2802 nets), 5 negatives detected, each pad on its own net with its pin (connectivity_adc.py). No ESD. Power-up order of the shifters: simulated (`tb_powerup.py`, `tb_powerup.jsonl`), no overshoot beyond +0.02 V in either order.
+- Chip-level lane extraction is capacitance only, without crossings of block metal; no wire resistance extraction.
+- The decimator timing was closed at 50 MHz with generic constraints (`reports/cic2_tiny_tapeout/README.md`); the interface test above covers only the shifter-to-flop path.

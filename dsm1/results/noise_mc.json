@@ -1,0 +1,162 @@
+{
+ "note": "behavioural model, assumed sigmas; see the docstring",
+ "ktc_input_rms_uV_27C": 64.4,
+ "ktc_input_rms_uV_110C": 72.7,
+ "cases": [
+  {
+   "label": "noiseless reference (random start phase only)",
+   "runs": 400,
+   "mean": 56.83,
+   "std": 2.27,
+   "min": 52.23,
+   "max": 65.58,
+   "p5": 53.67,
+   "params": {
+    "kTC": false,
+    "amp_uV": 0
+   }
+  },
+  {
+   "label": "kT/C + amplifier noise (27 C)",
+   "runs": 400,
+   "mean": 56.66,
+   "std": 2.18,
+   "min": 52.5,
+   "max": 63.32,
+   "p5": 53.36,
+   "params": {
+    "T": 300.0
+   }
+  },
+  {
+   "label": "kT/C + amplifier noise (110 C)",
+   "runs": 400,
+   "mean": 56.66,
+   "std": 2.18,
+   "min": 52.46,
+   "max": 64.49,
+   "p5": 53.33,
+   "params": {
+    "T": 383.0
+   }
+  },
+  {
+   "label": "+ comparator noise 0.5 mV",
+   "runs": 400,
+   "mean": 57.11,
+   "std": 2.45,
+   "min": 51.84,
+   "max": 66.71,
+   "p5": 53.47,
+   "params": {
+    "sig_cmp": 0.0005
+   }
+  },
+  {
+   "label": "+ comparator noise 5 mV",
+   "runs": 400,
+   "mean": 57.07,
+   "std": 2.4,
+   "min": 52.12,
+   "max": 65.16,
+   "p5": 53.69,
+   "params": {
+    "sig_cmp": 0.005
+   }
+  },
+  {
+   "label": "+ capacitor ratio sigma 0.5 %",
+   "runs": 400,
+   "mean": 56.65,
+   "std": 2.17,
+   "min": 52.58,
+   "max": 63.36,
+   "p5": 53.36,
+   "params": {
+    "sig_eps": 0.005
+   }
+  },
+  {
+   "label": "+ reference asymmetry sigma 2 mV",
+   "runs": 400,
+   "mean": 58.0,
+   "std": 2.75,
+   "min": 51.97,
+   "max": 69.62,
+   "p5": 53.87,
+   "params": {
+    "sig_dvref": 0.002
+   }
+  },
+  {
+   "label": "+ comparator offset sigma 5 mV",
+   "runs": 400,
+   "mean": 56.69,
+   "std": 2.2,
+   "min": 52.73,
+   "max": 64.23,
+   "p5": 53.5,
+   "params": {
+    "sig_vos": 0.005
+   }
+  },
+  {
+   "label": "+ comparator offset sigma 50 mV",
+   "runs": 400,
+   "mean": 56.83,
+   "std": 2.38,
+   "min": 52.36,
+   "max": 64.74,
+   "p5": 53.56,
+   "params": {
+    "sig_vos": 0.05
+   }
+  },
+  {
+   "label": "+ integrator leak 1e-2 (amplifier gain about 40 dB)",
+   "runs": 400,
+   "mean": 58.18,
+   "std": 2.05,
+   "min": 52.56,
+   "max": 64.06,
+   "p5": 55.16,
+   "params": {
+    "leak": 0.01
+   }
+  },
+  {
+   "label": "all together (noise, 0.5 mV cmp noise, mismatch sigmas above, leak 1e-3)",
+   "runs": 400,
+   "mean": 58.29,
+   "std": 2.88,
+   "min": 51.3,
+   "max": 66.45,
+   "p5": 53.67,
+   "params": {
+    "sig_cmp": 0.0005,
+    "sig_eps": 0.005,
+    "sig_dvref": 0.002,
+    "sig_vos": 0.005,
+    "leak": 0.001
+   }
+  },
+  {
+   "label": "all together, 110 C, comparator noise 5 mV, offset 50 mV, ratio 2 %, leak 1e-2",
+   "runs": 400,
+   "mean": 57.66,
+   "std": 2.32,
+   "min": 51.5,
+   "max": 64.51,
+   "p5": 53.81,
+   "params": {
+    "T": 383.0,
+    "sig_cmp": 0.005,
+    "sig_eps": 0.02,
+    "sig_dvref": 0.01,
+    "sig_vos": 0.05,
+    "leak": 0.01
+   }
+  }
+ ],
+ "analytic_noise_limited_snr_dB_27C": 89.9
+}

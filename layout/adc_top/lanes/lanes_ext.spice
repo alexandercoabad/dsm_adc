@@ -1,0 +1,24 @@
+* NGSPICE file created from lanes.ext - technology: sky130A
+
+C0 vddl_lane m2_108310_26040# 0.30902f
+C1 vddl_lane clk_lane 0.67857f
+C2 vddl_lane gnd_lane 19.8669f
+C3 vddl_lane m2_85310_13440# 0.92742f
+C4 vddl_lane q 0.10544f
+C5 m2_108310_26040# clk_lane 0.23449f
+C6 m2_108310_26040# gnd_lane 0.48734f
+C7 m2_108310_26040# m2_85310_13440# 2.43444f
+C8 m2_108310_26040# rst_n 0.55317f
+C9 clk_lane gnd_lane 16.7167f
+C10 gnd_lane m2_85310_13440# 2.62296f
+C11 gnd_lane q 0.79392f
+C12 gnd_lane rst_n 0.28652f
+C13 m2_85310_13440# q 0.23959f
+C14 m2_85310_13440# rst_n 0.16117f
+C15 rst_n VSUBS 4.93854f
+C16 q VSUBS 2.61604f
+C17 m2_85310_13440# VSUBS 14.9446f
+C18 gnd_lane VSUBS 62.9084f
+C19 clk_lane VSUBS 36.7386f
+C20 m2_108310_26040# VSUBS 5.18307f
+C21 vddl_lane VSUBS 24.0459f
