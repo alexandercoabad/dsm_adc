@@ -1,0 +1,5 @@
+# Tile wire-resistance check (29 Nov 2026) — IN PROGRESS
+Flow: `mkmod.py` (tile without decimator/shifters -> tile_mod.gds), `rc.tcl` (Magic flat `extresist`, tolerance 10 ohm), `net_res.py` (worst terminal-to-terminal path per net, `net_res_tile.txt`), `make_tile_rc.py` (-> `tile_rcs_pruned.spice`, 604 R, supplies lumped, plate overlap 297 fF removed; `tile_rcsn_pruned.spice` = same without ad/as/pd/ps), `run_rc_tile.sh` (rcsn tt, then rcs tt, 4096 samples, 10 Gohm out-g leak as in the other runs).
+Worst wire paths (include block-internal metal): clkgen phases 0.9-1.8 kohm, ua[4] 1298, ua[3] 1260, q 879, qb 819, g 331, cs_b 288, cs_t 283, ua[2] 192 ohm; with 30-100 fF per net, RC is about 0.1 ns against a 488 ns half period.
+SNDR results: pending (rcsn matched to pexn 58.84 dB, rcs matched to pexp 56.39 dB).
+Note: `layout/tile2x2/pex/tb_top_sndr.py` in the repo has `import simlib` inside a comment (end of line 5), so it raises NameError as committed; `tb_top_sndr.py` here has the import as a real line and the 'rcs'/'rcsn' netlist kinds.
