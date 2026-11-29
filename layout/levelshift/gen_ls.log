@@ -1,0 +1,3 @@
+order N ['n_n2', 'n_n1'] order P ['p_p2', 'p_p1'] cost 5245
+extra gaps [0, 0, 0, 0] channel conflicts 0 iterations 0
+seed 1 conflicts 0 tracks 5 width um 15.700000000000001

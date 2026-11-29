@@ -1,0 +1,27 @@
+Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_5XJSMP in circuit levelshift (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__pfet_g5v0d10v5_BTZ5PE in circuit levelshift (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_RJ9VG4 in circuit levelshift (0)(1 instance)
+Flattening unmatched subcell sky130_fd_pr__nfet_g5v0d10v5_9BDQA4 in circuit levelshift (0)(1 instance)
+
+Subcircuit summary:
+Circuit 1: levelshift                      |Circuit 2: lvl_dn                          
+-------------------------------------------|-------------------------------------------
+sky130_fd_pr__pfet_g5v0d10v5 (2)           |sky130_fd_pr__pfet_g5v0d10v5 (2)           
+sky130_fd_pr__nfet_g5v0d10v5 (2)           |sky130_fd_pr__nfet_g5v0d10v5 (2)           
+Number of devices: 4                       |Number of devices: 4                       
+Number of nets: 5                          |Number of nets: 5                          
+---------------------------------------------------------------------------------------
+Circuits match uniquely.
+Netlists match uniquely.
+
+Subcircuit pins:
+Circuit 1: levelshift                      |Circuit 2: lvl_dn                          
+-------------------------------------------|-------------------------------------------
+in                                         |in                                         
+out                                        |out                                        
+gnd                                        |gnd                                        
+vddl                                       |vddl                                       
+---------------------------------------------------------------------------------------
+Cell pin lists are equivalent.
+Device classes levelshift and lvl_dn are equivalent.
+Circuits match uniquely.

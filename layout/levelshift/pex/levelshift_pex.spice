@@ -1,0 +1,43 @@
+* NGSPICE file created from levelshift.ext - technology: sky130A
+
+.subckt sky130_fd_pr__pfet_g5v0d10v5_5XJSMP B D S G VSUBS
+X0 S G D B sky130_fd_pr__pfet_g5v0d10v5 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.5
+C0 S VSUBS 0.3418f
+C1 D VSUBS 0.3418f
+C2 G VSUBS 0.39607f
+C3 B VSUBS 2.77871f
+.ends
+
+.subckt sky130_fd_pr__pfet_g5v0d10v5_BTZ5PE B D S G VSUBS
+X0 S G D B sky130_fd_pr__pfet_g5v0d10v5 ad=1.16 pd=8.58 as=1.16 ps=8.58 w=4 l=0.5
+C0 S VSUBS 0.65192f
+C1 D VSUBS 0.65192f
+C2 G VSUBS 0.39607f
+C3 B VSUBS 3.82419f
+.ends
+
+.subckt sky130_fd_pr__nfet_g5v0d10v5_RJ9VG4 B D S G
+X0 S G D B sky130_fd_pr__nfet_g5v0d10v5 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.5
+C0 S B 0.18675f
+C1 D B 0.18675f
+C2 G B 0.38281f
+.ends
+
+.subckt sky130_fd_pr__nfet_g5v0d10v5_9BDQA4 B D S G
+X0 S G D B sky130_fd_pr__nfet_g5v0d10v5 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.5
+C0 S B 0.3418f
+C1 D B 0.3418f
+C2 G B 0.38281f
+.ends
+
+.subckt levelshift gnd in out vddl
+Xp_p1 vddl p_p2/G vddl in gnd sky130_fd_pr__pfet_g5v0d10v5_5XJSMP
+Xp_p2 vddl out vddl p_p2/G gnd sky130_fd_pr__pfet_g5v0d10v5_BTZ5PE
+Xn_n1 gnd p_p2/G gnd in sky130_fd_pr__nfet_g5v0d10v5_RJ9VG4
+Xn_n2 gnd out gnd p_p2/G sky130_fd_pr__nfet_g5v0d10v5_9BDQA4
+C0 out gnd 1.52301f
+C1 p_p2/G gnd 2.94975f
+C2 in gnd 2.27452f
+C3 vddl gnd 4.39397f
+.ends
+
