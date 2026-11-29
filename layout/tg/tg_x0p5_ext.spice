@@ -1,0 +1,15 @@
+* NGSPICE file created from tg_x0p5.ext - technology: sky130A
+
+.subckt sky130_fd_pr__nfet_g5v0d10v5_2PPV84 B D S G
+X0 S G D B sky130_fd_pr__nfet_g5v0d10v5 ad=1.16 pd=8.58 as=1.16 ps=8.58 w=4 l=0.5
+.ends
+
+.subckt sky130_fd_pr__pfet_g5v0d10v5_QUWD6C B D S G
+X0 S G D B sky130_fd_pr__pfet_g5v0d10v5 ad=3.48 pd=24.58 as=3.48 ps=24.58 w=12 l=0.5
+.ends
+
+.subckt tg_x0p5 a b en enb vss vdd
+Xmn vss a b en sky130_fd_pr__nfet_g5v0d10v5_2PPV84
+Xmp vdd a b enb sky130_fd_pr__pfet_g5v0d10v5_QUWD6C
+.ends
+

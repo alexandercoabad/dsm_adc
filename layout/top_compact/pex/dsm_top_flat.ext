@@ -1,0 +1,1401 @@
+timestamp 0
+version 8.3
+tech sky130A
+style ngspice()
+scale 1000 1 500000
+resistclasses 4400000 2200000 950000 3050000 120000 197000 114000 191000 120000 197000 114000 191000 48200 319800 2000000 48200 48200 12800 125 125 47 47 29 5
+parameters sky130_fd_pr__nfet_g5v0d10v5 l=l w=w a1=as p1=ps a2=ad p2=pd
+parameters sky130_fd_pr__nfet_20v0 l=l w=w a1=as a2=ad p1=ps p2=pd
+parameters sky130_fd_pr__nfet_g5v0d16v0 l=l w=w a1=as p1=ps a2=ad p2=pd
+parameters sky130_fd_pr__pfet_g5v0d10v5 l=l w=w a1=as p1=ps a2=ad p2=pd
+parameters sky130_fd_pr__pfet_20v0 l=l w=w a1=as a2=ad p1=ps p2=pd
+parameters sky130_fd_pr__pfet_g5v0d16v0 l=l w=w a1=as p1=ps a2=ad p2=pd
+parameters sky130_fd_pr__cap_mim_m3_1 w=w l=l
+node "tg_x0p5_mf_4.b" 17106 7333.77 11955 8243 mvndif 0 0 0 0 0 0 0 0 0 0 0 0 92800 3432 185600 6864 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 164832 10104 274722 11526 233352 5444 904720 26124 38407826 42834 2003200 13160 0 0
+equiv "tg_x0p5_mf_4.b" "cap_array_0.c1r0.C1"
+equiv "tg_x0p5_mf_4.b" "cap_array_0.c1r1.C1"
+equiv "tg_x0p5_mf_4.b" "cap_array_0.cs_t"
+equiv "tg_x0p5_mf_4.b" "tg_x0p5_mf_3.mp.D2"
+equiv "tg_x0p5_mf_4.b" "tg_x0p5_mf_3.mp.D0"
+equiv "tg_x0p5_mf_4.b" "tg_x0p5_mf_3.mn.D"
+equiv "tg_x0p5_mf_4.b" "tg_x0p5_mf_3.a"
+equiv "tg_x0p5_mf_4.b" "tg_x0p5_mf_4.mp.S2"
+equiv "tg_x0p5_mf_4.b" "tg_x0p5_mf_4.mp.S1"
+equiv "tg_x0p5_mf_4.b" "tg_x0p5_mf_4.mn.S"
+node "vin" 8226 4813.08 8997 8243 mvndif 0 0 0 0 0 0 0 0 0 0 0 0 46400 1716 92800 3432 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 82416 5052 131400 5550 116676 2722 525632 15156 860616 13388 0 0 0 0
+equiv "vin" "tg_x0p5_mf_5.mp.D2"
+equiv "vin" "tg_x0p5_mf_5.mp.D0"
+equiv "vin" "tg_x0p5_mf_5.mn.D"
+equiv "vin" "tg_x0p5_mf_5.a"
+node "ota_core_0.mn.S1" 37012 15584.2 44031 8308 mvndif 0 0 0 0 0 0 0 0 0 0 0 0 823600 30140 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 486880 29660 694000 30800 2589600 24696 0 0 0 0 0 0 0 0
+equiv "ota_core_0.mn.S1" "ota_core_0.hn.D18"
+equiv "ota_core_0.mn.S1" "ota_core_0.hn.D16"
+equiv "ota_core_0.mn.S1" "ota_core_0.hn.D14"
+equiv "ota_core_0.mn.S1" "ota_core_0.hn.D12"
+equiv "ota_core_0.mn.S1" "ota_core_0.hn.D10"
+equiv "ota_core_0.mn.S1" "ota_core_0.hn.D8"
+equiv "ota_core_0.mn.S1" "ota_core_0.hn.D6"
+equiv "ota_core_0.mn.S1" "ota_core_0.hn.D4"
+equiv "ota_core_0.mn.S1" "ota_core_0.hn.D2"
+equiv "ota_core_0.mn.S1" "ota_core_0.hn.D0"
+equiv "ota_core_0.mn.S1" "ota_core_0.mn.S7"
+equiv "ota_core_0.mn.S1" "ota_core_0.mn.S5"
+equiv "ota_core_0.mn.S1" "ota_core_0.mn.S3"
+node "vcm_replica_0.mn.S" 7094 3638.83 3715 8308 mvndif 0 0 0 0 0 0 0 0 0 0 0 0 155324 5820 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 92140 5692 134068 5996 454400 5024 0 0 0 0 0 0 0 0
+equiv "vcm_replica_0.mn.S" "vcm_replica_0.hn.D2"
+equiv "vcm_replica_0.mn.S" "vcm_replica_0.hn.D0"
+node "vrn" 8229 3561.13 14597 12233 mvndif 0 0 0 0 0 0 0 0 0 0 0 0 46400 1716 92800 3432 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 82416 5052 131400 5550 116676 2722 986232 28316 659716 7648 0 0 0 0
+equiv "vrn" "tg_x0p5_mf_0.mp.D2"
+equiv "vrn" "tg_x0p5_mf_0.mp.D0"
+equiv "vrn" "tg_x0p5_mf_0.mn.D"
+equiv "vrn" "tg_x0p5_mf_0.a"
+node "vrp" 8226 2521.58 11797 12233 mvndif 0 0 0 0 0 0 0 0 0 0 0 0 46400 1716 92800 3432 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 82416 5052 127752 5436 116676 2722 751032 21596 517616 3588 0 0 0 0
+equiv "vrp" "tg_x0p5_mf_1.mp.D2"
+equiv "vrp" "tg_x0p5_mf_1.mp.D0"
+equiv "vrp" "tg_x0p5_mf_1.mn.D"
+equiv "vrp" "tg_x0p5_mf_1.a"
+node "tg_x0p5_mf_5.b" 17105 24073.5 9155 8243 mvndif 0 0 0 0 0 0 0 0 0 0 0 0 92800 3432 185600 6864 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 164832 10104 259264 11006 233352 5444 45437188 77800 1235440 27944 2003200 13160 0 0
+equiv "tg_x0p5_mf_5.b" "cap_array_0.c1r0.C2"
+equiv "tg_x0p5_mf_5.b" "cap_array_0.c1r1.C2"
+equiv "tg_x0p5_mf_5.b" "cap_array_0.cs_b"
+equiv "tg_x0p5_mf_5.b" "tg_x0p5_mf_2.mp.S2"
+equiv "tg_x0p5_mf_5.b" "tg_x0p5_mf_2.mp.S1"
+equiv "tg_x0p5_mf_5.b" "tg_x0p5_mf_2.mn.S"
+equiv "tg_x0p5_mf_5.b" "tg_x0p5_mf_2.b"
+equiv "tg_x0p5_mf_5.b" "tg_x0p5_mf_5.mp.S2"
+equiv "tg_x0p5_mf_5.b" "tg_x0p5_mf_5.mp.S1"
+equiv "tg_x0p5_mf_5.b" "tg_x0p5_mf_5.mn.S"
+node "tg_x0p5_mf_2.a" 25972 2919.26 8997 12233 mvndif 0 0 0 0 0 0 0 0 0 0 0 0 139200 5148 278400 10296 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 247248 15156 392654 16642 338780 7566 428079 12362 0 0 0 0 0 0
+equiv "tg_x0p5_mf_2.a" "tg_x0p5_mf_0.mp.S2"
+equiv "tg_x0p5_mf_2.a" "tg_x0p5_mf_0.mp.S1"
+equiv "tg_x0p5_mf_2.a" "tg_x0p5_mf_0.mn.S"
+equiv "tg_x0p5_mf_2.a" "tg_x0p5_mf_0.b"
+equiv "tg_x0p5_mf_2.a" "tg_x0p5_mf_1.mp.S2"
+equiv "tg_x0p5_mf_2.a" "tg_x0p5_mf_1.mp.S1"
+equiv "tg_x0p5_mf_2.a" "tg_x0p5_mf_1.mn.S"
+equiv "tg_x0p5_mf_2.a" "tg_x0p5_mf_1.b"
+equiv "tg_x0p5_mf_2.a" "tg_x0p5_mf_2.mp.D2"
+equiv "tg_x0p5_mf_2.a" "tg_x0p5_mf_2.mp.D0"
+equiv "tg_x0p5_mf_2.a" "tg_x0p5_mf_2.mn.D"
+node "g" 31556 28670.6 14755 8243 mvndif 0 0 0 0 0 0 0 0 0 0 0 0 46400 1716 92800 3432 0 0 0 0 0 0 0 0 0 0 0 0 0 0 15846400 111232 0 0 1328176 78604 1839104 83776 122452 3026 1582252 45620 79850128 119412 0 0 0 0
+equiv "g" "cap_array_0.c0r0.C1"
+equiv "g" "cap_array_0.c0r1.C1"
+equiv "g" "cap_array_0.c2r0.C1"
+equiv "g" "cap_array_0.c2r1.C1"
+equiv "g" "cap_array_0.g"
+equiv "g" "ota_core_0.mn.G"
+equiv "g" "ota_core_0.mp.G"
+equiv "g" "ota_core_0.g"
+equiv "g" "tg_x0p5_mf_3.mp.S2"
+equiv "g" "tg_x0p5_mf_3.mp.S1"
+equiv "g" "tg_x0p5_mf_3.mn.S"
+equiv "g" "tg_x0p5_mf_3.b"
+node "comp_compact_0.n_tail.D" 7775 2588.81 49982 19500 mvndif 0 0 0 0 0 0 0 0 0 0 0 0 185600 6632 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 109344 6568 152640 6720 79840 2808 217680 7464 0 0 0 0 0 0
+equiv "comp_compact_0.n_tail.D" "comp_compact_0.n_pair.S1"
+node "vcm" 22889 23082.1 2886 12405 mvpdif 0 0 0 0 0 0 0 0 0 0 0 0 92800 3432 204160 7620 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2236000 18844 0 0 369648 22628 606533 26494 967588 14734 3429440 98862 1624112 35616 0 0 0 0
+equiv "vcm" "comp_compact_0.n_pair.G1"
+equiv "vcm" "comp_compact_0.inn"
+equiv "vcm" "tg_x0p5_mf_4.mp.D2"
+equiv "vcm" "tg_x0p5_mf_4.mp.D0"
+equiv "vcm" "tg_x0p5_mf_4.mn.D"
+equiv "vcm" "tg_x0p5_mf_4.a"
+equiv "vcm" "vcm_replica_0.mn.G"
+equiv "vcm" "vcm_replica_0.mn.D"
+equiv "vcm" "vcm_replica_0.mp.D4"
+equiv "vcm" "vcm_replica_0.mp.D2"
+equiv "vcm" "vcm_replica_0.mp.G"
+equiv "vcm" "vcm_replica_0.mp.D0"
+equiv "vcm" "vcm_replica_0.vcm"
+node "out" 68270 59421.5 38283 12779 mvpdif 0 0 0 0 0 0 0 0 0 0 0 0 232000 8580 788800 29172 0 0 0 0 0 0 0 0 0 0 0 0 0 0 177600 3752 0 0 611184 37584 885806 39464 5194296 52506 89888860 127426 6098880 110600 0 0 0 0
+equiv "out" "cap_array_0.c0r0.C2"
+equiv "out" "cap_array_0.c0r1.C2"
+equiv "out" "cap_array_0.c2r0.C2"
+equiv "out" "cap_array_0.c2r1.C2"
+equiv "out" "cap_array_0.ci_b"
+equiv "out" "comp_compact_0.n_pair.G0"
+equiv "out" "comp_compact_0.inp"
+equiv "out" "ota_core_0.mn.D6"
+equiv "out" "ota_core_0.mn.D4"
+equiv "out" "ota_core_0.mn.D2"
+equiv "out" "ota_core_0.mn.D0"
+equiv "out" "ota_core_0.mp.D30"
+equiv "out" "ota_core_0.mp.D28"
+equiv "out" "ota_core_0.mp.D26"
+equiv "out" "ota_core_0.mp.D24"
+equiv "out" "ota_core_0.mp.D22"
+equiv "out" "ota_core_0.mp.D20"
+equiv "out" "ota_core_0.mp.D18"
+equiv "out" "ota_core_0.mp.D16"
+equiv "out" "ota_core_0.mp.D14"
+equiv "out" "ota_core_0.mp.D12"
+equiv "out" "ota_core_0.mp.D10"
+equiv "out" "ota_core_0.mp.D8"
+equiv "out" "ota_core_0.mp.D6"
+equiv "out" "ota_core_0.mp.D4"
+equiv "out" "ota_core_0.mp.D2"
+equiv "out" "ota_core_0.mp.D0"
+equiv "out" "ota_core_0.out"
+node "clkgen_0.n_cn.S1" 1879 431.422 5334 19900 mvndif 0 0 0 0 0 0 0 0 0 0 0 0 46400 1716 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 27472 1684 36800 1692 0 0 0 0 0 0 0 0 0 0
+node "qb" 24709 28097.7 12548 12136 p 0 0 0 0 0 0 0 0 0 0 0 0 92800 3316 278400 9832 0 0 0 0 0 0 0 0 0 0 0 0 0 0 395800 8716 0 0 261392 15852 393294 17634 887508 30078 3704804 107244 1653436 38212 0 0 0 0
+equiv "qb" "comp_compact_0.n_buf.D0"
+equiv "qb" "comp_compact_0.p_b1.D0"
+equiv "qb" "comp_compact_0.qb"
+equiv "qb" "tg_x0p5_mf_0.mn.G"
+equiv "qb" "tg_x0p5_mf_0.en"
+equiv "qb" "tg_x0p5_mf_1.mp.G"
+equiv "qb" "tg_x0p5_mf_1.enb"
+node "comp_compact_0.p_cs1.S1" 2941 0 61168 25069 mvpdif 0 0 0 0 0 0 0 0 0 0 0 0 0 0 46400 1716 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 27472 1684 36800 1692 0 0 0 0 0 0 0 0 0 0
+node "q" 24704 23221 11855 12145 p 0 0 0 0 0 0 0 0 0 0 0 0 92800 3316 278400 9832 0 0 0 0 0 0 0 0 0 0 0 0 0 0 395800 8716 0 0 261392 15852 400669 17860 708348 24106 3951024 114476 1481236 32332 0 0 0 0
+equiv "q" "comp_compact_0.p_b2.D0"
+equiv "q" "comp_compact_0.q"
+equiv "q" "tg_x0p5_mf_0.mp.G"
+equiv "q" "tg_x0p5_mf_0.enb"
+equiv "q" "tg_x0p5_mf_1.mn.G"
+equiv "q" "tg_x0p5_mf_1.en"
+node "comp_compact_0.p_cs2.S1" 2941 0 57452 25069 mvpdif 0 0 0 0 0 0 0 0 0 0 0 0 0 0 46400 1716 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 27472 1684 36800 1692 0 0 0 0 0 0 0 0 0 0
+node "comp_compact_0.p_b1.G0" 8559 8338.91 54706 20112 p 0 0 0 0 0 0 0 0 0 0 0 0 11600 516 46400 1716 0 0 0 0 0 0 0 0 0 0 0 0 0 0 833400 17668 0 0 68544 4848 104560 5350 693580 21806 379200 13592 629592 21428 0 0 0 0
+equiv "comp_compact_0.p_b1.G0" "comp_compact_0.n_buf.G0"
+equiv "comp_compact_0.p_b1.G0" "comp_compact_0.n_cs2.G1"
+equiv "comp_compact_0.p_b1.G0" "comp_compact_0.n_cs1.S1"
+equiv "comp_compact_0.p_b1.G0" "comp_compact_0.p_cs2.G1"
+equiv "comp_compact_0.p_b1.G0" "comp_compact_0.p_b1.G1"
+node "comp_compact_0.p_cs1.G0" 3034 4681.16 53884 20200 mvndif 0 0 0 0 0 0 0 0 0 0 0 0 11600 516 23200 916 0 0 0 0 0 0 0 0 0 0 0 0 0 0 137000 3140 0 0 34544 2440 54288 2732 526360 17108 420420 14542 229536 7872 0 0 0 0
+equiv "comp_compact_0.p_cs1.G0" "comp_compact_0.n_cs1.G0"
+node "comp_compact_0.p_cs2.G0" 3027 4653.77 53568 20200 mvndif 0 0 0 0 0 0 0 0 0 0 0 0 11600 516 23200 916 0 0 0 0 0 0 0 0 0 0 0 0 0 0 137000 3140 0 0 34544 2440 54288 2732 322360 10308 302820 10622 347136 11792 0 0 0 0
+equiv "comp_compact_0.p_cs2.G0" "comp_compact_0.n_cs2.G0"
+equiv "comp_compact_0.p_cs2.G0" "comp_compact_0.n_iso.D0"
+equiv "comp_compact_0.p_cs2.G0" "comp_compact_0.p_iso.D0"
+node "comp_compact_0.n_x4.S" 7407 2401.84 50138 25269 mvpdif 0 0 0 0 0 0 0 0 0 0 0 0 139200 5032 23200 916 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 96016 5852 136960 6080 197320 6788 206480 7132 193908 6574 0 0 0 0
+node "comp_compact_0.p_rs2.D0" 7406 2177.9 49822 25269 mvpdif 0 0 0 0 0 0 0 0 0 0 0 0 139200 5032 23200 916 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 96016 5852 136960 6080 154840 5372 240080 8252 177108 6014 0 0 0 0
+equiv "comp_compact_0.p_rs2.D0" "comp_compact_0.n_pair.D0"
+equiv "comp_compact_0.p_rs2.D0" "comp_compact_0.n_x3.S"
+node "comp_compact_0.p_x.D0" 12343 5135.88 51200 25269 mvpdif 0 0 0 0 0 0 0 0 0 0 0 0 46400 1716 116000 4232 0 0 0 0 0 0 0 0 0 0 0 0 0 0 374000 8280 0 0 123216 7996 179456 8504 424560 13144 511200 17992 545472 18624 0 0 0 0
+equiv "comp_compact_0.p_x.D0" "comp_compact_0.n_x3.D"
+equiv "comp_compact_0.p_x.D0" "comp_compact_0.n_x4.G"
+equiv "comp_compact_0.p_x.D0" "comp_compact_0.n_iso.G0"
+equiv "comp_compact_0.p_x.D0" "comp_compact_0.p_rs1.D0"
+equiv "comp_compact_0.p_x.D0" "comp_compact_0.p_iso.G0"
+equiv "comp_compact_0.p_x.D0" "comp_compact_0.p_x.G1"
+node "comp_compact_0.p_x.G0" 12344 4900.73 51516 25269 mvpdif 0 0 0 0 0 0 0 0 0 0 0 0 46400 1716 116000 4232 0 0 0 0 0 0 0 0 0 0 0 0 0 0 374000 8280 0 0 123216 7996 179456 8504 442560 13744 561600 19672 478272 16384 0 0 0 0
+equiv "comp_compact_0.p_x.G0" "comp_compact_0.n_x3.G"
+equiv "comp_compact_0.p_x.G0" "comp_compact_0.n_x4.D"
+equiv "comp_compact_0.p_x.G0" "comp_compact_0.n_iso.G1"
+equiv "comp_compact_0.p_x.G0" "comp_compact_0.p_iso.G1"
+node "comp_compact_0.p_b2.G0" 8556 7070.64 54648 20200 mvndif 0 0 0 0 0 0 0 0 0 0 0 0 11600 516 46400 1716 0 0 0 0 0 0 0 0 0 0 0 0 0 0 833400 17668 0 0 68544 4848 104560 5350 628180 19626 530400 18632 427992 14708 0 0 0 0
+equiv "comp_compact_0.p_b2.G0" "comp_compact_0.n_buf.G1"
+equiv "comp_compact_0.p_b2.G0" "comp_compact_0.n_cs2.S1"
+equiv "comp_compact_0.p_b2.G0" "comp_compact_0.n_cs1.G1"
+equiv "comp_compact_0.p_b2.G0" "comp_compact_0.p_cs1.G1"
+equiv "comp_compact_0.p_b2.G0" "comp_compact_0.p_b2.G1"
+node "clkgen_0.n_dg1.D0" 3645 7972.19 21136 20200 mvndif 0 0 0 0 0 0 0 0 0 0 0 0 11600 516 23200 916 0 0 0 0 0 0 0 0 0 0 0 0 0 0 776000 5140 0 0 129744 8040 183088 8332 1112960 36608 280740 9966 914184 23694 0 0 0 0
+equiv "clkgen_0.n_dg1.D0" "clkgen_0.p_dg1.G1"
+equiv "clkgen_0.n_dg1.D0" "clkgen_0.p_dg1.D0"
+equiv "clkgen_0.n_dg1.D0" "clkgen_0.c_XCgdg1_0.C1"
+equiv "clkgen_0.n_dg1.D0" "clkgen_0.n_dg1.G1"
+node "tg_x0p5_mf_5.enb" 23987 14260.4 9748 8146 p 0 0 0 0 0 0 0 0 0 0 0 0 92800 3316 278400 9832 0 0 0 0 0 0 0 0 0 0 0 0 0 0 298200 6564 0 0 250648 15084 358142 16032 2015372 67442 1844915 54640 1261748 37044 0 0 0 0
+equiv "tg_x0p5_mf_5.enb" "clkgen_0.p_e3.D0"
+equiv "tg_x0p5_mf_5.enb" "clkgen_0.n_e3.D"
+equiv "tg_x0p5_mf_5.enb" "clkgen_0.p1b"
+equiv "tg_x0p5_mf_5.enb" "tg_x0p5_mf_5.mp.G"
+node "tg_x0p5_mf_5.en" 27397 21636.9 9055 8155 p 0 0 0 0 0 0 0 0 0 0 0 0 92800 3316 278400 9832 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1570000 21820 0 0 358360 22100 532311 23948 2311352 75968 2333404 69892 2416532 75238 0 0 0 0
+equiv "tg_x0p5_mf_5.en" "clkgen_0.p_dg1.G0"
+equiv "tg_x0p5_mf_5.en" "clkgen_0.p_e3.G1"
+equiv "tg_x0p5_mf_5.en" "clkgen_0.p_e3.G0"
+equiv "tg_x0p5_mf_5.en" "clkgen_0.p_e2.D0"
+equiv "tg_x0p5_mf_5.en" "clkgen_0.n_e3.G"
+equiv "tg_x0p5_mf_5.en" "clkgen_0.n_e2.D"
+equiv "tg_x0p5_mf_5.en" "clkgen_0.n_dg1.G0"
+equiv "tg_x0p5_mf_5.en" "clkgen_0.p1"
+equiv "tg_x0p5_mf_5.en" "tg_x0p5_mf_5.mn.G"
+node "clkgen_0.n_e2.G" 14698 5470.25 24136 19412 p 0 0 0 0 0 0 0 0 0 0 0 0 46400 1716 139200 4916 0 0 0 0 0 0 0 0 0 0 0 0 0 0 696400 14528 0 0 129744 8176 184512 8538 648700 20894 467460 16270 327564 11250 0 0 0 0
+equiv "clkgen_0.n_e2.G" "clkgen_0.p_e2.G1"
+equiv "clkgen_0.n_e2.G" "clkgen_0.p_e2.G0"
+equiv "clkgen_0.n_e2.G" "clkgen_0.p_e1.D"
+equiv "clkgen_0.n_e2.G" "clkgen_0.n_e1.D"
+node "clkgen_0.n_de.D0" 3657 7985.26 9294 20200 mvndif 0 0 0 0 0 0 0 0 0 0 0 0 11600 516 23200 916 0 0 0 0 0 0 0 0 0 0 0 0 0 0 776000 5140 0 0 129744 8040 183088 8332 1443860 47638 263940 9406 922584 23974 0 0 0 0
+equiv "clkgen_0.n_de.D0" "clkgen_0.p_de.G1"
+equiv "clkgen_0.n_de.D0" "clkgen_0.p_de.D0"
+equiv "clkgen_0.n_de.D0" "clkgen_0.c_XCgde_0.C1"
+equiv "clkgen_0.n_de.D0" "clkgen_0.n_de.G1"
+node "clkgen_0.n_e1.G" 4141 9074.84 11010 20200 mvndif 0 0 0 0 0 0 0 0 0 0 0 0 11600 516 23200 916 0 0 0 0 0 0 0 0 0 0 0 0 0 0 357000 7540 0 0 34544 2440 54288 2732 2018420 66790 481140 16646 677784 15814 0 0 0 0
+equiv "clkgen_0.n_e1.G" "clkgen_0.c_XCgde_1.C1"
+equiv "clkgen_0.n_e1.G" "clkgen_0.p_e1.G"
+node "tg_x0p5_mf_4.enb" 23961 10424.5 12548 8146 p 0 0 0 0 0 0 0 0 0 0 0 0 92800 3316 278400 9832 0 0 0 0 0 0 0 0 0 0 0 0 0 0 298200 6564 0 0 250648 15084 362366 16160 1532492 51466 1291244 38440 837548 25004 0 0 0 0
+equiv "tg_x0p5_mf_4.enb" "clkgen_0.p_a3.D0"
+equiv "tg_x0p5_mf_4.enb" "clkgen_0.n_a3.D"
+equiv "tg_x0p5_mf_4.enb" "clkgen_0.p1ab"
+equiv "tg_x0p5_mf_4.enb" "tg_x0p5_mf_4.mp.G"
+node "clkgen_0.n_a1.D" 14698 5571.49 16288 19412 p 0 0 0 0 0 0 0 0 0 0 0 0 46400 1716 139200 4916 0 0 0 0 0 0 0 0 0 0 0 0 0 0 696400 14528 0 0 129744 8176 184512 8538 635740 20462 333060 11790 529164 17970 0 0 0 0
+equiv "clkgen_0.n_a1.D" "clkgen_0.p_a2.G1"
+equiv "clkgen_0.n_a1.D" "clkgen_0.p_a2.G0"
+equiv "clkgen_0.n_a1.D" "clkgen_0.p_a1.D"
+equiv "clkgen_0.n_a1.D" "clkgen_0.n_a2.G"
+node "clkgen_0.p_n2.S1" 8817 0 21166 25809 mvpdif 0 0 0 0 0 0 0 0 0 0 0 0 0 0 139200 4916 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 81872 4884 110400 4892 0 0 0 0 0 0 0 0 0 0
+node "clkgen_0.n_n2.G1" 3923 7339.86 20430 20012 p 0 0 0 0 0 0 0 0 0 0 0 0 11600 516 23200 916 0 0 0 0 0 0 0 0 0 0 0 0 0 0 317000 6740 0 0 34544 2440 54288 2732 1274780 42002 476340 16486 702984 16654 0 0 0 0
+equiv "clkgen_0.n_n2.G1" "clkgen_0.c_XCgdg1_1.C1"
+equiv "clkgen_0.n_n2.G1" "clkgen_0.p_n2.G1"
+node "clk" 3359 11019.8 18738 20012 p 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 514000 11080 0 0 27200 2144 42496 2424 1280516 41638 1289352 39932 896304 15700 0 0 0 0
+equiv "clk" "clkgen_0.p_ck.G"
+equiv "clk" "clkgen_0.p_n2.G0"
+equiv "clk" "clkgen_0.n_ck.G"
+equiv "clk" "clkgen_0.n_n2.G0"
+equiv "clk" "clkgen_0.clk"
+node "clkgen_0.n_a1.G" 11888 5406.83 17052 19812 p 0 0 0 0 0 0 0 0 0 0 0 0 23200 916 139200 4916 0 0 0 0 0 0 0 0 0 0 0 0 0 0 357000 7540 0 0 109344 6840 155488 7132 431320 13940 295620 10382 407136 13792 0 0 0 0
+equiv "clkgen_0.n_a1.G" "clkgen_0.p_a1.G"
+equiv "clkgen_0.n_a1.G" "clkgen_0.n_n1.S1"
+node "clkgen_0.p_n1.S1" 8817 0 17928 25809 mvpdif 0 0 0 0 0 0 0 0 0 0 0 0 0 0 139200 4916 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 81872 4884 110400 4892 0 0 0 0 0 0 0 0 0 0
+node "clkgen_0.n_n1.G0" 7285 4538.64 17816 20012 p 0 0 0 0 0 0 0 0 0 0 0 0 23200 916 69600 2516 0 0 0 0 0 0 0 0 0 0 0 0 0 0 317000 6740 0 0 68544 4440 100288 4732 235080 7436 334980 11542 409536 13872 0 0 0 0
+equiv "clkgen_0.n_n1.G0" "clkgen_0.p_ck.D"
+equiv "clkgen_0.n_n1.G0" "clkgen_0.p_n1.G0"
+equiv "clkgen_0.n_n1.G0" "clkgen_0.n_ck.D"
+node "clkgen_0.n_b1.G" 11888 4909.45 15524 19812 p 0 0 0 0 0 0 0 0 0 0 0 0 23200 916 139200 4916 0 0 0 0 0 0 0 0 0 0 0 0 0 0 357000 7540 0 0 109344 6840 155488 7132 440800 14256 413220 14302 289536 9872 0 0 0 0
+equiv "clkgen_0.n_b1.G" "clkgen_0.p_b1.G"
+equiv "clkgen_0.n_b1.G" "clkgen_0.n_n2.S1"
+node "clkgen_0.n_n1.G1" 3939 9803.32 14096 20200 mvndif 0 0 0 0 0 0 0 0 0 0 0 0 11600 516 23200 916 0 0 0 0 0 0 0 0 0 0 0 0 0 0 317000 6740 0 0 34544 2440 54288 2732 1746380 57794 514580 17450 627384 14134 0 0 0 0
+equiv "clkgen_0.n_n1.G1" "clkgen_0.c_XCgdg2_1.C1"
+equiv "clkgen_0.n_n1.G1" "clkgen_0.p_n1.G1"
+node "clkgen_0.n_dg2.D0" 3648 8281.98 12380 20200 mvndif 0 0 0 0 0 0 0 0 0 0 0 0 11600 516 23200 916 0 0 0 0 0 0 0 0 0 0 0 0 0 0 776000 5140 0 0 129744 8040 183088 8332 1171900 38642 386500 13174 855384 21734 0 0 0 0
+equiv "clkgen_0.n_dg2.D0" "clkgen_0.p_dg2.G1"
+equiv "clkgen_0.n_dg2.D0" "clkgen_0.p_dg2.D0"
+equiv "clkgen_0.n_dg2.D0" "clkgen_0.c_XCgdg2_0.C1"
+equiv "clkgen_0.n_dg2.D0" "clkgen_0.n_dg2.G1"
+node "clkgen_0.n_b1.D" 14683 4623.03 14760 19412 p 0 0 0 0 0 0 0 0 0 0 0 0 46400 1716 139200 4916 0 0 0 0 0 0 0 0 0 0 0 0 0 0 696400 14528 0 0 129744 8176 184512 8538 233580 7094 494820 17030 277164 9570 0 0 0 0
+equiv "clkgen_0.n_b1.D" "clkgen_0.p_b2.G1"
+equiv "clkgen_0.n_b1.D" "clkgen_0.p_b2.G0"
+equiv "clkgen_0.n_b1.D" "clkgen_0.p_b1.D"
+equiv "clkgen_0.n_b1.D" "clkgen_0.n_b2.G"
+node "tg_x0p5_mf_3.enb" 26085 8513.93 9748 12136 p 0 0 0 0 0 0 0 0 0 0 0 0 92800 3316 278400 9832 0 0 0 0 0 0 0 0 0 0 0 0 0 0 596400 13128 0 0 282880 17116 425515 19212 639228 21802 693716 22076 1378690 39666 0 0 0 0
+equiv "tg_x0p5_mf_3.enb" "clkgen_0.p_b3.D0"
+equiv "tg_x0p5_mf_3.enb" "clkgen_0.n_b3.D"
+equiv "tg_x0p5_mf_3.enb" "clkgen_0.p2b"
+equiv "tg_x0p5_mf_3.enb" "tg_x0p5_mf_2.mp.G"
+equiv "tg_x0p5_mf_3.enb" "tg_x0p5_mf_2.enb"
+equiv "tg_x0p5_mf_3.enb" "tg_x0p5_mf_3.mp.G"
+node "clkgen_0.n_dc01.D0" 3662 19396.4 6972 20200 mvndif 0 0 0 0 0 0 0 0 0 0 0 0 11600 516 23200 916 0 0 0 0 0 0 0 0 0 0 0 0 0 0 776000 5140 0 0 129744 8040 183088 8332 1677020 55410 230340 8286 1639096 26390 0 0 0 0
+equiv "clkgen_0.n_dc01.D0" "clkgen_0.p_dc01.G1"
+equiv "clkgen_0.n_dc01.D0" "clkgen_0.p_dc01.D0"
+equiv "clkgen_0.n_dc01.D0" "clkgen_0.c_XCgdc_0.C1"
+equiv "clkgen_0.n_dc01.D0" "clkgen_0.n_dc01.G1"
+node "tg_x0p5_mf_3.en" 28007 13954.1 9055 12145 p 0 0 0 0 0 0 0 0 0 0 0 0 92800 3316 278400 9832 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1667600 23972 0 0 369104 22868 560555 25294 1052608 34156 1192864 39288 1688288 51030 0 0 0 0
+equiv "tg_x0p5_mf_3.en" "clkgen_0.p_b2.D0"
+equiv "tg_x0p5_mf_3.en" "clkgen_0.p_b3.G1"
+equiv "tg_x0p5_mf_3.en" "clkgen_0.p_b3.G0"
+equiv "tg_x0p5_mf_3.en" "clkgen_0.p_dg2.G0"
+equiv "tg_x0p5_mf_3.en" "clkgen_0.n_b2.D"
+equiv "tg_x0p5_mf_3.en" "clkgen_0.n_b3.G"
+equiv "tg_x0p5_mf_3.en" "clkgen_0.n_dg2.G0"
+equiv "tg_x0p5_mf_3.en" "clkgen_0.p2"
+equiv "tg_x0p5_mf_3.en" "tg_x0p5_mf_2.mn.G"
+equiv "tg_x0p5_mf_3.en" "tg_x0p5_mf_2.en"
+equiv "tg_x0p5_mf_3.en" "tg_x0p5_mf_3.mn.G"
+node "clkgen_0.cc" 13854 16551.5 6098 19900 mvndif 0 0 0 0 0 0 0 0 0 0 0 0 46400 1716 139200 4916 0 0 0 0 0 0 0 0 0 0 0 0 0 0 415200 9304 0 0 143344 9248 226505 10332 683156 21738 3397444 99858 713552 24142 0 0 0 0
+equiv "clkgen_0.cc" "comp_compact_0.n_tail.G"
+equiv "clkgen_0.cc" "comp_compact_0.p_rs1.G1"
+equiv "clkgen_0.cc" "comp_compact_0.p_rs1.G0"
+equiv "clkgen_0.cc" "comp_compact_0.p_rs2.G1"
+equiv "clkgen_0.cc" "comp_compact_0.p_rs2.G0"
+equiv "clkgen_0.cc" "comp_compact_0.clk"
+equiv "clkgen_0.cc" "clkgen_0.p_cb.D"
+equiv "clkgen_0.cc" "clkgen_0.n_cb.D"
+node "clkgen_0.n_dc23.D0" 3675 12208.2 2852 26809 mvpdif 0 0 0 0 0 0 0 0 0 0 0 0 11600 516 23200 916 0 0 0 0 0 0 0 0 0 0 0 0 0 0 776000 5140 0 0 129744 8040 183088 8332 2058940 68242 231460 8086 1630696 26110 0 0 0 0
+equiv "clkgen_0.n_dc23.D0" "clkgen_0.p_dc23.G1"
+equiv "clkgen_0.n_dc23.D0" "clkgen_0.p_dc23.D0"
+equiv "clkgen_0.n_dc23.D0" "clkgen_0.c_XCgdc_2.C1"
+equiv "clkgen_0.n_dc23.D0" "clkgen_0.n_dc23.G1"
+node "clkgen_0.n_dc23.G0" 3695 14606.6 2910 26712 p 0 0 0 0 0 0 0 0 0 0 0 0 11600 516 23200 916 0 0 0 0 0 0 0 0 0 0 0 0 0 0 776000 5140 0 0 129744 8040 183088 8332 2588220 85834 424100 14626 1538296 23030 0 0 0 0
+equiv "clkgen_0.n_dc23.G0" "clkgen_0.c_XCgdc_1.C1"
+equiv "clkgen_0.n_dc23.G0" "clkgen_0.p_dc23.G0"
+node "clkgen_0.n_cn.G1" 3584 13241.3 4568 26809 mvpdif 0 0 0 0 0 0 0 0 0 0 0 0 11600 516 23200 916 0 0 0 0 0 0 0 0 0 0 0 0 0 0 237000 5140 0 0 34544 2440 54288 2732 2605020 86394 439700 15146 1463896 20550 0 0 0 0
+equiv "clkgen_0.n_cn.G1" "clkgen_0.c_XCgdc_3.C1"
+equiv "clkgen_0.n_cn.G1" "clkgen_0.p_cn.G1"
+node "tg_x0p5_mf_4.en" 30105 20304 5234 19812 p 0 0 0 0 0 0 0 0 0 0 0 0 92800 3316 278400 9832 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2583000 32100 0 0 480760 29844 705093 31994 1937352 62352 1189584 40144 2470988 77554 0 0 0 0
+equiv "tg_x0p5_mf_4.en" "clkgen_0.p_a3.G1"
+equiv "tg_x0p5_mf_4.en" "clkgen_0.p_a3.G0"
+equiv "tg_x0p5_mf_4.en" "clkgen_0.p_de.G0"
+equiv "tg_x0p5_mf_4.en" "clkgen_0.p_a2.D0"
+equiv "tg_x0p5_mf_4.en" "clkgen_0.p_dc01.G0"
+equiv "tg_x0p5_mf_4.en" "clkgen_0.p_cn.G0"
+equiv "tg_x0p5_mf_4.en" "clkgen_0.n_a3.G"
+equiv "tg_x0p5_mf_4.en" "clkgen_0.n_a2.D"
+equiv "tg_x0p5_mf_4.en" "clkgen_0.n_dc01.G0"
+equiv "tg_x0p5_mf_4.en" "clkgen_0.n_de.G0"
+equiv "tg_x0p5_mf_4.en" "clkgen_0.n_cn.G0"
+equiv "tg_x0p5_mf_4.en" "clkgen_0.p1a"
+equiv "tg_x0p5_mf_4.en" "tg_x0p5_mf_4.mn.G"
+node "clkgen_0.n_cb.G" 8414 3707.96 5176 19900 mvndif 0 0 0 0 0 0 0 0 0 0 0 0 46400 1716 69600 2516 0 0 0 0 0 0 0 0 0 0 0 0 0 0 357000 7540 0 0 82144 5240 118688 5532 236800 7456 300420 10542 426336 14432 0 0 0 0
+equiv "clkgen_0.n_cb.G" "clkgen_0.p_cb.G"
+equiv "clkgen_0.n_cb.G" "clkgen_0.p_cn.S1"
+equiv "clkgen_0.n_cb.G" "clkgen_0.n_cn.D0"
+node "ota_core_0.hp.D30" 265856 78965.6 38083 12482 nw 0 0 0 0 21068916 33016 0 0 0 0 0 0 1870848 64512 2540400 93052 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2612644 156220 2157040 95600 6852720 66752 0 0 0 0 0 0 0 0
+equiv "ota_core_0.hp.D30" "ota_core_0.mp.S31"
+equiv "ota_core_0.hp.D30" "ota_core_0.mp.S29"
+equiv "ota_core_0.hp.D30" "ota_core_0.mp.S27"
+equiv "ota_core_0.hp.D30" "ota_core_0.mp.S25"
+equiv "ota_core_0.hp.D30" "ota_core_0.mp.S23"
+equiv "ota_core_0.hp.D30" "ota_core_0.mp.S21"
+equiv "ota_core_0.hp.D30" "ota_core_0.mp.S19"
+equiv "ota_core_0.hp.D30" "ota_core_0.mp.S17"
+equiv "ota_core_0.hp.D30" "ota_core_0.mp.S15"
+equiv "ota_core_0.hp.D30" "ota_core_0.mp.S13"
+equiv "ota_core_0.hp.D30" "ota_core_0.mp.S11"
+equiv "ota_core_0.hp.D30" "ota_core_0.mp.S9"
+equiv "ota_core_0.hp.D30" "ota_core_0.mp.S7"
+equiv "ota_core_0.hp.D30" "ota_core_0.mp.S5"
+equiv "ota_core_0.hp.D30" "ota_core_0.mp.S3"
+equiv "ota_core_0.hp.D30" "ota_core_0.mp.S1"
+equiv "ota_core_0.hp.D30" "ota_core_0.mp.B"
+equiv "ota_core_0.hp.D30" "ota_core_0.hp.D0"
+equiv "ota_core_0.hp.D30" "ota_core_0.hp.D28"
+equiv "ota_core_0.hp.D30" "ota_core_0.hp.D26"
+equiv "ota_core_0.hp.D30" "ota_core_0.hp.D24"
+equiv "ota_core_0.hp.D30" "ota_core_0.hp.D22"
+equiv "ota_core_0.hp.D30" "ota_core_0.hp.D20"
+equiv "ota_core_0.hp.D30" "ota_core_0.hp.D18"
+equiv "ota_core_0.hp.D30" "ota_core_0.hp.D16"
+equiv "ota_core_0.hp.D30" "ota_core_0.hp.D14"
+equiv "ota_core_0.hp.D30" "ota_core_0.hp.D12"
+equiv "ota_core_0.hp.D30" "ota_core_0.hp.D10"
+equiv "ota_core_0.hp.D30" "ota_core_0.hp.D8"
+equiv "ota_core_0.hp.D30" "ota_core_0.hp.D6"
+equiv "ota_core_0.hp.D30" "ota_core_0.hp.D4"
+equiv "ota_core_0.hp.D30" "ota_core_0.hp.D2"
+equiv "ota_core_0.hp.D30" "ota_core_0.hp.D58"
+equiv "ota_core_0.hp.D30" "ota_core_0.hp.D56"
+equiv "ota_core_0.hp.D30" "ota_core_0.hp.D54"
+equiv "ota_core_0.hp.D30" "ota_core_0.hp.D52"
+equiv "ota_core_0.hp.D30" "ota_core_0.hp.D50"
+equiv "ota_core_0.hp.D30" "ota_core_0.hp.D48"
+equiv "ota_core_0.hp.D30" "ota_core_0.hp.D46"
+equiv "ota_core_0.hp.D30" "ota_core_0.hp.D44"
+equiv "ota_core_0.hp.D30" "ota_core_0.hp.D42"
+equiv "ota_core_0.hp.D30" "ota_core_0.hp.D40"
+equiv "ota_core_0.hp.D30" "ota_core_0.hp.D38"
+equiv "ota_core_0.hp.D30" "ota_core_0.hp.D36"
+equiv "ota_core_0.hp.D30" "ota_core_0.hp.D34"
+equiv "ota_core_0.hp.D30" "ota_core_0.hp.D32"
+node "vcm_replica_0.hp.D0" 45674 14336.5 2686 12108 nw 0 0 0 0 3391032 7964 0 0 0 0 0 0 417832 14408 372360 13884 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 479620 28164 334200 14760 1740720 17232 0 0 0 0 0 0 0 0
+equiv "vcm_replica_0.hp.D0" "vcm_replica_0.mp.S4"
+equiv "vcm_replica_0.hp.D0" "vcm_replica_0.mp.S3"
+equiv "vcm_replica_0.hp.D0" "vcm_replica_0.mp.S1"
+equiv "vcm_replica_0.hp.D0" "vcm_replica_0.mp.B"
+equiv "vcm_replica_0.hp.D0" "vcm_replica_0.hp.D8"
+equiv "vcm_replica_0.hp.D0" "vcm_replica_0.hp.D6"
+equiv "vcm_replica_0.hp.D0" "vcm_replica_0.hp.D4"
+equiv "vcm_replica_0.hp.D0" "vcm_replica_0.hp.D2"
+node "vdda" 960409 343655 2652 26512 nw 0 0 0 0 76388844 228832 0 0 0 0 0 0 11729456 404464 4486300 162008 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2672800 58256 0 0 10202028 585508 4607477 201366 7949136 175478 5558727 174742 10477132 327532 0 0 0 0
+equiv "vdda" "comp_compact_0.p_rs1.S1"
+equiv "vdda" "comp_compact_0.p_rs1.B"
+equiv "vdda" "comp_compact_0.p_rs2.S1"
+equiv "vdda" "comp_compact_0.p_rs2.B"
+equiv "vdda" "comp_compact_0.p_iso.S1"
+equiv "vdda" "comp_compact_0.p_iso.B"
+equiv "vdda" "comp_compact_0.p_x.S1"
+equiv "vdda" "comp_compact_0.p_x.B"
+equiv "vdda" "comp_compact_0.p_cs2.D0"
+equiv "vdda" "comp_compact_0.p_cs2.B"
+equiv "vdda" "comp_compact_0.p_cs1.D0"
+equiv "vdda" "comp_compact_0.p_cs1.B"
+equiv "vdda" "comp_compact_0.p_b2.S1"
+equiv "vdda" "comp_compact_0.p_b2.B"
+equiv "vdda" "comp_compact_0.p_b1.S1"
+equiv "vdda" "comp_compact_0.p_b1.B"
+equiv "vdda" "comp_compact_0.vdda"
+equiv "vdda" "clkgen_0.p_dg1.S1"
+equiv "vdda" "clkgen_0.p_dg1.B"
+equiv "vdda" "clkgen_0.p_e3.S1"
+equiv "vdda" "clkgen_0.p_e3.B"
+equiv "vdda" "clkgen_0.p_e2.S1"
+equiv "vdda" "clkgen_0.p_e2.B"
+equiv "vdda" "clkgen_0.p_e1.S"
+equiv "vdda" "clkgen_0.p_e1.B"
+equiv "vdda" "clkgen_0.p_a3.S1"
+equiv "vdda" "clkgen_0.p_a3.B"
+equiv "vdda" "clkgen_0.p_de.S1"
+equiv "vdda" "clkgen_0.p_de.B"
+equiv "vdda" "clkgen_0.p_a2.S1"
+equiv "vdda" "clkgen_0.p_a2.B"
+equiv "vdda" "clkgen_0.p_a1.S"
+equiv "vdda" "clkgen_0.p_a1.B"
+equiv "vdda" "clkgen_0.p_ck.S"
+equiv "vdda" "clkgen_0.p_ck.B"
+equiv "vdda" "clkgen_0.p_n2.D0"
+equiv "vdda" "clkgen_0.p_n2.B"
+equiv "vdda" "clkgen_0.p_n1.D0"
+equiv "vdda" "clkgen_0.p_n1.B"
+equiv "vdda" "clkgen_0.p_b2.S1"
+equiv "vdda" "clkgen_0.p_b2.B"
+equiv "vdda" "clkgen_0.p_b1.S"
+equiv "vdda" "clkgen_0.p_b1.B"
+equiv "vdda" "clkgen_0.p_b3.S1"
+equiv "vdda" "clkgen_0.p_b3.B"
+equiv "vdda" "clkgen_0.p_dg2.S1"
+equiv "vdda" "clkgen_0.p_dg2.B"
+equiv "vdda" "clkgen_0.p_cb.S"
+equiv "vdda" "clkgen_0.p_cb.B"
+equiv "vdda" "clkgen_0.p_dc01.S1"
+equiv "vdda" "clkgen_0.p_dc01.B"
+equiv "vdda" "clkgen_0.p_cn.D0"
+equiv "vdda" "clkgen_0.p_cn.B"
+equiv "vdda" "clkgen_0.p_dc23.S1"
+equiv "vdda" "clkgen_0.p_dc23.B"
+equiv "vdda" "clkgen_0.vdda"
+equiv "vdda" "ota_core_0.hn.G"
+equiv "vdda" "ota_core_0.hp.B"
+equiv "vdda" "ota_core_0.hp.S29"
+equiv "vdda" "ota_core_0.hp.S27"
+equiv "vdda" "ota_core_0.hp.S25"
+equiv "vdda" "ota_core_0.hp.S23"
+equiv "vdda" "ota_core_0.hp.S21"
+equiv "vdda" "ota_core_0.hp.S19"
+equiv "vdda" "ota_core_0.hp.S17"
+equiv "vdda" "ota_core_0.hp.S15"
+equiv "vdda" "ota_core_0.hp.S13"
+equiv "vdda" "ota_core_0.hp.S11"
+equiv "vdda" "ota_core_0.hp.S9"
+equiv "vdda" "ota_core_0.hp.S7"
+equiv "vdda" "ota_core_0.hp.S5"
+equiv "vdda" "ota_core_0.hp.S3"
+equiv "vdda" "ota_core_0.hp.S1"
+equiv "vdda" "ota_core_0.hp.S59"
+equiv "vdda" "ota_core_0.hp.S57"
+equiv "vdda" "ota_core_0.hp.S55"
+equiv "vdda" "ota_core_0.hp.S53"
+equiv "vdda" "ota_core_0.hp.S51"
+equiv "vdda" "ota_core_0.hp.S49"
+equiv "vdda" "ota_core_0.hp.S47"
+equiv "vdda" "ota_core_0.hp.S45"
+equiv "vdda" "ota_core_0.hp.S43"
+equiv "vdda" "ota_core_0.hp.S41"
+equiv "vdda" "ota_core_0.hp.S39"
+equiv "vdda" "ota_core_0.hp.S37"
+equiv "vdda" "ota_core_0.hp.S35"
+equiv "vdda" "ota_core_0.hp.S33"
+equiv "vdda" "ota_core_0.hp.S31"
+equiv "vdda" "ota_core_0.vdda"
+equiv "vdda" "ota_core_0.en"
+equiv "vdda" "tg_x0p5_mf_0.mp.B"
+equiv "vdda" "tg_x0p5_mf_0.vdd"
+equiv "vdda" "tg_x0p5_mf_1.mp.B"
+equiv "vdda" "tg_x0p5_mf_1.vdd"
+equiv "vdda" "tg_x0p5_mf_2.mp.B"
+equiv "vdda" "tg_x0p5_mf_2.vdd"
+equiv "vdda" "tg_x0p5_mf_3.mp.B"
+equiv "vdda" "tg_x0p5_mf_3.vdd"
+equiv "vdda" "tg_x0p5_mf_4.mp.B"
+equiv "vdda" "tg_x0p5_mf_4.vdd"
+equiv "vdda" "tg_x0p5_mf_5.mp.B"
+equiv "vdda" "tg_x0p5_mf_5.vdd"
+equiv "vdda" "vcm_replica_0.hn.G"
+equiv "vdda" "vcm_replica_0.hp.S9"
+equiv "vdda" "vcm_replica_0.hp.S7"
+equiv "vdda" "vcm_replica_0.hp.S5"
+equiv "vdda" "vcm_replica_0.hp.S3"
+equiv "vdda" "vcm_replica_0.hp.S1"
+equiv "vdda" "vcm_replica_0.hp.B"
+equiv "vdda" "vcm_replica_0.vdda"
+equiv "vdda" "vcm_replica_0.en"
+substrate "gnd" 828249 0 522 2660 pw 1555569656 432368 0 0 0 0 0 0 0 0 0 0 1859016 68744 8973064 309416 0 0 0 0 0 0 0 0 0 0 0 0 0 0 8108000 176160 0 0 7561960 427324 3108463 140112 10469692 222190 20027914 330674 4728928 127016 0 0 0 0
+equiv "gnd" "comp_compact_0.n_pair.B"
+equiv "gnd" "comp_compact_0.n_buf.S1"
+equiv "gnd" "comp_compact_0.n_buf.B"
+equiv "gnd" "comp_compact_0.n_x3.B"
+equiv "gnd" "comp_compact_0.n_x4.B"
+equiv "gnd" "comp_compact_0.n_tail.S"
+equiv "gnd" "comp_compact_0.n_tail.B"
+equiv "gnd" "comp_compact_0.n_cs2.D0"
+equiv "gnd" "comp_compact_0.n_cs2.B"
+equiv "gnd" "comp_compact_0.n_iso.S1"
+equiv "gnd" "comp_compact_0.n_iso.B"
+equiv "gnd" "comp_compact_0.n_cs1.D0"
+equiv "gnd" "comp_compact_0.n_cs1.B"
+equiv "gnd" "comp_compact_0.gnd"
+equiv "gnd" "clkgen_0.c_XCgdc_3.C2"
+equiv "gnd" "clkgen_0.c_XCgdc_1.C2"
+equiv "gnd" "clkgen_0.c_XCgde_1.C2"
+equiv "gnd" "clkgen_0.c_XCgdg2_1.C2"
+equiv "gnd" "clkgen_0.c_XCgdg1_1.C2"
+equiv "gnd" "clkgen_0.c_XCgdc_0.C2"
+equiv "gnd" "clkgen_0.c_XCgdc_2.C2"
+equiv "gnd" "clkgen_0.c_XCgdg2_0.C2"
+equiv "gnd" "clkgen_0.c_XCgde_0.C2"
+equiv "gnd" "clkgen_0.c_XCgdg1_0.C2"
+equiv "gnd" "clkgen_0.n_a3.S"
+equiv "gnd" "clkgen_0.n_a3.B"
+equiv "gnd" "clkgen_0.n_e3.S"
+equiv "gnd" "clkgen_0.n_e3.B"
+equiv "gnd" "clkgen_0.n_e1.S"
+equiv "gnd" "clkgen_0.n_e1.B"
+equiv "gnd" "clkgen_0.n_e2.S"
+equiv "gnd" "clkgen_0.n_e2.B"
+equiv "gnd" "clkgen_0.n_ck.S"
+equiv "gnd" "clkgen_0.n_ck.B"
+equiv "gnd" "clkgen_0.n_n2.D0"
+equiv "gnd" "clkgen_0.n_n2.B"
+equiv "gnd" "clkgen_0.n_n1.D0"
+equiv "gnd" "clkgen_0.n_n1.B"
+equiv "gnd" "clkgen_0.n_dg1.S1"
+equiv "gnd" "clkgen_0.n_dg1.B"
+equiv "gnd" "clkgen_0.n_a2.S"
+equiv "gnd" "clkgen_0.n_a2.B"
+equiv "gnd" "clkgen_0.n_b2.S"
+equiv "gnd" "clkgen_0.n_b2.B"
+equiv "gnd" "clkgen_0.n_b1.S"
+equiv "gnd" "clkgen_0.n_b1.B"
+equiv "gnd" "clkgen_0.n_a1.S"
+equiv "gnd" "clkgen_0.n_a1.B"
+equiv "gnd" "clkgen_0.n_b3.S"
+equiv "gnd" "clkgen_0.n_b3.B"
+equiv "gnd" "clkgen_0.n_dg2.S1"
+equiv "gnd" "clkgen_0.n_dg2.B"
+equiv "gnd" "clkgen_0.n_dc01.S1"
+equiv "gnd" "clkgen_0.n_dc01.B"
+equiv "gnd" "clkgen_0.n_de.S1"
+equiv "gnd" "clkgen_0.n_de.B"
+equiv "gnd" "clkgen_0.n_cn.B"
+equiv "gnd" "clkgen_0.n_dc23.S1"
+equiv "gnd" "clkgen_0.n_dc23.B"
+equiv "gnd" "clkgen_0.n_cb.S"
+equiv "gnd" "clkgen_0.n_cb.B"
+equiv "gnd" "clkgen_0.gnd"
+equiv "gnd" "ota_core_0.hn.S19"
+equiv "gnd" "ota_core_0.hn.S17"
+equiv "gnd" "ota_core_0.hn.S15"
+equiv "gnd" "ota_core_0.hn.S13"
+equiv "gnd" "ota_core_0.hn.S11"
+equiv "gnd" "ota_core_0.hn.S9"
+equiv "gnd" "ota_core_0.hn.S7"
+equiv "gnd" "ota_core_0.hn.S5"
+equiv "gnd" "ota_core_0.hn.S3"
+equiv "gnd" "ota_core_0.hn.S1"
+equiv "gnd" "ota_core_0.hn.B"
+equiv "gnd" "ota_core_0.mn.B"
+equiv "gnd" "ota_core_0.hp.G"
+equiv "gnd" "ota_core_0.gnd"
+equiv "gnd" "ota_core_0.enb"
+equiv "gnd" "tg_x0p5_mf_0.mn.B"
+equiv "gnd" "tg_x0p5_mf_0.vss"
+equiv "gnd" "tg_x0p5_mf_1.mn.B"
+equiv "gnd" "tg_x0p5_mf_1.vss"
+equiv "gnd" "tg_x0p5_mf_2.mn.B"
+equiv "gnd" "tg_x0p5_mf_2.vss"
+equiv "gnd" "tg_x0p5_mf_3.mn.B"
+equiv "gnd" "tg_x0p5_mf_3.vss"
+equiv "gnd" "tg_x0p5_mf_4.mn.B"
+equiv "gnd" "tg_x0p5_mf_4.vss"
+equiv "gnd" "tg_x0p5_mf_5.mn.B"
+equiv "gnd" "tg_x0p5_mf_5.vss"
+equiv "gnd" "vcm_replica_0.hn.S3"
+equiv "gnd" "vcm_replica_0.hn.S1"
+equiv "gnd" "vcm_replica_0.hn.B"
+equiv "gnd" "vcm_replica_0.mn.B"
+equiv "gnd" "vcm_replica_0.hp.G"
+equiv "gnd" "vcm_replica_0.gnd"
+equiv "gnd" "vcm_replica_0.enb"
+cap "vdda" "vcm_replica_0.hp.D0" 6258.13
+cap "vdda" "ota_core_0.hp.D30" 39360.6
+cap "vdda" "clkgen_0.n_dc23.D0" 2793.17
+cap "vdda" "vcm" 5981.39
+cap "vdda" "clkgen_0.n_dc23.G0" 2320.53
+cap "vdda" "vcm_replica_0.mn.S" 1003.23
+cap "vdda" "clkgen_0.n_cn.G1" 2022.8
+cap "vdda" "clkgen_0.n_cb.G" 4034.16
+cap "vdda" "tg_x0p5_mf_4.en" 14655.7
+cap "vdda" "clkgen_0.cc" 16108.7
+cap "vdda" "clkgen_0.n_dc01.D0" 2622.17
+cap "vdda" "vin" 781.032
+cap "vdda" "tg_x0p5_mf_2.a" 1424.16
+cap "vdda" "tg_x0p5_mf_5.en" 16678.8
+cap "vdda" "tg_x0p5_mf_3.en" 10130.5
+cap "vdda" "tg_x0p5_mf_5.b" 1356.41
+cap "vdda" "clkgen_0.n_de.D0" 3067.77
+cap "vdda" "tg_x0p5_mf_5.enb" 14338.1
+cap "vdda" "tg_x0p5_mf_3.enb" 11562.9
+cap "vdda" "clkgen_0.n_e1.G" 1955.57
+cap "vdda" "vrp" 561.901
+cap "vdda" "q" 8018.27
+cap "vdda" "tg_x0p5_mf_4.b" 2123.58
+cap "vdda" "clkgen_0.n_dg2.D0" 2746.43
+cap "vdda" "tg_x0p5_mf_4.enb" 6204.85
+cap "vdda" "qb" 8685.21
+cap "vdda" "clkgen_0.n_n1.G1" 1323.78
+cap "vdda" "vrn" 578.508
+cap "vdda" "g" 1008.1
+cap "vdda" "clkgen_0.n_b1.D" 4751.02
+cap "vdda" "clkgen_0.n_b1.G" 2575
+cap "vdda" "clkgen_0.n_a1.D" 4780.77
+cap "vdda" "clkgen_0.n_a1.G" 2665.95
+cap "vdda" "clkgen_0.n_n1.G0" 3810.65
+cap "vdda" "clkgen_0.p_n1.S1" 1271.96
+cap "vdda" "clk" 5931.52
+cap "vdda" "clkgen_0.n_n2.G1" 1106.37
+cap "vdda" "clkgen_0.n_dg1.D0" 2984.41
+cap "vdda" "clkgen_0.p_n2.S1" 1300.49
+cap "vdda" "clkgen_0.n_e2.G" 4801.27
+cap "vdda" "out" 2273.72
+cap "vdda" "ota_core_0.mn.S1" 5952.61
+cap "vdda" "comp_compact_0.p_rs2.D0" 1410.9
+cap "vdda" "comp_compact_0.n_tail.D" 6.96339
+cap "vdda" "comp_compact_0.n_x4.S" 1361.11
+cap "vdda" "comp_compact_0.p_x.D0" 5436.29
+cap "vdda" "comp_compact_0.p_x.G0" 5097.22
+cap "vdda" "comp_compact_0.p_cs2.G0" 3312.67
+cap "vdda" "comp_compact_0.p_cs1.G0" 4577.63
+cap "vdda" "comp_compact_0.p_b2.G0" 3343.71
+cap "vdda" "comp_compact_0.p_b1.G0" 3171.25
+cap "vdda" "comp_compact_0.p_cs2.S1" 438.55
+cap "vdda" "comp_compact_0.p_cs1.S1" 440.832
+cap "vcm_replica_0.hp.D0" "vcm" 8565.96
+cap "vcm_replica_0.hp.D0" "vcm_replica_0.mn.S" 0.0564959
+cap "vcm_replica_0.hp.D0" "vin" 12.2343
+cap "vcm_replica_0.hp.D0" "vrp" 708.279
+cap "vcm_replica_0.hp.D0" "vrn" 167.378
+cap "ota_core_0.hp.D30" "g" 39203.2
+cap "ota_core_0.hp.D30" "out" 14661.6
+cap "clkgen_0.n_dc23.D0" "vcm" 495.839
+cap "clkgen_0.n_dc23.D0" "clkgen_0.n_dc23.G0" 2780.02
+cap "clkgen_0.n_dc23.D0" "clkgen_0.n_cn.G1" 2285.08
+cap "clkgen_0.n_dc23.D0" "clkgen_0.n_cb.G" 157.256
+cap "clkgen_0.n_dc23.D0" "tg_x0p5_mf_4.en" 355.226
+cap "clkgen_0.n_dc23.D0" "clkgen_0.n_cn.S1" 0.259829
+cap "clkgen_0.n_dc23.D0" "clkgen_0.cc" 106.436
+cap "clkgen_0.n_dc23.D0" "clkgen_0.n_dc01.D0" 9359.09
+cap "clkgen_0.n_dc23.D0" "tg_x0p5_mf_5.en" 984.258
+cap "clkgen_0.n_dc23.D0" "tg_x0p5_mf_3.en" 191.354
+cap "clkgen_0.n_dc23.D0" "clkgen_0.n_de.D0" 8051.1
+cap "clkgen_0.n_dc23.D0" "tg_x0p5_mf_5.enb" 92.8543
+cap "clkgen_0.n_dc23.D0" "tg_x0p5_mf_3.enb" 92.2764
+cap "clkgen_0.n_dc23.D0" "clkgen_0.n_e1.G" 90.6668
+cap "clkgen_0.n_dc23.D0" "q" 1.11036
+cap "clkgen_0.n_dc23.D0" "clkgen_0.n_dg2.D0" 114.438
+cap "clkgen_0.n_dc23.D0" "tg_x0p5_mf_4.enb" 76.114
+cap "clkgen_0.n_dc23.D0" "qb" 0.883015
+cap "clkgen_0.n_dc23.D0" "clkgen_0.n_n1.G1" 90.342
+cap "clkgen_0.n_dc23.D0" "clkgen_0.n_b1.D" 92.679
+cap "clkgen_0.n_dc23.D0" "clkgen_0.n_b1.G" 90.7354
+cap "clkgen_0.n_dc23.D0" "clkgen_0.n_a1.D" 93.3783
+cap "clkgen_0.n_dc23.D0" "clkgen_0.n_a1.G" 90.0317
+cap "clkgen_0.n_dc23.D0" "clkgen_0.n_n1.G0" 91.1101
+cap "clkgen_0.n_dc23.D0" "clk" 295.826
+cap "clkgen_0.n_dc23.D0" "clkgen_0.n_n2.G1" 91.6112
+cap "clkgen_0.n_dc23.D0" "clkgen_0.n_dg1.D0" 824.681
+cap "clkgen_0.n_dc23.D0" "clkgen_0.n_e2.G" 96.9627
+cap "vcm" "clkgen_0.n_dc23.G0" 11.7713
+cap "vcm" "vcm_replica_0.mn.S" 1078
+cap "vcm" "tg_x0p5_mf_4.en" 251.13
+cap "vcm" "clkgen_0.cc" 25.1841
+cap "vcm" "vin" 3137.66
+cap "vcm" "tg_x0p5_mf_2.a" 101.606
+cap "vcm" "tg_x0p5_mf_5.en" 53.8999
+cap "vcm" "tg_x0p5_mf_3.en" 1158.66
+cap "vcm" "tg_x0p5_mf_5.b" 1249.18
+cap "vcm" "tg_x0p5_mf_5.enb" 1278.08
+cap "vcm" "tg_x0p5_mf_3.enb" 400.503
+cap "vcm" "vrp" 411.875
+cap "vcm" "q" 241.381
+cap "vcm" "tg_x0p5_mf_4.b" 2081.46
+cap "vcm" "tg_x0p5_mf_4.enb" 680.851
+cap "vcm" "qb" 239.796
+cap "vcm" "vrn" 1015.64
+cap "vcm" "g" 56.3527
+cap "vcm" "clkgen_0.n_dg1.D0" 108.231
+cap "vcm" "out" 10318
+cap "vcm" "comp_compact_0.p_rs2.D0" 63.1987
+cap "vcm" "comp_compact_0.n_tail.D" 366.121
+cap "vcm" "comp_compact_0.n_x4.S" 785.645
+cap "vcm" "comp_compact_0.p_x.D0" 0.269627
+cap "vcm" "comp_compact_0.p_x.G0" 0.226208
+cap "clkgen_0.n_dc23.G0" "clkgen_0.n_cn.G1" 6346.58
+cap "clkgen_0.n_dc23.G0" "clkgen_0.n_cb.G" 45.0944
+cap "clkgen_0.n_dc23.G0" "tg_x0p5_mf_4.en" 9458.08
+cap "clkgen_0.n_dc23.G0" "clkgen_0.cc" 237.439
+cap "clkgen_0.n_dc23.G0" "clkgen_0.n_dc01.D0" 2207.87
+cap "clkgen_0.n_dc23.G0" "tg_x0p5_mf_5.en" 1081.04
+cap "clkgen_0.n_dc23.G0" "tg_x0p5_mf_3.en" 208.223
+cap "clkgen_0.n_dc23.G0" "clkgen_0.n_de.D0" 120.559
+cap "clkgen_0.n_dc23.G0" "tg_x0p5_mf_5.enb" 102.937
+cap "clkgen_0.n_dc23.G0" "tg_x0p5_mf_3.enb" 115.407
+cap "clkgen_0.n_dc23.G0" "clkgen_0.n_e1.G" 120.636
+cap "clkgen_0.n_dc23.G0" "clkgen_0.n_dg2.D0" 458.254
+cap "clkgen_0.n_dc23.G0" "tg_x0p5_mf_4.enb" 81.8025
+cap "clkgen_0.n_dc23.G0" "clkgen_0.n_n1.G1" 107.35
+cap "clkgen_0.n_dc23.G0" "clkgen_0.n_b1.D" 100.467
+cap "clkgen_0.n_dc23.G0" "clkgen_0.n_b1.G" 2130.66
+cap "clkgen_0.n_dc23.G0" "clkgen_0.n_a1.D" 53.7247
+cap "clkgen_0.n_dc23.G0" "clkgen_0.n_a1.G" 34.6818
+cap "clkgen_0.n_dc23.G0" "clkgen_0.n_n1.G0" 38.9106
+cap "clkgen_0.n_dc23.G0" "clk" 363.131
+cap "clkgen_0.n_dc23.G0" "clkgen_0.n_n2.G1" 109.688
+cap "clkgen_0.n_dc23.G0" "clkgen_0.n_dg1.D0" 101.775
+cap "clkgen_0.n_dc23.G0" "clkgen_0.n_e2.G" 110.073
+cap "vcm_replica_0.mn.S" "vin" 140.034
+cap "clkgen_0.n_cn.G1" "clkgen_0.n_cb.G" 1142.82
+cap "clkgen_0.n_cn.G1" "tg_x0p5_mf_4.en" 1216.85
+cap "clkgen_0.n_cn.G1" "clkgen_0.n_cn.S1" 125.419
+cap "clkgen_0.n_cn.G1" "clkgen_0.cc" 533.42
+cap "clkgen_0.n_cn.G1" "clkgen_0.n_dc01.D0" 31.4261
+cap "clkgen_0.n_cn.G1" "tg_x0p5_mf_5.en" 227.457
+cap "clkgen_0.n_cn.G1" "tg_x0p5_mf_3.en" 219.206
+cap "clkgen_0.n_cn.G1" "clkgen_0.n_de.D0" 39.2676
+cap "clkgen_0.n_cn.G1" "tg_x0p5_mf_5.enb" 110.395
+cap "clkgen_0.n_cn.G1" "tg_x0p5_mf_3.enb" 102.149
+cap "clkgen_0.n_cn.G1" "clkgen_0.n_e1.G" 2323.07
+cap "clkgen_0.n_cn.G1" "clkgen_0.n_dg2.D0" 44.044
+cap "clkgen_0.n_cn.G1" "tg_x0p5_mf_4.enb" 84.5057
+cap "clkgen_0.n_cn.G1" "clkgen_0.n_n1.G1" 115.431
+cap "clkgen_0.n_cn.G1" "clkgen_0.n_b1.D" 112.691
+cap "clkgen_0.n_cn.G1" "clkgen_0.n_b1.G" 2088.33
+cap "clkgen_0.n_cn.G1" "clkgen_0.n_a1.D" 50.0511
+cap "clkgen_0.n_cn.G1" "clkgen_0.n_a1.G" 35.4498
+cap "clkgen_0.n_cn.G1" "clkgen_0.n_n1.G0" 38.2079
+cap "clkgen_0.n_cn.G1" "clk" 687.899
+cap "clkgen_0.n_cn.G1" "clkgen_0.n_n2.G1" 7048.77
+cap "clkgen_0.n_cn.G1" "clkgen_0.n_dg1.D0" 41.4193
+cap "clkgen_0.n_cn.G1" "clkgen_0.n_e2.G" 112.735
+cap "clkgen_0.n_cb.G" "tg_x0p5_mf_4.en" 2397.96
+cap "clkgen_0.n_cb.G" "clkgen_0.n_cn.S1" 361.484
+cap "clkgen_0.n_cb.G" "clkgen_0.cc" 2080.87
+cap "clkgen_0.n_cb.G" "clkgen_0.n_dc01.D0" 270.29
+cap "clkgen_0.n_cb.G" "tg_x0p5_mf_5.en" 138.834
+cap "clkgen_0.n_cb.G" "tg_x0p5_mf_3.en" 27.2926
+cap "clkgen_0.n_cb.G" "tg_x0p5_mf_5.enb" 27.4297
+cap "clkgen_0.n_cb.G" "tg_x0p5_mf_3.enb" 27.5364
+cap "clkgen_0.n_cb.G" "tg_x0p5_mf_4.enb" 27.3349
+cap "clkgen_0.n_cb.G" "clk" 199.811
+cap "tg_x0p5_mf_4.en" "clkgen_0.n_cn.S1" 125.225
+cap "tg_x0p5_mf_4.en" "clkgen_0.cc" 1157.32
+cap "tg_x0p5_mf_4.en" "clkgen_0.n_dc01.D0" 4851.51
+cap "tg_x0p5_mf_4.en" "vin" 5.85507
+cap "tg_x0p5_mf_4.en" "tg_x0p5_mf_2.a" 127.596
+cap "tg_x0p5_mf_4.en" "tg_x0p5_mf_5.en" 2281.67
+cap "tg_x0p5_mf_4.en" "tg_x0p5_mf_3.en" 303.261
+cap "tg_x0p5_mf_4.en" "tg_x0p5_mf_5.b" 613.833
+cap "tg_x0p5_mf_4.en" "clkgen_0.n_de.D0" 3070.11
+cap "tg_x0p5_mf_4.en" "tg_x0p5_mf_5.enb" 1240.89
+cap "tg_x0p5_mf_4.en" "tg_x0p5_mf_3.enb" 578.949
+cap "tg_x0p5_mf_4.en" "clkgen_0.n_e1.G" 335.645
+cap "tg_x0p5_mf_4.en" "vrp" 72.8189
+cap "tg_x0p5_mf_4.en" "q" 3.25665
+cap "tg_x0p5_mf_4.en" "tg_x0p5_mf_4.b" 190.892
+cap "tg_x0p5_mf_4.en" "clkgen_0.n_dg2.D0" 5761.3
+cap "tg_x0p5_mf_4.en" "tg_x0p5_mf_4.enb" 2920.65
+cap "tg_x0p5_mf_4.en" "qb" 0.481533
+cap "tg_x0p5_mf_4.en" "clkgen_0.n_n1.G1" 189.645
+cap "tg_x0p5_mf_4.en" "vrn" 69.5101
+cap "tg_x0p5_mf_4.en" "clkgen_0.n_b1.D" 94.1373
+cap "tg_x0p5_mf_4.en" "clkgen_0.n_b1.G" 396.671
+cap "tg_x0p5_mf_4.en" "clkgen_0.n_a1.D" 4156.5
+cap "tg_x0p5_mf_4.en" "clkgen_0.n_a1.G" 34.3061
+cap "tg_x0p5_mf_4.en" "clkgen_0.n_n1.G0" 40.5857
+cap "tg_x0p5_mf_4.en" "clk" 414.64
+cap "tg_x0p5_mf_4.en" "clkgen_0.n_n2.G1" 181.702
+cap "tg_x0p5_mf_4.en" "clkgen_0.n_dg1.D0" 47.682
+cap "tg_x0p5_mf_4.en" "clkgen_0.n_e2.G" 468.093
+cap "clkgen_0.n_cn.S1" "clkgen_0.n_dc01.D0" 0.0284475
+cap "clkgen_0.n_cn.S1" "tg_x0p5_mf_5.en" 0.0115385
+cap "clkgen_0.cc" "clkgen_0.n_dc01.D0" 192.501
+cap "clkgen_0.cc" "tg_x0p5_mf_5.en" 2864.85
+cap "clkgen_0.cc" "tg_x0p5_mf_3.en" 489.394
+cap "clkgen_0.cc" "clkgen_0.n_de.D0" 139.424
+cap "clkgen_0.cc" "tg_x0p5_mf_5.enb" 954.251
+cap "clkgen_0.cc" "tg_x0p5_mf_3.enb" 233.322
+cap "clkgen_0.cc" "clkgen_0.n_e1.G" 204.663
+cap "clkgen_0.cc" "q" 581.609
+cap "clkgen_0.cc" "clkgen_0.n_dg2.D0" 199.71
+cap "clkgen_0.cc" "tg_x0p5_mf_4.enb" 160.954
+cap "clkgen_0.cc" "qb" 83.358
+cap "clkgen_0.cc" "clkgen_0.n_n1.G1" 234.844
+cap "clkgen_0.cc" "clkgen_0.n_b1.D" 188.89
+cap "clkgen_0.cc" "clkgen_0.n_b1.G" 127.478
+cap "clkgen_0.cc" "clkgen_0.n_a1.D" 161.442
+cap "clkgen_0.cc" "clkgen_0.n_a1.G" 119.499
+cap "clkgen_0.cc" "clkgen_0.n_n1.G0" 119.997
+cap "clkgen_0.cc" "clkgen_0.p_n1.S1" 25.526
+cap "clkgen_0.cc" "clk" 792.258
+cap "clkgen_0.cc" "clkgen_0.n_n2.G1" 211.039
+cap "clkgen_0.cc" "clkgen_0.n_dg1.D0" 321.453
+cap "clkgen_0.cc" "clkgen_0.p_n2.S1" 22.0454
+cap "clkgen_0.cc" "clkgen_0.n_e2.G" 161.966
+cap "clkgen_0.cc" "out" 4.10439
+cap "clkgen_0.cc" "comp_compact_0.p_rs2.D0" 1136.79
+cap "clkgen_0.cc" "comp_compact_0.n_tail.D" 540.8
+cap "clkgen_0.cc" "comp_compact_0.n_x4.S" 1040.69
+cap "clkgen_0.cc" "comp_compact_0.p_x.D0" 1294.55
+cap "clkgen_0.cc" "comp_compact_0.p_x.G0" 1036.81
+cap "clkgen_0.n_dc01.D0" "tg_x0p5_mf_5.en" 427.637
+cap "clkgen_0.n_dc01.D0" "tg_x0p5_mf_3.en" 187.543
+cap "clkgen_0.n_dc01.D0" "clkgen_0.n_de.D0" 163.693
+cap "clkgen_0.n_dc01.D0" "tg_x0p5_mf_5.enb" 85.5198
+cap "clkgen_0.n_dc01.D0" "tg_x0p5_mf_3.enb" 92.6362
+cap "clkgen_0.n_dc01.D0" "clkgen_0.n_e1.G" 92.1019
+cap "clkgen_0.n_dc01.D0" "q" 1.11036
+cap "clkgen_0.n_dc01.D0" "clkgen_0.n_dg2.D0" 115.272
+cap "clkgen_0.n_dc01.D0" "tg_x0p5_mf_4.enb" 68.7795
+cap "clkgen_0.n_dc01.D0" "qb" 0.883015
+cap "clkgen_0.n_dc01.D0" "clkgen_0.n_n1.G1" 90.3719
+cap "clkgen_0.n_dc01.D0" "clkgen_0.n_b1.D" 92.8583
+cap "clkgen_0.n_dc01.D0" "clkgen_0.n_b1.G" 90.7606
+cap "clkgen_0.n_dc01.D0" "clkgen_0.n_a1.D" 93.4176
+cap "clkgen_0.n_dc01.D0" "clkgen_0.n_a1.G" 89.7701
+cap "clkgen_0.n_dc01.D0" "clkgen_0.n_n1.G0" 91.038
+cap "clkgen_0.n_dc01.D0" "clk" 257.068
+cap "clkgen_0.n_dc01.D0" "clkgen_0.n_n2.G1" 91.6411
+cap "clkgen_0.n_dc01.D0" "clkgen_0.n_dg1.D0" 120.686
+cap "clkgen_0.n_dc01.D0" "clkgen_0.n_e2.G" 97.142
+cap "vin" "tg_x0p5_mf_5.en" 243.174
+cap "vin" "tg_x0p5_mf_5.b" 1987.54
+cap "vin" "tg_x0p5_mf_5.enb" 591.943
+cap "vin" "vrp" 629.405
+cap "vin" "vrn" 553.748
+cap "tg_x0p5_mf_2.a" "tg_x0p5_mf_5.en" 86.1171
+cap "tg_x0p5_mf_2.a" "tg_x0p5_mf_3.en" 458.939
+cap "tg_x0p5_mf_2.a" "tg_x0p5_mf_5.b" 2314.98
+cap "tg_x0p5_mf_2.a" "tg_x0p5_mf_3.enb" 706.911
+cap "tg_x0p5_mf_2.a" "vrp" 2210.81
+cap "tg_x0p5_mf_2.a" "q" 832.704
+cap "tg_x0p5_mf_2.a" "tg_x0p5_mf_4.b" 0.00822441
+cap "tg_x0p5_mf_2.a" "tg_x0p5_mf_4.enb" 92.8999
+cap "tg_x0p5_mf_2.a" "qb" 921.368
+cap "tg_x0p5_mf_2.a" "vrn" 4257.14
+cap "tg_x0p5_mf_5.en" "tg_x0p5_mf_3.en" 839.47
+cap "tg_x0p5_mf_5.en" "tg_x0p5_mf_5.b" 997.68
+cap "tg_x0p5_mf_5.en" "clkgen_0.n_de.D0" 2797.64
+cap "tg_x0p5_mf_5.en" "tg_x0p5_mf_5.enb" 2647.09
+cap "tg_x0p5_mf_5.en" "tg_x0p5_mf_3.enb" 3020.9
+cap "tg_x0p5_mf_5.en" "clkgen_0.n_e1.G" 344.856
+cap "tg_x0p5_mf_5.en" "vrp" 71.0749
+cap "tg_x0p5_mf_5.en" "q" 2.833
+cap "tg_x0p5_mf_5.en" "clkgen_0.n_dg2.D0" 962.205
+cap "tg_x0p5_mf_5.en" "tg_x0p5_mf_4.enb" 165.755
+cap "tg_x0p5_mf_5.en" "qb" 1.81827
+cap "tg_x0p5_mf_5.en" "clkgen_0.n_n1.G1" 312.705
+cap "tg_x0p5_mf_5.en" "vrn" 66.9702
+cap "tg_x0p5_mf_5.en" "clkgen_0.n_b1.D" 250.995
+cap "tg_x0p5_mf_5.en" "clkgen_0.n_b1.G" 198.234
+cap "tg_x0p5_mf_5.en" "clkgen_0.n_a1.D" 444.048
+cap "tg_x0p5_mf_5.en" "clkgen_0.n_a1.G" 1175.26
+cap "tg_x0p5_mf_5.en" "clkgen_0.n_n1.G0" 199.766
+cap "tg_x0p5_mf_5.en" "clkgen_0.p_n1.S1" 30.1539
+cap "tg_x0p5_mf_5.en" "clk" 289.741
+cap "tg_x0p5_mf_5.en" "clkgen_0.n_n2.G1" 331.233
+cap "tg_x0p5_mf_5.en" "clkgen_0.n_dg1.D0" 9240.81
+cap "tg_x0p5_mf_5.en" "clkgen_0.p_n2.S1" 28.4635
+cap "tg_x0p5_mf_5.en" "clkgen_0.n_e2.G" 3346.55
+cap "tg_x0p5_mf_3.en" "tg_x0p5_mf_5.b" 303.236
+cap "tg_x0p5_mf_3.en" "clkgen_0.n_de.D0" 176.091
+cap "tg_x0p5_mf_3.en" "tg_x0p5_mf_5.enb" 586.088
+cap "tg_x0p5_mf_3.en" "tg_x0p5_mf_3.enb" 4101.14
+cap "tg_x0p5_mf_3.en" "clkgen_0.n_e1.G" 196.298
+cap "tg_x0p5_mf_3.en" "vrp" 947.512
+cap "tg_x0p5_mf_3.en" "q" 238.996
+cap "tg_x0p5_mf_3.en" "tg_x0p5_mf_4.b" 272.104
+cap "tg_x0p5_mf_3.en" "clkgen_0.n_dg2.D0" 3682.17
+cap "tg_x0p5_mf_3.en" "tg_x0p5_mf_4.enb" 6323.85
+cap "tg_x0p5_mf_3.en" "qb" 95.2382
+cap "tg_x0p5_mf_3.en" "clkgen_0.n_n1.G1" 529.925
+cap "tg_x0p5_mf_3.en" "vrn" 305.679
+cap "tg_x0p5_mf_3.en" "g" 190.51
+cap "tg_x0p5_mf_3.en" "clkgen_0.n_b1.D" 3194.93
+cap "tg_x0p5_mf_3.en" "clkgen_0.n_b1.G" 0.55487
+cap "tg_x0p5_mf_3.en" "clk" 5575.17
+cap "tg_x0p5_mf_5.b" "tg_x0p5_mf_5.enb" 792.098
+cap "tg_x0p5_mf_5.b" "tg_x0p5_mf_3.enb" 1014.78
+cap "tg_x0p5_mf_5.b" "vrp" 90.3505
+cap "tg_x0p5_mf_5.b" "q" 0.648938
+cap "tg_x0p5_mf_5.b" "tg_x0p5_mf_4.b" 102508
+cap "tg_x0p5_mf_5.b" "tg_x0p5_mf_4.enb" 85.3444
+cap "tg_x0p5_mf_5.b" "qb" 0.684331
+cap "tg_x0p5_mf_5.b" "vrn" 100.231
+cap "tg_x0p5_mf_5.b" "g" 3231.18
+cap "tg_x0p5_mf_5.b" "out" 5385.52
+cap "clkgen_0.n_de.D0" "tg_x0p5_mf_5.enb" 276.159
+cap "clkgen_0.n_de.D0" "tg_x0p5_mf_3.enb" 145.425
+cap "clkgen_0.n_de.D0" "clkgen_0.n_e1.G" 2130.37
+cap "clkgen_0.n_de.D0" "q" 0.114036
+cap "clkgen_0.n_de.D0" "clkgen_0.n_dg2.D0" 311.051
+cap "clkgen_0.n_de.D0" "tg_x0p5_mf_4.enb" 67.1903
+cap "clkgen_0.n_de.D0" "clkgen_0.n_n1.G1" 132.925
+cap "clkgen_0.n_de.D0" "clkgen_0.n_b1.D" 99.9034
+cap "clkgen_0.n_de.D0" "clkgen_0.n_b1.G" 98.2045
+cap "clkgen_0.n_de.D0" "clkgen_0.n_a1.D" 100.8
+cap "clkgen_0.n_de.D0" "clkgen_0.n_a1.G" 97.8423
+cap "clkgen_0.n_de.D0" "clkgen_0.n_n1.G0" 98.567
+cap "clkgen_0.n_de.D0" "clk" 103.749
+cap "clkgen_0.n_de.D0" "clkgen_0.n_n2.G1" 132.272
+cap "clkgen_0.n_de.D0" "clkgen_0.n_dg1.D0" 3987.44
+cap "clkgen_0.n_de.D0" "clkgen_0.n_e2.G" 133.079
+cap "tg_x0p5_mf_5.enb" "tg_x0p5_mf_3.enb" 3788.34
+cap "tg_x0p5_mf_5.enb" "clkgen_0.n_e1.G" 299.837
+cap "tg_x0p5_mf_5.enb" "q" 60.8955
+cap "tg_x0p5_mf_5.enb" "tg_x0p5_mf_4.b" 551.975
+cap "tg_x0p5_mf_5.enb" "clkgen_0.n_dg2.D0" 98.3974
+cap "tg_x0p5_mf_5.enb" "tg_x0p5_mf_4.enb" 9549.63
+cap "tg_x0p5_mf_5.enb" "qb" 2940.07
+cap "tg_x0p5_mf_5.enb" "clkgen_0.n_n1.G1" 716.073
+cap "tg_x0p5_mf_5.enb" "g" 2065.9
+cap "tg_x0p5_mf_5.enb" "clkgen_0.n_b1.D" 48.7396
+cap "tg_x0p5_mf_5.enb" "clkgen_0.n_b1.G" 128.155
+cap "tg_x0p5_mf_5.enb" "clkgen_0.n_a1.D" 305.219
+cap "tg_x0p5_mf_5.enb" "clkgen_0.n_a1.G" 137.006
+cap "tg_x0p5_mf_5.enb" "clkgen_0.n_n1.G0" 508.74
+cap "tg_x0p5_mf_5.enb" "clkgen_0.p_n1.S1" 0.0354182
+cap "tg_x0p5_mf_5.enb" "clk" 401.455
+cap "tg_x0p5_mf_5.enb" "clkgen_0.n_n2.G1" 177.852
+cap "tg_x0p5_mf_5.enb" "clkgen_0.n_dg1.D0" 59.806
+cap "tg_x0p5_mf_5.enb" "clkgen_0.p_n2.S1" 0.914811
+cap "tg_x0p5_mf_5.enb" "clkgen_0.n_e2.G" 321.466
+cap "tg_x0p5_mf_5.enb" "out" 203.46
+cap "tg_x0p5_mf_3.enb" "clkgen_0.n_e1.G" 1088.01
+cap "tg_x0p5_mf_3.enb" "vrp" 119.49
+cap "tg_x0p5_mf_3.enb" "q" 9.06796
+cap "tg_x0p5_mf_3.enb" "tg_x0p5_mf_4.b" 729.603
+cap "tg_x0p5_mf_3.enb" "clkgen_0.n_dg2.D0" 119.932
+cap "tg_x0p5_mf_3.enb" "tg_x0p5_mf_4.enb" 838.587
+cap "tg_x0p5_mf_3.enb" "qb" 0.0150411
+cap "tg_x0p5_mf_3.enb" "vrn" 102.539
+cap "tg_x0p5_mf_3.enb" "g" 654.412
+cap "tg_x0p5_mf_3.enb" "clk" 409.455
+cap "clkgen_0.n_e1.G" "q" 0.273908
+cap "clkgen_0.n_e1.G" "clkgen_0.n_dg2.D0" 102.91
+cap "clkgen_0.n_e1.G" "tg_x0p5_mf_4.enb" 419.009
+cap "clkgen_0.n_e1.G" "qb" 0.21199
+cap "clkgen_0.n_e1.G" "clkgen_0.n_n1.G1" 3539.92
+cap "clkgen_0.n_e1.G" "clkgen_0.n_b1.D" 114.696
+cap "clkgen_0.n_e1.G" "clkgen_0.n_b1.G" 42.4703
+cap "clkgen_0.n_e1.G" "clkgen_0.n_a1.D" 49.0624
+cap "clkgen_0.n_e1.G" "clkgen_0.n_a1.G" 37.3603
+cap "clkgen_0.n_e1.G" "clkgen_0.n_n1.G0" 40.3447
+cap "clkgen_0.n_e1.G" "clk" 398.184
+cap "clkgen_0.n_e1.G" "clkgen_0.n_n2.G1" 7081.23
+cap "clkgen_0.n_e1.G" "clkgen_0.n_dg1.D0" 79.7413
+cap "clkgen_0.n_e1.G" "clkgen_0.n_e2.G" 4890.24
+cap "vrp" "q" 233.254
+cap "vrp" "tg_x0p5_mf_4.enb" 0.589619
+cap "vrp" "qb" 594.695
+cap "vrp" "vrn" 6023.13
+cap "q" "tg_x0p5_mf_4.b" 0.429014
+cap "q" "clkgen_0.n_dg2.D0" 0.114036
+cap "q" "tg_x0p5_mf_4.enb" 8223.62
+cap "q" "qb" 21610.2
+cap "q" "clkgen_0.n_n1.G1" 0.278451
+cap "q" "vrn" 655.213
+cap "q" "clkgen_0.n_b1.D" 0.825126
+cap "q" "clkgen_0.n_b1.G" 0.395887
+cap "q" "clkgen_0.n_a1.D" 0.825126
+cap "q" "clkgen_0.n_a1.G" 0.395887
+cap "q" "clkgen_0.n_n1.G0" 0.352011
+cap "q" "clk" 0.502977
+cap "q" "clkgen_0.n_n2.G1" 0.410414
+cap "q" "clkgen_0.n_dg1.D0" 1.76992
+cap "q" "clkgen_0.n_e2.G" 0.825126
+cap "q" "out" 114.376
+cap "q" "comp_compact_0.p_rs2.D0" 65.7645
+cap "q" "comp_compact_0.n_tail.D" 85.0703
+cap "q" "comp_compact_0.n_x4.S" 28.6361
+cap "q" "comp_compact_0.p_x.D0" 120.287
+cap "q" "comp_compact_0.p_x.G0" 1656.84
+cap "q" "comp_compact_0.p_cs2.G0" 59.8326
+cap "q" "comp_compact_0.p_cs1.G0" 2449.23
+cap "q" "comp_compact_0.p_b2.G0" 4756.33
+cap "q" "comp_compact_0.p_b1.G0" 848.81
+cap "q" "comp_compact_0.p_cs2.S1" 0.0188594
+cap "q" "comp_compact_0.p_cs1.S1" 0.00203453
+cap "tg_x0p5_mf_4.b" "tg_x0p5_mf_4.enb" 808.737
+cap "tg_x0p5_mf_4.b" "vrn" 0.00822441
+cap "tg_x0p5_mf_4.b" "g" 2733.46
+cap "tg_x0p5_mf_4.b" "out" 3737.49
+cap "clkgen_0.n_dg2.D0" "tg_x0p5_mf_4.enb" 79.0239
+cap "clkgen_0.n_dg2.D0" "clkgen_0.n_n1.G1" 2488.77
+cap "clkgen_0.n_dg2.D0" "clkgen_0.n_b1.D" 111.211
+cap "clkgen_0.n_dg2.D0" "clkgen_0.n_b1.G" 100.028
+cap "clkgen_0.n_dg2.D0" "clkgen_0.n_a1.D" 3044.62
+cap "clkgen_0.n_dg2.D0" "clkgen_0.n_a1.G" 34.5243
+cap "clkgen_0.n_dg2.D0" "clkgen_0.n_n1.G0" 43.1228
+cap "clkgen_0.n_dg2.D0" "clk" 270.919
+cap "clkgen_0.n_dg2.D0" "clkgen_0.n_n2.G1" 102.721
+cap "clkgen_0.n_dg2.D0" "clkgen_0.n_dg1.D0" 48.195
+cap "clkgen_0.n_dg2.D0" "clkgen_0.n_e2.G" 107.322
+cap "tg_x0p5_mf_4.enb" "qb" 93.0538
+cap "tg_x0p5_mf_4.enb" "clkgen_0.n_n1.G1" 610.734
+cap "tg_x0p5_mf_4.enb" "vrn" 95.6021
+cap "tg_x0p5_mf_4.enb" "clkgen_0.n_b1.D" 74.0702
+cap "tg_x0p5_mf_4.enb" "clkgen_0.n_b1.G" 47.864
+cap "tg_x0p5_mf_4.enb" "clkgen_0.n_a1.D" 79.1147
+cap "tg_x0p5_mf_4.enb" "clkgen_0.n_a1.G" 49.4824
+cap "tg_x0p5_mf_4.enb" "clkgen_0.n_n1.G0" 46.6397
+cap "tg_x0p5_mf_4.enb" "clkgen_0.p_n1.S1" 0.0264675
+cap "tg_x0p5_mf_4.enb" "clk" 1068.72
+cap "tg_x0p5_mf_4.enb" "clkgen_0.n_n2.G1" 80.8704
+cap "tg_x0p5_mf_4.enb" "clkgen_0.n_dg1.D0" 77.2684
+cap "tg_x0p5_mf_4.enb" "clkgen_0.p_n2.S1" 0.0264675
+cap "tg_x0p5_mf_4.enb" "clkgen_0.n_e2.G" 88.8076
+cap "qb" "vrn" 543.105
+cap "qb" "clkgen_0.n_b1.G" 0.09932
+cap "qb" "clk" 0.153574
+cap "qb" "clkgen_0.n_n2.G1" 0.260874
+cap "qb" "clkgen_0.n_dg1.D0" 1.30982
+cap "qb" "clkgen_0.n_e2.G" 0.539242
+cap "qb" "out" 187.512
+cap "qb" "comp_compact_0.p_rs2.D0" 78.8399
+cap "qb" "comp_compact_0.n_tail.D" 98.1677
+cap "qb" "comp_compact_0.n_x4.S" 78.9096
+cap "qb" "comp_compact_0.p_x.D0" 174.119
+cap "qb" "comp_compact_0.p_x.G0" 173.881
+cap "qb" "comp_compact_0.p_cs2.G0" 96.8282
+cap "qb" "comp_compact_0.p_cs1.G0" 97.4235
+cap "qb" "comp_compact_0.p_b2.G0" 561.079
+cap "qb" "comp_compact_0.p_b1.G0" 4801.36
+cap "qb" "comp_compact_0.p_cs1.S1" 0.00271615
+cap "clkgen_0.n_n1.G1" "clkgen_0.n_b1.D" 815.576
+cap "clkgen_0.n_n1.G1" "clkgen_0.n_b1.G" 105.41
+cap "clkgen_0.n_n1.G1" "clkgen_0.n_a1.D" 114.164
+cap "clkgen_0.n_n1.G1" "clkgen_0.n_a1.G" 1854.88
+cap "clkgen_0.n_n1.G1" "clkgen_0.n_n1.G0" 679.273
+cap "clkgen_0.n_n1.G1" "clkgen_0.p_n1.S1" 374.692
+cap "clkgen_0.n_n1.G1" "clk" 1268.31
+cap "clkgen_0.n_n1.G1" "clkgen_0.n_n2.G1" 69.2068
+cap "clkgen_0.n_n1.G1" "clkgen_0.n_dg1.D0" 41.1813
+cap "clkgen_0.n_n1.G1" "clkgen_0.p_n2.S1" 0.00768998
+cap "clkgen_0.n_n1.G1" "clkgen_0.n_e2.G" 3120.01
+cap "g" "out" 218431
+cap "g" "ota_core_0.mn.S1" 4281.47
+cap "clkgen_0.n_b1.D" "clkgen_0.n_b1.G" 1311.33
+cap "clkgen_0.n_b1.D" "clkgen_0.n_a1.D" 13.5193
+cap "clkgen_0.n_b1.D" "clkgen_0.n_a1.G" 0.148587
+cap "clkgen_0.n_b1.D" "clkgen_0.n_n1.G0" 0.299594
+cap "clkgen_0.n_b1.D" "clk" 687.895
+cap "clkgen_0.n_b1.G" "clkgen_0.n_a1.D" 198.891
+cap "clkgen_0.n_b1.G" "clkgen_0.n_a1.G" 76.2208
+cap "clkgen_0.n_b1.G" "clkgen_0.n_n1.G0" 323.391
+cap "clkgen_0.n_b1.G" "clk" 847.481
+cap "clkgen_0.n_b1.G" "clkgen_0.n_n2.G1" 2081.45
+cap "clkgen_0.n_b1.G" "clkgen_0.n_dg1.D0" 0.451122
+cap "clkgen_0.n_b1.G" "clkgen_0.p_n2.S1" 1058.8
+cap "clkgen_0.n_a1.D" "clkgen_0.n_a1.G" 1988
+cap "clkgen_0.n_a1.D" "clkgen_0.n_n1.G0" 924.976
+cap "clkgen_0.n_a1.D" "clk" 104.84
+cap "clkgen_0.n_a1.D" "clkgen_0.n_n2.G1" 336.749
+cap "clkgen_0.n_a1.D" "clkgen_0.n_dg1.D0" 1.37198
+cap "clkgen_0.n_a1.D" "clkgen_0.n_e2.G" 196.146
+cap "clkgen_0.n_a1.G" "clkgen_0.n_n1.G0" 1588.25
+cap "clkgen_0.n_a1.G" "clkgen_0.p_n1.S1" 1058.8
+cap "clkgen_0.n_a1.G" "clk" 126.509
+cap "clkgen_0.n_a1.G" "clkgen_0.n_n2.G1" 284.081
+cap "clkgen_0.n_a1.G" "clkgen_0.n_dg1.D0" 9.76988
+cap "clkgen_0.n_n1.G0" "clkgen_0.p_n1.S1" 374.684
+cap "clkgen_0.n_n1.G0" "clk" 1023.55
+cap "clkgen_0.n_n1.G0" "clkgen_0.n_n2.G1" 3.65088
+cap "clkgen_0.p_n1.S1" "clk" 0.0163773
+cap "clk" "clkgen_0.n_n2.G1" 372.029
+cap "clk" "clkgen_0.n_dg1.D0" 0.645824
+cap "clk" "clkgen_0.p_n2.S1" 375.212
+cap "clkgen_0.n_n2.G1" "clkgen_0.n_dg1.D0" 2275.78
+cap "clkgen_0.n_n2.G1" "clkgen_0.p_n2.S1" 374.684
+cap "clkgen_0.n_n2.G1" "clkgen_0.n_e2.G" 175.314
+cap "clkgen_0.n_dg1.D0" "clkgen_0.n_e2.G" 97.104
+cap "out" "ota_core_0.mn.S1" 2442.72
+cap "out" "comp_compact_0.p_rs2.D0" 781.086
+cap "out" "comp_compact_0.n_tail.D" 300.763
+cap "out" "comp_compact_0.n_x4.S" 0.46576
+cap "out" "comp_compact_0.p_x.D0" 0.158293
+cap "out" "comp_compact_0.p_x.G0" 0.0227071
+cap "comp_compact_0.p_rs2.D0" "comp_compact_0.n_tail.D" 1914.53
+cap "comp_compact_0.p_rs2.D0" "comp_compact_0.n_x4.S" 644.926
+cap "comp_compact_0.p_rs2.D0" "comp_compact_0.p_x.D0" 1445.69
+cap "comp_compact_0.p_rs2.D0" "comp_compact_0.p_x.G0" 1135.36
+cap "comp_compact_0.n_tail.D" "comp_compact_0.n_x4.S" 1670.65
+cap "comp_compact_0.n_tail.D" "comp_compact_0.p_x.D0" 0.409953
+cap "comp_compact_0.n_tail.D" "comp_compact_0.p_x.G0" 0.432297
+cap "comp_compact_0.n_x4.S" "comp_compact_0.p_x.D0" 1206.48
+cap "comp_compact_0.n_x4.S" "comp_compact_0.p_x.G0" 1274.69
+cap "comp_compact_0.n_x4.S" "comp_compact_0.p_cs2.G0" 11.3129
+cap "comp_compact_0.n_x4.S" "comp_compact_0.p_cs1.G0" 0.317914
+cap "comp_compact_0.p_x.D0" "comp_compact_0.p_x.G0" 4361.64
+cap "comp_compact_0.p_x.D0" "comp_compact_0.p_cs2.G0" 2547.71
+cap "comp_compact_0.p_x.D0" "comp_compact_0.p_cs1.G0" 226.991
+cap "comp_compact_0.p_x.D0" "comp_compact_0.p_b2.G0" 286.531
+cap "comp_compact_0.p_x.D0" "comp_compact_0.p_b1.G0" 2.52241
+cap "comp_compact_0.p_x.G0" "comp_compact_0.p_cs2.G0" 368.774
+cap "comp_compact_0.p_x.G0" "comp_compact_0.p_cs1.G0" 2578.59
+cap "comp_compact_0.p_x.G0" "comp_compact_0.p_b2.G0" 480.814
+cap "comp_compact_0.p_x.G0" "comp_compact_0.p_b1.G0" 0.553292
+cap "comp_compact_0.p_cs2.G0" "comp_compact_0.p_cs1.G0" 405.207
+cap "comp_compact_0.p_cs2.G0" "comp_compact_0.p_b2.G0" 792.498
+cap "comp_compact_0.p_cs2.G0" "comp_compact_0.p_b1.G0" 831.305
+cap "comp_compact_0.p_cs2.G0" "comp_compact_0.p_cs2.S1" 125.313
+cap "comp_compact_0.p_cs1.G0" "comp_compact_0.p_b2.G0" 741.132
+cap "comp_compact_0.p_cs1.G0" "comp_compact_0.p_b1.G0" 368.961
+cap "comp_compact_0.p_cs1.G0" "comp_compact_0.p_cs1.S1" 125.313
+cap "comp_compact_0.p_b2.G0" "comp_compact_0.p_b1.G0" 3412.06
+cap "comp_compact_0.p_b2.G0" "comp_compact_0.p_cs2.S1" 363.21
+cap "comp_compact_0.p_b2.G0" "comp_compact_0.p_cs1.S1" 125.313
+cap "comp_compact_0.p_b1.G0" "comp_compact_0.p_cs2.S1" 125.313
+cap "comp_compact_0.p_b1.G0" "comp_compact_0.p_cs1.S1" 363.21
+device csubckt sky130_fd_pr__cap_mim_m3_1 30054 5830 30055 5831 w=4440 l=4440 "None" "g" 17216 0 "out" 0 22021440,18784
+device csubckt sky130_fd_pr__cap_mim_m3_1 24854 5830 24855 5831 w=4440 l=4440 "None" "tg_x0p5_mf_4.b" 17216 0 "tg_x0p5_mf_5.b" 0 22021440,18784
+device csubckt sky130_fd_pr__cap_mim_m3_1 19654 5830 19655 5831 w=4440 l=4440 "None" "g" 17216 0 "out" 0 22021440,18784
+device csubckt sky130_fd_pr__cap_mim_m3_1 30054 11230 30055 11231 w=4440 l=4440 "None" "g" 17216 0 "out" 0 22021440,18784
+device csubckt sky130_fd_pr__cap_mim_m3_1 24854 11230 24855 11231 w=4440 l=4440 "None" "tg_x0p5_mf_4.b" 17216 0 "tg_x0p5_mf_5.b" 0 22021440,18784
+device csubckt sky130_fd_pr__cap_mim_m3_1 19654 11230 19655 11231 w=4440 l=4440 "None" "g" 17216 0 "out" 0 22021440,18784
+device csubckt sky130_fd_pr__cap_mim_m3_1 34932 20076 34933 20077 w=1064 l=1064 "None" "clkgen_0.n_dc23.D0" 3776 0 "gnd" 0 1711424,5280
+device csubckt sky130_fd_pr__cap_mim_m3_1 32556 20076 32557 20077 w=1064 l=1064 "None" "clkgen_0.n_dc01.D0" 3776 0 "gnd" 0 1711424,5280
+device csubckt sky130_fd_pr__cap_mim_m3_1 31224 20540 31225 20541 w=600 l=600 "None" "clkgen_0.n_de.D0" 1856 0 "gnd" 0 701760,3424
+device csubckt sky130_fd_pr__cap_mim_m3_1 29892 20540 29893 20541 w=600 l=600 "None" "clkgen_0.n_dg2.D0" 1856 0 "gnd" 0 701760,3424
+device csubckt sky130_fd_pr__cap_mim_m3_1 28560 20540 28561 20541 w=600 l=600 "None" "clkgen_0.n_dg1.D0" 1856 0 "gnd" 0 701760,3424
+device csubckt sky130_fd_pr__cap_mim_m3_1 45684 25620 45685 25621 w=1064 l=1064 "None" "clkgen_0.n_cn.G1" 3776 0 "gnd" 0 1711424,5280
+device csubckt sky130_fd_pr__cap_mim_m3_1 42516 25620 42517 25621 w=600 l=600 "None" "clkgen_0.n_e1.G" 1856 0 "gnd" 0 701760,3424
+device csubckt sky130_fd_pr__cap_mim_m3_1 41184 25620 41185 25621 w=600 l=600 "None" "clkgen_0.n_n1.G1" 1856 0 "gnd" 0 701760,3424
+device csubckt sky130_fd_pr__cap_mim_m3_1 39792 25620 39793 25621 w=600 l=600 "None" "clkgen_0.n_n2.G1" 1856 0 "gnd" 0 701760,3424
+device csubckt sky130_fd_pr__cap_mim_m3_1 43888 25620 43889 25621 w=1064 l=1064 "None" "clkgen_0.n_dc23.G0" 3776 0 "gnd" 0 1711424,5280
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 47091 8308 47092 8309 l=100 w=1000 "gnd" "vdda" 200 0 "gnd" 1000 29000,1058 "ota_core_0.mn.S1" 1000 58000,2116
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 46933 8308 46934 8309 l=100 w=1000 "gnd" "vdda" 200 0 "ota_core_0.mn.S1" 1000 29000,1058 "gnd" 1000 29000,1058
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 46775 8308 46776 8309 l=100 w=1000 "gnd" "vdda" 200 0 "gnd" 1000 29000,1058 "ota_core_0.mn.S1" 1000 29000,1058
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 46617 8308 46618 8309 l=100 w=1000 "gnd" "vdda" 200 0 "ota_core_0.mn.S1" 1000 29000,1058 "gnd" 1000 29000,1058
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 46459 8308 46460 8309 l=100 w=1000 "gnd" "vdda" 200 0 "gnd" 1000 29000,1058 "ota_core_0.mn.S1" 1000 29000,1058
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 46301 8308 46302 8309 l=100 w=1000 "gnd" "vdda" 200 0 "ota_core_0.mn.S1" 1000 29000,1058 "gnd" 1000 29000,1058
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 46143 8308 46144 8309 l=100 w=1000 "gnd" "vdda" 200 0 "gnd" 1000 29000,1058 "ota_core_0.mn.S1" 1000 29000,1058
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 45985 8308 45986 8309 l=100 w=1000 "gnd" "vdda" 200 0 "ota_core_0.mn.S1" 1000 29000,1058 "gnd" 1000 29000,1058
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 45827 8308 45828 8309 l=100 w=1000 "gnd" "vdda" 200 0 "gnd" 1000 29000,1058 "ota_core_0.mn.S1" 1000 29000,1058
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 45669 8308 45670 8309 l=100 w=1000 "gnd" "vdda" 200 0 "ota_core_0.mn.S1" 1000 29000,1058 "gnd" 1000 29000,1058
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 45511 8308 45512 8309 l=100 w=1000 "gnd" "vdda" 200 0 "gnd" 1000 29000,1058 "ota_core_0.mn.S1" 1000 29000,1058
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 45353 8308 45354 8309 l=100 w=1000 "gnd" "vdda" 200 0 "ota_core_0.mn.S1" 1000 29000,1058 "gnd" 1000 29000,1058
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 45195 8308 45196 8309 l=100 w=1000 "gnd" "vdda" 200 0 "gnd" 1000 29000,1058 "ota_core_0.mn.S1" 1000 29000,1058
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 45037 8308 45038 8309 l=100 w=1000 "gnd" "vdda" 200 0 "ota_core_0.mn.S1" 1000 29000,1058 "gnd" 1000 29000,1058
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 44879 8308 44880 8309 l=100 w=1000 "gnd" "vdda" 200 0 "gnd" 1000 29000,1058 "ota_core_0.mn.S1" 1000 29000,1058
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 44721 8308 44722 8309 l=100 w=1000 "gnd" "vdda" 200 0 "ota_core_0.mn.S1" 1000 29000,1058 "gnd" 1000 29000,1058
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 44563 8308 44564 8309 l=100 w=1000 "gnd" "vdda" 200 0 "gnd" 1000 29000,1058 "ota_core_0.mn.S1" 1000 29000,1058
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 44405 8308 44406 8309 l=100 w=1000 "gnd" "vdda" 200 0 "ota_core_0.mn.S1" 1000 29000,1058 "gnd" 1000 29000,1058
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 44247 8308 44248 8309 l=100 w=1000 "gnd" "vdda" 200 0 "gnd" 1000 29000,1058 "ota_core_0.mn.S1" 1000 29000,1058
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 44089 8308 44090 8309 l=100 w=1000 "gnd" "vdda" 200 0 "ota_core_0.mn.S1" 1000 58000,2116 "gnd" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 15664 8243 15665 8244 l=100 w=800 "vdda" "tg_x0p5_mf_3.enb" 200 0 "tg_x0p5_mf_4.b" 800 23200,858 "g" 800 46400,1716
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 15506 8243 15507 8244 l=100 w=800 "vdda" "tg_x0p5_mf_3.enb" 200 0 "g" 800 23200,858 "tg_x0p5_mf_4.b" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 15348 8243 15349 8244 l=100 w=800 "vdda" "tg_x0p5_mf_3.enb" 200 0 "tg_x0p5_mf_4.b" 800 46400,1716 "g" 800 23200,858
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 14655 8243 14656 8244 l=100 w=800 "gnd" "tg_x0p5_mf_3.en" 200 0 "tg_x0p5_mf_4.b" 800 46400,1716 "g" 800 46400,1716
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 12864 8243 12865 8244 l=100 w=800 "vdda" "tg_x0p5_mf_4.enb" 200 0 "vcm" 800 23200,858 "tg_x0p5_mf_4.b" 800 46400,1716
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 12706 8243 12707 8244 l=100 w=800 "vdda" "tg_x0p5_mf_4.enb" 200 0 "tg_x0p5_mf_4.b" 800 23200,858 "vcm" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 12548 8243 12549 8244 l=100 w=800 "vdda" "tg_x0p5_mf_4.enb" 200 0 "vcm" 800 46400,1716 "tg_x0p5_mf_4.b" 800 23200,858
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 11855 8243 11856 8244 l=100 w=800 "gnd" "tg_x0p5_mf_4.en" 200 0 "vcm" 800 46400,1716 "tg_x0p5_mf_4.b" 800 46400,1716
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 10064 8243 10065 8244 l=100 w=800 "vdda" "tg_x0p5_mf_5.enb" 200 0 "vin" 800 23200,858 "tg_x0p5_mf_5.b" 800 46400,1716
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 9906 8243 9907 8244 l=100 w=800 "vdda" "tg_x0p5_mf_5.enb" 200 0 "tg_x0p5_mf_5.b" 800 23200,858 "vin" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 9748 8243 9749 8244 l=100 w=800 "vdda" "tg_x0p5_mf_5.enb" 200 0 "vin" 800 46400,1716 "tg_x0p5_mf_5.b" 800 23200,858
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 9055 8243 9056 8244 l=100 w=800 "gnd" "tg_x0p5_mf_5.en" 200 0 "vin" 800 46400,1716 "tg_x0p5_mf_5.b" 800 46400,1716
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 4247 8308 4248 8309 l=100 w=626 "gnd" "vdda" 200 0 "gnd" 626 18154,684 "vcm_replica_0.mn.S" 626 36308,1368
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 4089 8308 4090 8309 l=100 w=626 "gnd" "vdda" 200 0 "vcm_replica_0.mn.S" 626 18154,684 "gnd" 626 18154,684
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 3931 8308 3932 8309 l=100 w=626 "gnd" "vdda" 200 0 "gnd" 626 18154,684 "vcm_replica_0.mn.S" 626 18154,684
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 3773 8308 3774 8309 l=100 w=626 "gnd" "vdda" 200 0 "vcm_replica_0.mn.S" 626 36308,1368 "gnd" 626 18154,684
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 47043 10624 47044 10625 l=400 w=800 "gnd" "g" 800 0 "ota_core_0.mn.S1" 800 23200,858 "out" 800 46400,1716
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 46585 10624 46586 10625 l=400 w=800 "gnd" "g" 800 0 "out" 800 23200,858 "ota_core_0.mn.S1" 800 23200,858
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 46127 10624 46128 10625 l=400 w=800 "gnd" "g" 800 0 "ota_core_0.mn.S1" 800 23200,858 "out" 800 23200,858
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 45669 10624 45670 10625 l=400 w=800 "gnd" "g" 800 0 "out" 800 23200,858 "ota_core_0.mn.S1" 800 23200,858
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 45211 10624 45212 10625 l=400 w=800 "gnd" "g" 800 0 "ota_core_0.mn.S1" 800 23200,858 "out" 800 23200,858
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 44753 10624 44754 10625 l=400 w=800 "gnd" "g" 800 0 "out" 800 23200,858 "ota_core_0.mn.S1" 800 23200,858
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 44295 10624 44296 10625 l=400 w=800 "gnd" "g" 800 0 "ota_core_0.mn.S1" 800 23200,858 "out" 800 23200,858
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 43837 10624 43838 10625 l=400 w=800 "gnd" "g" 800 0 "out" 800 46400,1716 "ota_core_0.mn.S1" 800 23200,858
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 3860 10250 3861 10251 l=400 w=800 "gnd" "vcm" 800 0 "vcm" 800 46400,1716 "vcm_replica_0.mn.S" 800 46400,1716
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 52539 12779 52540 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "ota_core_0.hp.D30" 800 23200,858 "out" 800 46400,1716
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 52081 12779 52082 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "out" 800 23200,858 "ota_core_0.hp.D30" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 51623 12779 51624 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "ota_core_0.hp.D30" 800 23200,858 "out" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 51165 12779 51166 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "out" 800 23200,858 "ota_core_0.hp.D30" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 50707 12779 50708 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "ota_core_0.hp.D30" 800 23200,858 "out" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 50249 12779 50250 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "out" 800 23200,858 "ota_core_0.hp.D30" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 49791 12779 49792 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "ota_core_0.hp.D30" 800 23200,858 "out" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 49333 12779 49334 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "out" 800 23200,858 "ota_core_0.hp.D30" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 48875 12779 48876 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "ota_core_0.hp.D30" 800 23200,858 "out" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 48417 12779 48418 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "out" 800 23200,858 "ota_core_0.hp.D30" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 47959 12779 47960 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "ota_core_0.hp.D30" 800 23200,858 "out" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 47501 12779 47502 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "out" 800 23200,858 "ota_core_0.hp.D30" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 47043 12779 47044 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "ota_core_0.hp.D30" 800 23200,858 "out" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 46585 12779 46586 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "out" 800 23200,858 "ota_core_0.hp.D30" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 46127 12779 46128 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "ota_core_0.hp.D30" 800 23200,858 "out" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 45669 12779 45670 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "out" 800 23200,858 "ota_core_0.hp.D30" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 45211 12779 45212 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "ota_core_0.hp.D30" 800 23200,858 "out" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 44753 12779 44754 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "out" 800 23200,858 "ota_core_0.hp.D30" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 44295 12779 44296 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "ota_core_0.hp.D30" 800 23200,858 "out" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 43837 12779 43838 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "out" 800 23200,858 "ota_core_0.hp.D30" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 43379 12779 43380 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "ota_core_0.hp.D30" 800 23200,858 "out" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 42921 12779 42922 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "out" 800 23200,858 "ota_core_0.hp.D30" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 42463 12779 42464 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "ota_core_0.hp.D30" 800 23200,858 "out" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 42005 12779 42006 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "out" 800 23200,858 "ota_core_0.hp.D30" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 41547 12779 41548 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "ota_core_0.hp.D30" 800 23200,858 "out" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 41089 12779 41090 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "out" 800 23200,858 "ota_core_0.hp.D30" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 40631 12779 40632 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "ota_core_0.hp.D30" 800 23200,858 "out" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 40173 12779 40174 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "out" 800 23200,858 "ota_core_0.hp.D30" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 39715 12779 39716 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "ota_core_0.hp.D30" 800 23200,858 "out" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 39257 12779 39258 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "out" 800 23200,858 "ota_core_0.hp.D30" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 38799 12779 38800 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "ota_core_0.hp.D30" 800 23200,858 "out" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 38341 12779 38342 12780 l=400 w=800 "ota_core_0.hp.D30" "g" 800 0 "out" 800 46400,1716 "ota_core_0.hp.D30" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 15664 12233 15665 12234 l=100 w=800 "vdda" "q" 200 0 "vrn" 800 23200,858 "tg_x0p5_mf_2.a" 800 46400,1716
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 15506 12233 15507 12234 l=100 w=800 "vdda" "q" 200 0 "tg_x0p5_mf_2.a" 800 23200,858 "vrn" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 15348 12233 15349 12234 l=100 w=800 "vdda" "q" 200 0 "vrn" 800 46400,1716 "tg_x0p5_mf_2.a" 800 23200,858
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 14655 12233 14656 12234 l=100 w=800 "gnd" "qb" 200 0 "vrn" 800 46400,1716 "tg_x0p5_mf_2.a" 800 46400,1716
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 12864 12233 12865 12234 l=100 w=800 "vdda" "qb" 200 0 "vrp" 800 23200,858 "tg_x0p5_mf_2.a" 800 46400,1716
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 12706 12233 12707 12234 l=100 w=800 "vdda" "qb" 200 0 "tg_x0p5_mf_2.a" 800 23200,858 "vrp" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 12548 12233 12549 12234 l=100 w=800 "vdda" "qb" 200 0 "vrp" 800 46400,1716 "tg_x0p5_mf_2.a" 800 23200,858
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 11855 12233 11856 12234 l=100 w=800 "gnd" "q" 200 0 "vrp" 800 46400,1716 "tg_x0p5_mf_2.a" 800 46400,1716
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 10064 12233 10065 12234 l=100 w=800 "vdda" "tg_x0p5_mf_3.enb" 200 0 "tg_x0p5_mf_2.a" 800 23200,858 "tg_x0p5_mf_5.b" 800 46400,1716
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 9906 12233 9907 12234 l=100 w=800 "vdda" "tg_x0p5_mf_3.enb" 200 0 "tg_x0p5_mf_5.b" 800 23200,858 "tg_x0p5_mf_2.a" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 9748 12233 9749 12234 l=100 w=800 "vdda" "tg_x0p5_mf_3.enb" 200 0 "tg_x0p5_mf_2.a" 800 46400,1716 "tg_x0p5_mf_5.b" 800 23200,858
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 9055 12233 9056 12234 l=100 w=800 "gnd" "tg_x0p5_mf_3.en" 200 0 "tg_x0p5_mf_2.a" 800 46400,1716 "tg_x0p5_mf_5.b" 800 46400,1716
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 4776 12405 4777 12406 l=400 w=640 "vcm_replica_0.hp.D0" "vcm" 800 0 "vcm" 640 18560,698 "vcm_replica_0.hp.D0" 640 37120,1396
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 4318 12405 4319 12406 l=400 w=640 "vcm_replica_0.hp.D0" "vcm" 800 0 "vcm_replica_0.hp.D0" 640 18560,698 "vcm" 640 18560,698
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 3860 12405 3861 12406 l=400 w=640 "vcm_replica_0.hp.D0" "vcm" 800 0 "vcm" 640 18560,698 "vcm_replica_0.hp.D0" 640 18560,698
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 3402 12405 3403 12406 l=400 w=640 "vcm_replica_0.hp.D0" "vcm" 800 0 "vcm_replica_0.hp.D0" 640 18560,698 "vcm" 640 18560,698
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 2944 12405 2945 12406 l=400 w=640 "vcm_replica_0.hp.D0" "vcm" 800 0 "vcm" 640 37120,1396 "vcm_replica_0.hp.D0" 640 18560,698
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 50251 14973 50252 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 58000,2116
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 50093 14973 50094 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 29000,1058 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 49935 14973 49936 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 49777 14973 49778 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 29000,1058 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 49619 14973 49620 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 49461 14973 49462 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 29000,1058 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 49303 14973 49304 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 49145 14973 49146 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 29000,1058 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 48987 14973 48988 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 48829 14973 48830 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 29000,1058 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 48671 14973 48672 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 48513 14973 48514 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 29000,1058 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 48355 14973 48356 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 48197 14973 48198 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 29000,1058 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 48039 14973 48040 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 47881 14973 47882 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 29000,1058 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 47723 14973 47724 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 47565 14973 47566 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 29000,1058 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 47407 14973 47408 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 47249 14973 47250 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 29000,1058 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 47091 14973 47092 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 46933 14973 46934 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 29000,1058 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 46775 14973 46776 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 46617 14973 46618 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 29000,1058 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 46459 14973 46460 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 46301 14973 46302 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 29000,1058 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 46143 14973 46144 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 45985 14973 45986 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 29000,1058 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 45827 14973 45828 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 45669 14973 45670 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 29000,1058 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 45511 14973 45512 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 45353 14973 45354 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 29000,1058 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 45195 14973 45196 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 45037 14973 45038 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 29000,1058 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 44879 14973 44880 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 44721 14973 44722 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 29000,1058 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 44563 14973 44564 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 44405 14973 44406 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 29000,1058 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 44247 14973 44248 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 44089 14973 44090 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 29000,1058 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 43931 14973 43932 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 43773 14973 43774 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 29000,1058 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 43615 14973 43616 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 43457 14973 43458 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 29000,1058 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 43299 14973 43300 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 43141 14973 43142 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 29000,1058 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 42983 14973 42984 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 42825 14973 42826 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 29000,1058 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 42667 14973 42668 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 42509 14973 42510 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 29000,1058 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 42351 14973 42352 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 42193 14973 42194 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 29000,1058 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 42035 14973 42036 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 41877 14973 41878 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 29000,1058 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 41719 14973 41720 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 41561 14973 41562 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 29000,1058 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 41403 14973 41404 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 41245 14973 41246 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 29000,1058 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 41087 14973 41088 14974 l=100 w=1000 "vdda" "gnd" 200 0 "vdda" 1000 29000,1058 "ota_core_0.hp.D30" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 40929 14973 40930 14974 l=100 w=1000 "vdda" "gnd" 200 0 "ota_core_0.hp.D30" 1000 58000,2116 "vdda" 1000 29000,1058
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 4721 14439 4722 14440 l=100 w=750 "vdda" "gnd" 200 0 "vdda" 750 21750,808 "vcm_replica_0.hp.D0" 750 43500,1616
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 4563 14439 4564 14440 l=100 w=750 "vdda" "gnd" 200 0 "vcm_replica_0.hp.D0" 750 21750,808 "vdda" 750 21750,808
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 4405 14439 4406 14440 l=100 w=750 "vdda" "gnd" 200 0 "vdda" 750 21750,808 "vcm_replica_0.hp.D0" 750 21750,808
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 4247 14439 4248 14440 l=100 w=750 "vdda" "gnd" 200 0 "vcm_replica_0.hp.D0" 750 21750,808 "vdda" 750 21750,808
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 4089 14439 4090 14440 l=100 w=750 "vdda" "gnd" 200 0 "vdda" 750 21750,808 "vcm_replica_0.hp.D0" 750 21750,808
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 3931 14439 3932 14440 l=100 w=750 "vdda" "gnd" 200 0 "vcm_replica_0.hp.D0" 750 21750,808 "vdda" 750 21750,808
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 3773 14439 3774 14440 l=100 w=750 "vdda" "gnd" 200 0 "vdda" 750 21750,808 "vcm_replica_0.hp.D0" 750 21750,808
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 3615 14439 3616 14440 l=100 w=750 "vdda" "gnd" 200 0 "vcm_replica_0.hp.D0" 750 21750,808 "vdda" 750 21750,808
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 3457 14439 3458 14440 l=100 w=750 "vdda" "gnd" 200 0 "vdda" 750 21750,808 "vcm_replica_0.hp.D0" 750 21750,808
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 3299 14439 3300 14440 l=100 w=750 "vdda" "gnd" 200 0 "vcm_replica_0.hp.D0" 750 43500,1616 "vdda" 750 21750,808
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 57840 19500 57841 19501 l=100 w=1600 "gnd" "comp_compact_0.p_b2.G0" 200 0 "gnd" 1600 46400,1658 "q" 1600 92800,3316
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 57682 19500 57683 19501 l=100 w=1600 "gnd" "comp_compact_0.p_b1.G0" 200 0 "qb" 1600 92800,3316 "gnd" 1600 46400,1658
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 56258 20200 56259 20201 l=100 w=200 "gnd" "comp_compact_0.p_b2.G0" 200 0 "comp_compact_0.p_b1.G0" 200 5800,258 "gnd" 200 11600,516
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 56100 20200 56101 20201 l=100 w=200 "gnd" "comp_compact_0.p_cs1.G0" 200 0 "gnd" 200 11600,516 "comp_compact_0.p_b1.G0" 200 5800,258
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 54706 20200 54707 20201 l=100 w=200 "gnd" "comp_compact_0.p_b1.G0" 200 0 "comp_compact_0.p_b2.G0" 200 5800,258 "gnd" 200 11600,516
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 54548 20200 54549 20201 l=100 w=200 "gnd" "comp_compact_0.p_cs2.G0" 200 0 "gnd" 200 11600,516 "comp_compact_0.p_b2.G0" 200 5800,258
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 53784 20200 53785 20201 l=100 w=200 "gnd" "comp_compact_0.p_x.G0" 200 0 "gnd" 200 5800,258 "comp_compact_0.p_cs1.G0" 200 11600,516
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 53626 20200 53627 20201 l=100 w=200 "gnd" "comp_compact_0.p_x.D0" 200 0 "comp_compact_0.p_cs2.G0" 200 11600,516 "gnd" 200 5800,258
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 52592 19900 52593 19901 l=100 w=800 "gnd" "comp_compact_0.p_x.D0" 200 0 "comp_compact_0.p_x.G0" 800 46400,1716 "comp_compact_0.n_x4.S" 800 46400,1716
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 51568 19900 51569 19901 l=100 w=800 "gnd" "comp_compact_0.p_x.G0" 200 0 "comp_compact_0.p_x.D0" 800 46400,1716 "comp_compact_0.p_rs2.D0" 800 46400,1716
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 50804 19500 50805 19501 l=100 w=1600 "gnd" "clkgen_0.cc" 200 0 "comp_compact_0.n_tail.D" 1600 92800,3316 "gnd" 1600 92800,3316
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 50040 19500 50041 19501 l=100 w=1600 "gnd" "vcm" 200 0 "comp_compact_0.n_tail.D" 1600 46400,1658 "comp_compact_0.n_x4.S" 1600 92800,3316
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 49882 19500 49883 19501 l=100 w=1600 "gnd" "out" 200 0 "comp_compact_0.p_rs2.D0" 1600 92800,3316 "comp_compact_0.n_tail.D" 1600 46400,1658
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 27238 19500 27239 19501 l=100 w=1600 "gnd" "tg_x0p5_mf_5.en" 200 0 "tg_x0p5_mf_5.enb" 1600 92800,3316 "gnd" 1600 92800,3316
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 26474 19500 26475 19501 l=100 w=1600 "gnd" "tg_x0p5_mf_4.en" 200 0 "tg_x0p5_mf_4.enb" 1600 92800,3316 "gnd" 1600 92800,3316
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 25670 19900 25671 19901 l=100 w=800 "gnd" "clkgen_0.n_e1.G" 200 0 "clkgen_0.n_e2.G" 800 46400,1716 "gnd" 800 46400,1716
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 24136 19500 24137 19501 l=100 w=1600 "gnd" "clkgen_0.n_e2.G" 200 0 "tg_x0p5_mf_5.en" 1600 92800,3316 "gnd" 1600 92800,3316
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 22052 20200 22053 20201 l=800 w=200 "gnd" "clkgen_0.n_dg1.D0" 1600 0 "gnd" 200 5800,258 "clkgen_0.n_n2.G1" 200 11600,516
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 21194 20200 21195 20201 l=800 w=200 "gnd" "tg_x0p5_mf_5.en" 1600 0 "clkgen_0.n_dg1.D0" 200 11600,516 "gnd" 200 5800,258
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 20430 20100 20431 20101 l=100 w=400 "gnd" "clkgen_0.n_n2.G1" 200 0 "clkgen_0.n_b1.G" 400 11600,458 "gnd" 400 23200,916
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 20272 20100 20273 20101 l=100 w=400 "gnd" "clk" 200 0 "gnd" 400 23200,916 "clkgen_0.n_b1.G" 400 11600,458
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 18738 20100 18739 20101 l=100 w=400 "gnd" "clk" 200 0 "clkgen_0.n_n1.G0" 400 23200,916 "gnd" 400 23200,916
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 17974 20100 17975 20101 l=100 w=400 "gnd" "clkgen_0.n_n1.G1" 200 0 "clkgen_0.n_a1.G" 400 11600,458 "gnd" 400 23200,916
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 17816 20100 17817 20101 l=100 w=400 "gnd" "clkgen_0.n_n1.G0" 200 0 "gnd" 400 23200,916 "clkgen_0.n_a1.G" 400 11600,458
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 17052 19900 17053 19901 l=100 w=800 "gnd" "clkgen_0.n_a1.G" 200 0 "clkgen_0.n_a1.D" 800 46400,1716 "gnd" 800 46400,1716
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 16288 19500 16289 19501 l=100 w=1600 "gnd" "clkgen_0.n_a1.D" 200 0 "tg_x0p5_mf_4.en" 1600 92800,3316 "gnd" 1600 92800,3316
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 15524 19900 15525 19901 l=100 w=800 "gnd" "clkgen_0.n_b1.G" 200 0 "clkgen_0.n_b1.D" 800 46400,1716 "gnd" 800 46400,1716
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 14760 19500 14761 19501 l=100 w=1600 "gnd" "clkgen_0.n_b1.D" 200 0 "tg_x0p5_mf_3.en" 1600 92800,3316 "gnd" 1600 92800,3316
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 13296 20200 13297 20201 l=800 w=200 "gnd" "clkgen_0.n_dg2.D0" 1600 0 "gnd" 200 5800,258 "clkgen_0.n_n1.G1" 200 11600,516
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 12438 20200 12439 20201 l=800 w=200 "gnd" "tg_x0p5_mf_3.en" 1600 0 "clkgen_0.n_dg2.D0" 200 11600,516 "gnd" 200 5800,258
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 11674 19500 11675 19501 l=100 w=1600 "gnd" "tg_x0p5_mf_3.en" 200 0 "tg_x0p5_mf_3.enb" 1600 92800,3316 "gnd" 1600 92800,3316
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 10210 20200 10211 20201 l=800 w=200 "gnd" "clkgen_0.n_de.D0" 1600 0 "gnd" 200 5800,258 "clkgen_0.n_e1.G" 200 11600,516
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 9352 20200 9353 20201 l=800 w=200 "gnd" "tg_x0p5_mf_4.en" 1600 0 "clkgen_0.n_de.D0" 200 11600,516 "gnd" 200 5800,258
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 7888 20200 7889 20201 l=800 w=200 "gnd" "clkgen_0.n_dc01.D0" 1600 0 "gnd" 200 5800,258 "clkgen_0.n_dc23.G0" 200 11600,516
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 7030 20200 7031 20201 l=800 w=200 "gnd" "tg_x0p5_mf_4.en" 1600 0 "clkgen_0.n_dc01.D0" 200 11600,516 "gnd" 200 5800,258
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 6156 19900 6157 19901 l=100 w=800 "gnd" "clkgen_0.n_cb.G" 200 0 "clkgen_0.cc" 800 46400,1716 "gnd" 800 46400,1716
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 5392 19900 5393 19901 l=100 w=800 "gnd" "clkgen_0.n_cn.G1" 200 0 "clkgen_0.n_cn.S1" 800 23200,858 "gnd" 800 46400,1716
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 5234 19900 5235 19901 l=100 w=800 "gnd" "tg_x0p5_mf_4.en" 200 0 "clkgen_0.n_cb.G" 800 46400,1716 "clkgen_0.n_cn.S1" 800 23200,858
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 3770 20200 3771 20201 l=800 w=200 "gnd" "clkgen_0.n_dc23.D0" 1600 0 "gnd" 200 5800,258 "clkgen_0.n_cn.G1" 200 11600,516
+device msubckt sky130_fd_pr__nfet_g5v0d10v5 2912 20200 2913 20201 l=800 w=200 "gnd" "clkgen_0.n_dc23.G0" 1600 0 "clkgen_0.n_dc23.D0" 200 11600,516 "gnd" 200 5800,258
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 62624 24269 62625 24270 l=100 w=2400 "vdda" "comp_compact_0.p_b1.G0" 200 0 "vdda" 2400 69600,2458 "qb" 2400 139200,4916
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 62466 24269 62467 24270 l=100 w=2400 "vdda" "comp_compact_0.p_b1.G0" 200 0 "qb" 2400 139200,4916 "vdda" 2400 69600,2458
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 61226 25069 61227 25070 l=100 w=800 "vdda" "comp_compact_0.p_b2.G0" 200 0 "comp_compact_0.p_cs1.S1" 800 23200,858 "comp_compact_0.p_b1.G0" 800 46400,1716
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 61068 25069 61069 25070 l=100 w=800 "vdda" "comp_compact_0.p_cs1.G0" 200 0 "vdda" 800 46400,1716 "comp_compact_0.p_cs1.S1" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 59638 24269 59639 24270 l=100 w=2400 "vdda" "comp_compact_0.p_b2.G0" 200 0 "vdda" 2400 69600,2458 "q" 2400 139200,4916
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 59480 24269 59481 24270 l=100 w=2400 "vdda" "comp_compact_0.p_b2.G0" 200 0 "q" 2400 139200,4916 "vdda" 2400 69600,2458
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 57510 25069 57511 25070 l=100 w=800 "vdda" "comp_compact_0.p_b1.G0" 200 0 "comp_compact_0.p_cs2.S1" 800 23200,858 "comp_compact_0.p_b2.G0" 800 46400,1716
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 57352 25069 57353 25070 l=100 w=800 "vdda" "comp_compact_0.p_cs2.G0" 200 0 "vdda" 800 46400,1716 "comp_compact_0.p_cs2.S1" 800 23200,858
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 55382 25269 55383 25270 l=100 w=400 "vdda" "comp_compact_0.p_x.G0" 200 0 "vdda" 400 11600,458 "comp_compact_0.p_cs1.G0" 400 23200,916
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 55224 25269 55225 25270 l=100 w=400 "vdda" "comp_compact_0.p_x.D0" 200 0 "comp_compact_0.p_cs2.G0" 400 23200,916 "vdda" 400 11600,458
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 53424 24669 53425 24670 l=100 w=1600 "vdda" "comp_compact_0.p_x.D0" 200 0 "vdda" 1600 46400,1658 "comp_compact_0.p_x.G0" 1600 92800,3316
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 53266 24669 53267 24670 l=100 w=1600 "vdda" "comp_compact_0.p_x.G0" 200 0 "comp_compact_0.p_x.D0" 1600 92800,3316 "vdda" 1600 46400,1658
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 51416 25269 51417 25270 l=100 w=400 "vdda" "clkgen_0.cc" 200 0 "vdda" 400 11600,458 "comp_compact_0.p_x.G0" 400 23200,916
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 51258 25269 51259 25270 l=100 w=400 "vdda" "clkgen_0.cc" 200 0 "comp_compact_0.p_x.D0" 400 23200,916 "vdda" 400 11600,458
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 50038 25269 50039 25270 l=100 w=400 "vdda" "clkgen_0.cc" 200 0 "vdda" 400 11600,458 "comp_compact_0.n_x4.S" 400 23200,916
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 49880 25269 49881 25270 l=100 w=400 "vdda" "clkgen_0.cc" 200 0 "comp_compact_0.p_rs2.D0" 400 23200,916 "vdda" 400 11600,458
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 37222 26809 37223 26810 l=800 w=400 "vdda" "clkgen_0.n_dg1.D0" 1600 0 "vdda" 400 11600,458 "clkgen_0.n_n2.G1" 400 23200,916
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 36364 26809 36365 26810 l=800 w=400 "vdda" "tg_x0p5_mf_5.en" 1600 0 "clkgen_0.n_dg1.D0" 400 23200,916 "vdda" 400 11600,458
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 34624 25809 34625 25810 l=100 w=2400 "vdda" "tg_x0p5_mf_5.en" 200 0 "vdda" 2400 69600,2458 "tg_x0p5_mf_5.enb" 2400 139200,4916
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 34466 25809 34467 25810 l=100 w=2400 "vdda" "tg_x0p5_mf_5.en" 200 0 "tg_x0p5_mf_5.enb" 2400 139200,4916 "vdda" 2400 69600,2458
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 32536 25809 32537 25810 l=100 w=2400 "vdda" "clkgen_0.n_e2.G" 200 0 "vdda" 2400 69600,2458 "tg_x0p5_mf_5.en" 2400 139200,4916
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 32378 25809 32379 25810 l=100 w=2400 "vdda" "clkgen_0.n_e2.G" 200 0 "tg_x0p5_mf_5.en" 2400 139200,4916 "vdda" 2400 69600,2458
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 30498 25809 30499 25810 l=100 w=2400 "vdda" "clkgen_0.n_e1.G" 200 0 "clkgen_0.n_e2.G" 2400 139200,4916 "vdda" 2400 139200,4916
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 28578 26809 28579 26810 l=800 w=400 "vdda" "clkgen_0.n_de.D0" 1600 0 "vdda" 400 11600,458 "clkgen_0.n_e1.G" 400 23200,916
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 27720 26809 27721 26810 l=800 w=400 "vdda" "tg_x0p5_mf_4.en" 1600 0 "clkgen_0.n_de.D0" 400 23200,916 "vdda" 400 11600,458
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 26500 25809 26501 25810 l=100 w=2400 "vdda" "tg_x0p5_mf_4.en" 200 0 "vdda" 2400 69600,2458 "tg_x0p5_mf_4.enb" 2400 139200,4916
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 26342 25809 26343 25810 l=100 w=2400 "vdda" "tg_x0p5_mf_4.en" 200 0 "tg_x0p5_mf_4.enb" 2400 139200,4916 "vdda" 2400 69600,2458
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 24472 25809 24473 25810 l=100 w=2400 "vdda" "clkgen_0.n_a1.D" 200 0 "vdda" 2400 69600,2458 "tg_x0p5_mf_4.en" 2400 139200,4916
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 24314 25809 24315 25810 l=100 w=2400 "vdda" "clkgen_0.n_a1.D" 200 0 "tg_x0p5_mf_4.en" 2400 139200,4916 "vdda" 2400 69600,2458
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 22444 25809 22445 25810 l=100 w=2400 "vdda" "clkgen_0.n_a1.G" 200 0 "clkgen_0.n_a1.D" 2400 139200,4916 "vdda" 2400 139200,4916
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 21224 25809 21225 25810 l=100 w=2400 "vdda" "clkgen_0.n_n2.G1" 200 0 "clkgen_0.p_n2.S1" 2400 69600,2458 "clkgen_0.n_b1.G" 2400 139200,4916
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 21066 25809 21067 25810 l=100 w=2400 "vdda" "clk" 200 0 "vdda" 2400 139200,4916 "clkgen_0.p_n2.S1" 2400 69600,2458
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 19846 26409 19847 26410 l=100 w=1200 "vdda" "clk" 200 0 "clkgen_0.n_n1.G0" 1200 69600,2516 "vdda" 1200 69600,2516
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 17986 25809 17987 25810 l=100 w=2400 "vdda" "clkgen_0.n_n1.G1" 200 0 "clkgen_0.p_n1.S1" 2400 69600,2458 "clkgen_0.n_a1.G" 2400 139200,4916
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 17828 25809 17829 25810 l=100 w=2400 "vdda" "clkgen_0.n_n1.G0" 200 0 "vdda" 2400 139200,4916 "clkgen_0.p_n1.S1" 2400 69600,2458
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 16608 25809 16609 25810 l=100 w=2400 "vdda" "clkgen_0.n_b1.G" 200 0 "clkgen_0.n_b1.D" 2400 139200,4916 "vdda" 2400 139200,4916
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 15388 25809 15389 25810 l=100 w=2400 "vdda" "clkgen_0.n_b1.D" 200 0 "vdda" 2400 69600,2458 "tg_x0p5_mf_3.en" 2400 139200,4916
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 15230 25809 15231 25810 l=100 w=2400 "vdda" "clkgen_0.n_b1.D" 200 0 "tg_x0p5_mf_3.en" 2400 139200,4916 "vdda" 2400 69600,2458
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 13310 26809 13311 26810 l=800 w=400 "vdda" "clkgen_0.n_dg2.D0" 1600 0 "vdda" 400 11600,458 "clkgen_0.n_n1.G1" 400 23200,916
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 12452 26809 12453 26810 l=800 w=400 "vdda" "tg_x0p5_mf_3.en" 1600 0 "clkgen_0.n_dg2.D0" 400 23200,916 "vdda" 400 11600,458
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 11232 25809 11233 25810 l=100 w=2400 "vdda" "tg_x0p5_mf_3.en" 200 0 "vdda" 2400 69600,2458 "tg_x0p5_mf_3.enb" 2400 139200,4916
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 11074 25809 11075 25810 l=100 w=2400 "vdda" "tg_x0p5_mf_3.en" 200 0 "tg_x0p5_mf_3.enb" 2400 139200,4916 "vdda" 2400 69600,2458
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 9154 26809 9155 26810 l=800 w=400 "vdda" "clkgen_0.n_dc01.D0" 1600 0 "vdda" 400 11600,458 "clkgen_0.n_dc23.G0" 400 23200,916
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 8296 26809 8297 26810 l=800 w=400 "vdda" "tg_x0p5_mf_4.en" 1600 0 "clkgen_0.n_dc01.D0" 400 23200,916 "vdda" 400 11600,458
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 7076 25809 7077 25810 l=100 w=2400 "vdda" "clkgen_0.n_cb.G" 200 0 "clkgen_0.cc" 2400 139200,4916 "vdda" 2400 139200,4916
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 5846 26409 5847 26410 l=100 w=1200 "vdda" "clkgen_0.n_cn.G1" 200 0 "clkgen_0.n_cb.G" 1200 34800,1258 "vdda" 1200 69600,2516
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 5688 26409 5689 26410 l=100 w=1200 "vdda" "tg_x0p5_mf_4.en" 200 0 "vdda" 1200 69600,2516 "clkgen_0.n_cb.G" 1200 34800,1258
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 3768 26809 3769 26810 l=800 w=400 "vdda" "clkgen_0.n_dc23.D0" 1600 0 "vdda" 400 11600,458 "clkgen_0.n_cn.G1" 400 23200,916
+device msubckt sky130_fd_pr__pfet_g5v0d10v5 2910 26809 2911 26810 l=800 w=400 "vdda" "clkgen_0.n_dc23.G0" 1600 0 "clkgen_0.n_dc23.D0" 400 23200,916 "vdda" 400 11600,458

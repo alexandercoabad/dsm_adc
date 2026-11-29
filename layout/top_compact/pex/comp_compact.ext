@@ -1,0 +1,720 @@
+timestamp 1623994624
+version 8.3
+tech sky130A
+style ngspice()
+scale 1000 1 500000
+resistclasses 4400000 2200000 950000 3050000 120000 197000 114000 191000 120000 197000 114000 191000 48200 319800 2000000 48200 48200 12800 125 125 47 47 29 5
+use sky130_fd_pr__nfet_g5v0d10v5_Z77CMW n_pair 1 0 311 0 1 0
+use sky130_fd_pr__nfet_g5v0d10v5_2PPV84 n_x3 1 0 1918 0 1 0
+use sky130_fd_pr__nfet_g5v0d10v5_YJRXUS n_tail 1 0 1154 0 1 0
+use sky130_fd_pr__nfet_g5v0d10v5_2PPV84 n_x4 1 0 2942 0 1 0
+use sky130_fd_pr__nfet_g5v0d10v5_RQVLVT n_cs2 1 0 4977 0 1 0
+use sky130_fd_pr__nfet_g5v0d10v5_RQVLVT n_iso 1 0 4055 0 1 0
+use sky130_fd_pr__nfet_g5v0d10v5_Z77CMW n_buf 1 0 8111 0 1 0
+use sky130_fd_pr__nfet_g5v0d10v5_RQVLVT n_cs1 1 0 6529 0 1 0
+use sky130_fd_pr__pfet_g5v0d10v5_C8JDP9 p_rs1 1 0 1687 0 1 5169
+use sky130_fd_pr__pfet_g5v0d10v5_C8JDP9 p_rs2 1 0 309 0 1 5169
+use sky130_fd_pr__pfet_g5v0d10v5_4L8FHD p_x 1 0 3695 0 1 5169
+use sky130_fd_pr__pfet_g5v0d10v5_C8JDP9 p_iso 1 0 5653 0 1 5169
+use sky130_fd_pr__pfet_g5v0d10v5_9HGTJJ p_cs2 1 0 7781 0 1 5169
+use sky130_fd_pr__pfet_g5v0d10v5_FKTA3B p_b2 1 0 9909 0 1 5169
+use sky130_fd_pr__pfet_g5v0d10v5_9HGTJJ p_cs1 1 0 11497 0 1 5169
+use sky130_fd_pr__pfet_g5v0d10v5_FKTA3B p_b1 1 0 12895 0 1 5169
+node "m1_271_638#" 6 591.477 271 638 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 12800 640 79840 2808 217680 7464 0 0 0 0 0 0
+node "inn" 4 323.778 350 832 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 5840 306 119040 3796 47100 1674 0 0 0 0 0 0
+node "inp" 3 378.737 192 832 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 5840 306 82080 2564 55500 1954 0 0 0 0 0 0
+node "qb" 38 3848.08 7913 638 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 19200 960 870180 29166 87720 3348 351816 11948 0 0 0 0
+node "q" 30 2009.67 8229 638 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 19200 960 691020 23194 188520 6708 150216 5228 0 0 0 0
+node "m1_5016_132#" 39 4777.44 5016 132 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 42000 2170 693580 21806 379200 13592 629592 21428 0 0 0 0
+node "m1_4937_n62#" 36 4071.98 4937 -62 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 42000 2170 628180 19626 530400 18632 427992 14708 0 0 0 0
+node "clk" 21 2186.57 190 4855 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 29200 1530 345360 10220 232540 8370 425712 14632 0 0 0 0
+node "m1_4173_n62#" 28 2202.29 4173 -62 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 24480 1252 526360 17108 420420 14542 229536 7872 0 0 0 0
+node "m1_3857_n62#" 21 2089.09 3857 -62 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 24480 1252 322360 10308 302820 10622 347136 11792 0 0 0 0
+node "m1_1805_5051#" 31 2905.87 1805 5051 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 42560 2184 442560 13744 561600 19672 478272 16384 0 0 0 0
+node "m1_1489_5051#" 30 3041.26 1489 5051 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 42560 2184 424560 13144 511200 17992 545472 18624 0 0 0 0
+node "m1_427_5051#" 14 1237.68 427 5051 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 19200 960 197320 6788 206480 7132 193908 6574 0 0 0 0
+node "m1_111_5051#" 12 1154 111 5051 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 19200 960 154840 5372 240080 8252 177108 6014 0 0 0 0
+node "gnd" 439 7894.16 -48 -1060 li 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 156800 4480 160000 6080 941980 28434 1587240 54468 0 0 0 0 0 0
+node "vdda" 462 12706.6 -48 5498 li 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 156800 4480 166400 6400 1243020 38482 368640 14848 1987488 68016 0 0 0 0
+substrate "VSUBS" 0 0 -1073741817 -1073741817 space 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+cap "gnd" "m1_111_5051#" 152.144
+cap "gnd" "clk" 694.975
+cap "gnd" "inp" 317.18
+cap "gnd" "m1_271_638#" 706.405
+cap "gnd" "inn" 814.984
+cap "gnd" "m1_427_5051#" 368.259
+cap "gnd" "m1_1489_5051#" 1309.48
+cap "gnd" "m1_1805_5051#" 1245.24
+cap "gnd" "m1_3857_n62#" 2257.8
+cap "gnd" "m1_4173_n62#" 2168.86
+cap "gnd" "m1_4937_n62#" 2387.35
+cap "gnd" "m1_5016_132#" 3120.09
+cap "gnd" "qb" 4321.15
+cap "gnd" "q" 428.42
+cap "vdda" "m1_111_5051#" 1027.34
+cap "vdda" "clk" 3182.01
+cap "vdda" "inp" 0.0190285
+cap "vdda" "m1_271_638#" 6.96339
+cap "vdda" "m1_427_5051#" 992.5
+cap "vdda" "m1_1489_5051#" 2738.72
+cap "vdda" "m1_1805_5051#" 2401.62
+cap "vdda" "m1_3857_n62#" 2449.34
+cap "vdda" "m1_4173_n62#" 3705.73
+cap "vdda" "m1_4937_n62#" 1284.85
+cap "vdda" "m1_5016_132#" 1073.35
+cap "vdda" "qb" 1105.38
+cap "vdda" "q" 1404.36
+cap "m1_111_5051#" "clk" 955.14
+cap "m1_111_5051#" "inp" 501.586
+cap "m1_111_5051#" "m1_271_638#" 1236.48
+cap "m1_111_5051#" "inn" 63.1257
+cap "m1_111_5051#" "m1_427_5051#" 644.915
+cap "m1_111_5051#" "m1_1489_5051#" 1115.25
+cap "m1_111_5051#" "m1_1805_5051#" 943.8
+cap "m1_111_5051#" "qb" 78.6221
+cap "m1_111_5051#" "q" 57.3426
+cap "clk" "inp" 4.04091
+cap "clk" "m1_271_638#" 271.418
+cap "clk" "inn" 18.9062
+cap "clk" "m1_427_5051#" 949.804
+cap "clk" "m1_1489_5051#" 1202.71
+cap "clk" "m1_1805_5051#" 945.005
+cap "clk" "qb" 82.5438
+cap "clk" "q" 566.562
+cap "inp" "m1_271_638#" 31.3887
+cap "inp" "inn" 382.442
+cap "inp" "m1_427_5051#" 0.46576
+cap "inp" "qb" 82.6463
+cap "inp" "q" 29.9949
+cap "m1_271_638#" "inn" 96.5957
+cap "m1_271_638#" "m1_427_5051#" 877.968
+cap "m1_271_638#" "m1_1489_5051#" 0.165164
+cap "m1_271_638#" "m1_1805_5051#" 0.0815665
+cap "m1_271_638#" "qb" 97.2539
+cap "m1_271_638#" "q" 78.3234
+cap "inn" "m1_427_5051#" 505.957
+cap "inn" "m1_1489_5051#" 0.0624024
+cap "inn" "m1_1805_5051#" 0.0392302
+cap "inn" "qb" 82.7737
+cap "inn" "q" 1.76532
+cap "m1_427_5051#" "m1_1489_5051#" 1031.95
+cap "m1_427_5051#" "m1_1805_5051#" 943.806
+cap "m1_427_5051#" "m1_3857_n62#" 0.43499
+cap "m1_427_5051#" "m1_4173_n62#" 0.205783
+cap "m1_427_5051#" "qb" 78.6918
+cap "m1_427_5051#" "q" 20.2141
+cap "m1_1489_5051#" "m1_1805_5051#" 3258.32
+cap "m1_1489_5051#" "m1_3857_n62#" 2396.88
+cap "m1_1489_5051#" "m1_4173_n62#" 226.891
+cap "m1_1489_5051#" "m1_4937_n62#" 286.531
+cap "m1_1489_5051#" "m1_5016_132#" 2.52241
+cap "m1_1489_5051#" "qb" 173.399
+cap "m1_1489_5051#" "q" 102.731
+cap "m1_1805_5051#" "m1_3857_n62#" 350.62
+cap "m1_1805_5051#" "m1_4173_n62#" 2428.28
+cap "m1_1805_5051#" "m1_4937_n62#" 480.814
+cap "m1_1805_5051#" "m1_5016_132#" 0.553292
+cap "m1_1805_5051#" "qb" 173.126
+cap "m1_1805_5051#" "q" 1639.23
+cap "m1_3857_n62#" "m1_4173_n62#" 405.163
+cap "m1_3857_n62#" "m1_4937_n62#" 734.096
+cap "m1_3857_n62#" "m1_5016_132#" 666.199
+cap "m1_3857_n62#" "qb" 96.4979
+cap "m1_3857_n62#" "q" 49.1506
+cap "m1_4173_n62#" "m1_4937_n62#" 581.757
+cap "m1_4173_n62#" "m1_5016_132#" 307.861
+cap "m1_4173_n62#" "qb" 95.8637
+cap "m1_4173_n62#" "q" 2299.24
+cap "m1_4937_n62#" "m1_5016_132#" 3037.17
+cap "m1_4937_n62#" "qb" 210.669
+cap "m1_4937_n62#" "q" 2939.81
+cap "m1_5016_132#" "qb" 3104.66
+cap "m1_5016_132#" "q" 259.13
+cap "qb" "q" 44.6622
+cap "n_tail/S" "n_pair/D0" 26.498
+cap "n_tail/S" "n_pair/G0" 34.979
+cap "n_tail/S" "n_pair/S1" 10.2431
+cap "n_tail/S" "n_pair/G1" 28.3394
+cap "n_tail/S" "n_pair/a_129_n800#" 22.8521
+cap "n_pair/D0" "n_pair/G0" 0.121532
+cap "n_pair/G0" "n_pair/S1" 0.121532
+cap "n_pair/S1" "n_pair/G1" 0.121532
+cap "n_pair/G1" "n_pair/a_129_n800#" 0.121532
+cap "n_pair/G1" "n_tail/D" 0.00274667
+cap "n_pair/G1" "n_tail/G" 2.17486
+cap "n_pair/a_129_n800#" "n_tail/D" 42.9485
+cap "n_x4/B" "n_pair/D0" 6.72956
+cap "n_x4/B" "n_pair/G0" 27.8413
+cap "n_x4/B" "n_pair/S1" 10.3389
+cap "n_x4/B" "n_pair/G1" 34.8844
+cap "n_x4/B" "n_x4/S" 16.9753
+cap "n_x4/B" "n_tail/D" 42.3684
+cap "n_x4/B" "n_tail/G" 65.5216
+cap "n_x4/B" "n_x3/D" 83.7929
+cap "n_x4/B" "n_x3/G" 24.8378
+cap "n_x4/B" "n_x3/S" 15.4305
+cap "n_x4/B" "n_x4/D" 0.000232979
+cap "n_pair/G0" "n_x3/D" 0.158293
+cap "n_pair/S1" "n_x3/D" 0.0508048
+cap "n_pair/S1" "n_x3/G" 0.0150892
+cap "n_pair/G1" "n_tail/G" 2.17486
+cap "n_pair/G1" "n_x3/D" 0.207224
+cap "n_x4/S" "n_tail/D" 42.9485
+cap "n_x4/S" "n_tail/G" 0.00274667
+cap "n_x4/S" "n_x3/D" 0.0630305
+cap "n_x4/S" "n_x3/G" 0.0186485
+cap "n_tail/D" "n_tail/G" 0.121532
+cap "n_tail/D" "n_x3/D" 0.193984
+cap "n_tail/D" "n_x3/G" 0.0566814
+cap "n_tail/G" "n_x3/D" 0.797421
+cap "n_x3/D" "n_x3/G" 13.4985
+cap "n_x3/D" "n_x3/S" -18.8519
+cap "n_x3/D" "qb" -0.0356775
+cap "n_x3/G" "n_x3/S" 11.6169
+cap "n_x3/G" "n_x4/D" 0.00140165
+cap "n_x3/G" "n_x4/G" 1.58411
+cap "n_x3/S" "n_x4/D" 17.4113
+cap "n_x3/S" "qb" -0.0356775
+cap "n_iso/S1" "n_x3/D" 2.87862
+cap "n_iso/S1" "n_x3/G" 13.5097
+cap "n_iso/S1" "n_x3/S" 5.56669
+cap "n_iso/S1" "n_x4/D" 24.6287
+cap "n_iso/S1" "n_x4/G" 20.693
+cap "n_iso/S1" "n_x4/S" 22.7097
+cap "n_iso/S1" "n_iso/D0" 0.0493228
+cap "n_iso/S1" "n_iso/G0" 0.373953
+cap "n_iso/S1" "n_iso/G1" 0.0221764
+cap "n_iso/S1" "n_iso/a_129_n100#" 0.0279461
+cap "n_iso/S1" "n_cs2/G0" 0.0147116
+cap "n_x3/G" "n_x4/G" 1.58411
+cap "n_x3/S" "n_x4/D" 17.4113
+cap "n_x3/S" "n_x4/G" 0.00140165
+cap "n_x4/D" "n_x4/G" 13.4985
+cap "n_x4/D" "n_x4/S" -18.8519
+cap "n_x4/D" "qb" -0.0356775
+cap "n_x4/G" "n_x4/S" 11.6169
+cap "n_x4/S" "n_iso/D0" 5.36908
+cap "n_x4/S" "n_iso/G0" 3.67015
+cap "n_x4/S" "n_iso/G1" 0.271545
+cap "n_x4/S" "n_iso/a_129_n100#" 0.0575369
+cap "n_x4/S" "n_cs2/G0" 0.00451362
+cap "n_x4/S" "qb" -0.0356775
+cap "n_cs1/B" "n_x3/G" 0.0669739
+cap "n_cs1/B" "n_x3/S" 0.0565543
+cap "n_cs1/B" "n_x4/D" 2.75436
+cap "n_cs1/B" "n_x4/G" 12.1355
+cap "n_cs1/B" "n_x4/S" 7.9453
+cap "n_cs1/B" "n_iso/D0" 3.29462
+cap "n_cs1/B" "n_iso/G0" 62.9439
+cap "n_cs1/B" "n_iso/G1" 66.5479
+cap "n_cs1/B" "n_iso/a_129_n100#" 13.3138
+cap "n_cs1/B" "n_cs2/G0" 67.8203
+cap "n_cs1/B" "n_cs2/S1" -8.20735
+cap "n_cs1/B" "n_cs2/G1" 2.85514
+cap "n_cs1/B" "qb" 0.764981
+cap "n_x4/D" "n_iso/D0" 0.109137
+cap "n_x4/D" "n_iso/G0" 0.211407
+cap "n_x4/G" "n_iso/D0" 0.452644
+cap "n_x4/G" "n_iso/G0" 0.610835
+cap "n_x4/S" "n_iso/D0" 5.4038
+cap "n_x4/S" "n_iso/G0" 3.21177
+cap "n_iso/D0" "n_iso/G0" 27.8753
+cap "n_iso/D0" "qb" 0.000282639
+cap "n_iso/G0" "n_iso/G1" -16.3304
+cap "n_iso/G0" "qb" 0.0681004
+cap "n_iso/G1" "n_iso/a_129_n100#" 27.8753
+cap "n_iso/G1" "n_cs2/G0" 6.69796
+cap "n_iso/G1" "qb" 0.0681004
+cap "n_iso/a_129_n100#" "n_cs2/G0" 0.0226255
+cap "n_iso/a_129_n100#" "qb" 0.000282639
+cap "n_cs2/G0" "qb" 0.0352873
+cap "n_cs1/a_129_n100#" "n_cs2/G0" 4.17424
+cap "n_cs1/a_129_n100#" "n_cs2/S1" -14.1006
+cap "n_cs1/a_129_n100#" "n_cs1/S1" 71.1634
+cap "n_cs1/a_129_n100#" "n_cs1/G0" 29.724
+cap "n_cs1/a_129_n100#" "n_cs1/G1" 2.85514
+cap "n_cs1/a_129_n100#" "qb" 0.42932
+cap "n_cs2/G0" "n_cs2/S1" 17.817
+cap "n_cs2/G0" "n_cs1/S1" -16.3304
+cap "n_cs2/G0" "qb" 0.0328131
+cap "n_cs2/S1" "n_cs1/S1" 17.817
+cap "n_cs2/S1" "qb" -0.00208966
+cap "n_cs1/S1" "n_cs1/G0" 1.63963
+cap "n_cs1/S1" "qb" 0.0681004
+cap "n_cs1/a_129_n100#" "n_cs1/S1" 11.7371
+cap "n_cs1/a_129_n100#" "n_cs1/G0" 41.0391
+cap "n_cs1/a_129_n100#" "n_cs1/G1" 70.5236
+cap "n_cs1/a_129_n100#" "n_buf/D0" 21.077
+cap "n_cs1/a_129_n100#" "n_buf/G1" 27.7254
+cap "n_cs1/a_129_n100#" "n_buf/a_129_n800#" 6.70167
+cap "n_cs1/S1" "n_cs1/G0" 19.4586
+cap "n_cs1/S1" "n_cs1/G1" 18.1184
+cap "n_cs1/S1" "n_buf/D0" -0.00208966
+cap "n_cs1/G0" "n_cs1/G1" -16.3304
+cap "n_cs1/G0" "n_buf/D0" 0.0681004
+cap "n_cs1/G1" "n_buf/D0" 2.25754
+cap "n_cs1/G1" "n_buf/G1" 0.236444
+cap "n_cs1/G1" "n_buf/a_129_n800#" 0.0658153
+cap "n_cs1/a_129_n100#" "n_cs1/G0" 0.0113669
+cap "n_cs1/a_129_n100#" "n_cs1/S1" 0.630879
+cap "n_cs1/a_129_n100#" "n_cs1/G1" 0.14842
+cap "n_cs1/a_129_n100#" "n_buf/D0" 15.0678
+cap "n_cs1/a_129_n100#" "n_buf/G1" 0.121532
+cap "n_cs1/a_129_n100#" "n_buf/a_129_n800#" -3.69482e-13
+cap "n_cs1/G0" "n_buf/D0" 0.118147
+cap "n_cs1/S1" "n_buf/D0" 0.230524
+cap "n_cs1/G1" "n_buf/D0" 2.48542
+cap "n_buf/G1" "n_buf/a_129_n800#" 0.121532
+cap "n_tail/S" "n_x3/S" 22.8454
+cap "n_tail/S" "n_pair/G0" 55.3819
+cap "n_tail/S" "n_tail/D" 12.7035
+cap "n_tail/S" "n_pair/G1" 56.9504
+cap "n_tail/S" "n_pair/a_129_n800#" 23.489
+cap "n_tail/S" "qb" 14.494
+cap "n_x3/S" "n_pair/G0" 28.9787
+cap "n_x3/S" "n_tail/D" -18.7255
+cap "n_x3/S" "n_pair/G1" 0.048719
+cap "n_x3/S" "n_pair/a_129_n800#" -0.000163774
+cap "n_x3/S" "qb" 0.0237411
+cap "n_pair/G0" "n_tail/D" 18.8793
+cap "n_pair/G0" "n_pair/G1" -16.1731
+cap "n_pair/G0" "qb" 0.332572
+cap "n_tail/D" "n_pair/G1" 19.011
+cap "n_tail/D" "n_pair/a_129_n800#" -4.35153
+cap "n_tail/D" "qb" 0.316502
+cap "n_pair/G1" "n_pair/a_129_n800#" 28.9695
+cap "n_pair/G1" "n_tail/G" 0.754063
+cap "n_pair/G1" "qb" 0.332572
+cap "n_pair/a_129_n800#" "qb" 0.0237411
+cap "n_x4/B" "n_x3/S" 12.9727
+cap "n_x4/B" "n_pair/G0" 6.8153
+cap "n_x4/B" "n_tail/D" 17.0468
+cap "n_x4/B" "n_pair/G1" 9.21888
+cap "n_x4/B" "n_x4/S" 4.916
+cap "n_x4/B" "n_tail/G" 97.2021
+cap "n_x4/B" "n_x4/G" 20.4416
+cap "n_x4/B" "n_x4/D" 24.5495
+cap "n_x4/B" "qb" 19.793
+cap "n_x3/S" "n_tail/D" -0.000163774
+cap "n_x3/S" "n_x4/S" 0.0115385
+cap "n_x3/S" "n_tail/G" 0.125759
+cap "n_x3/S" "n_x4/G" 0.333258
+cap "n_x3/S" "n_x4/D" 17.865
+cap "n_x3/S" "qb" 0.037835
+cap "n_pair/G0" "n_x4/D" 0.0227071
+cap "n_tail/D" "n_x4/S" 14.3631
+cap "n_tail/D" "n_tail/G" 18.887
+cap "n_tail/D" "n_x4/D" 0.27896
+cap "n_tail/D" "qb" 0.328833
+cap "n_pair/G1" "n_tail/G" 1.17412
+cap "n_pair/G1" "n_x4/D" 0.186977
+cap "n_x4/S" "n_tail/G" 0.0879793
+cap "n_x4/S" "n_x4/G" 0.0115385
+cap "n_x4/S" "n_x4/D" 0.113018
+cap "n_tail/G" "n_x4/G" 0.106178
+cap "n_tail/G" "n_x4/D" 0.731184
+cap "n_tail/G" "qb" 0.332572
+cap "n_x4/G" "n_x4/D" 4.87183
+cap "n_x4/G" "qb" 0.142732
+cap "n_x4/D" "qb" 0.120066
+cap "n_iso/S1" "n_iso/G0" 50.6487
+cap "n_iso/S1" "n_iso/G1" 48.3201
+cap "n_iso/S1" "n_x3/S" 0.525527
+cap "n_iso/S1" "n_x4/S" 10.2938
+cap "n_iso/S1" "n_iso/D0" 0.576309
+cap "n_iso/S1" "n_iso/a_129_n100#" 0.251515
+cap "n_iso/S1" "qb" 5.57483
+cap "n_iso/G0" "n_iso/G1" 5.13939
+cap "n_iso/G0" "n_x3/S" 0.0125958
+cap "n_iso/G0" "n_x4/S" 16.4522
+cap "n_iso/G0" "n_iso/D0" 0.067858
+cap "n_iso/G0" "n_iso/a_129_n100#" 0.0428924
+cap "n_iso/G0" "qb" 0.120066
+cap "n_iso/G1" "n_x3/S" 1.59421
+cap "n_iso/G1" "n_x4/S" 0.388171
+cap "n_iso/G1" "qb" 0.142732
+cap "n_x4/S" "n_iso/D0" 0.100483
+cap "n_x4/S" "n_iso/a_129_n100#" 0.0545943
+cap "n_x4/S" "qb" 0.037835
+cap "n_cs1/B" "n_iso/G1" 0.036798
+cap "n_cs1/B" "n_iso/G0" 0.036798
+cap "n_cs1/B" "n_iso/D0" 0.036798
+cap "n_cs1/B" "qb" 2.4688
+cap "n_cs1/a_129_n100#" "n_cs1/S1" 0.036798
+cap "n_cs1/a_129_n100#" "qb" 1.36799
+cap "n_cs1/G1" "qb" 0.0605563
+cap "n_cs1/a_129_n100#" "n_cs1/G1" 6.8521
+cap "n_cs1/a_129_n100#" "n_cs1/S1" 8.47259
+cap "n_cs1/a_129_n100#" "n_cs1/G0" 0.036798
+cap "n_cs1/a_129_n100#" "n_buf/D0" 5.65299
+cap "n_cs1/a_129_n100#" "n_buf/a_129_n800#" 1.67732
+cap "n_cs1/S1" "n_buf/D0" 0.0605563
+cap "n_cs1/a_129_n100#" "n_cs1/G0" 0.253861
+cap "n_cs1/a_129_n100#" "n_cs1/S1" 67.9199
+cap "n_cs1/a_129_n100#" "n_cs1/G1" 66.7164
+cap "n_cs1/a_129_n100#" "n_buf/D0" 13.9637
+cap "n_cs1/a_129_n100#" "n_buf/a_129_n800#" -3.39511
+cap "n_cs1/S1" "n_cs1/G1" -16.1955
+cap "n_cs1/S1" "n_buf/D0" 29.6682
+cap "n_cs1/S1" "n_buf/a_129_n800#" 0.000836212
+cap "n_cs1/G1" "n_buf/D0" 0.725107
+cap "n_cs1/G1" "n_buf/a_129_n800#" 28.9262
+cap "n_buf/D0" "n_buf/a_129_n800#" 0.0237411
+cap "n_pair/B" "n_x3/S" 0.0641315
+cap "n_pair/B" "n_tail/D" 0.0231511
+cap "n_pair/B" "n_pair/a_129_n800#" 0.0921195
+cap "n_x3/S" "n_pair/G0" 0.0484826
+cap "n_pair/G0" "n_tail/D" 0.0227551
+cap "n_tail/D" "n_pair/G1" 0.0227551
+cap "n_pair/G1" "n_pair/a_129_n800#" 0.233854
+cap "n_pair/B" "n_x3/S" 0.00687295
+cap "n_pair/B" "n_tail/D" 0.0231511
+cap "n_tail/D" "n_tail/G" 0.0227551
+cap "p_x/B" "p_x/a_129_n800#" 0.459659
+cap "n_pair/B" "n_x4/S" 0.0237347
+cap "n_iso/G0" "n_x4/S" 0.0271873
+cap "p_x/B" "p_x/a_129_n800#" 0.621434
+cap "p_x/B" "n_iso/G0" 0.712698
+cap "p_x/a_129_n800#" "n_iso/G0" 0.0353758
+cap "p_iso/B" "n_cs1/G0" 0.0162551
+cap "n_iso/B" "n_cs2/G1" 0.0180477
+cap "n_cs2/B" "n_buf/G0" 0.0195832
+cap "n_cs1/B" "n_cs1/G1" 0.0147268
+cap "n_cs1/B" "n_buf/G0" 0.156581
+cap "n_buf/G0" "n_buf/S1" 0.645548
+cap "p_b2/B" "n_buf/G1" 1.27053
+cap "p_b2/B" "p_b2/a_129_n1200#" 2.48792
+cap "n_buf/G1" "p_b2/a_129_n1200#" 0.13459
+cap "p_cs1/B" "p_cs1/G0" 0.0589672
+cap "p_rs2/S1" "p_rs2/G1" 0.811746
+cap "p_x/S1" "p_rs2/G1" 0.832685
+cap "p_x/S1" "p_x/B" 8.79913
+cap "p_x/S1" "p_x/G1" 0.0676492
+cap "p_x/S1" "p_x/a_129_n800#" 0.165534
+cap "p_x/B" "p_x/G1" 15.2412
+cap "p_x/B" "p_rs1/G1" 0.213283
+cap "p_x/B" "p_x/a_129_n800#" 81.608
+cap "p_x/B" "q" 0.0709745
+cap "p_x/G1" "p_x/a_129_n800#" 0.652075
+cap "p_x/B" "p_iso/S1" 28.3158
+cap "p_x/B" "p_iso/G0" 119.791
+cap "p_x/B" "p_iso/G1" 53.6082
+cap "p_x/B" "p_iso/D0" 0.191734
+cap "p_x/B" "q" 0.313782
+cap "p_iso/S1" "p_iso/G0" -3.87416
+cap "p_iso/S1" "p_iso/G1" -4.16902
+cap "p_iso/S1" "q" -0.00175888
+cap "p_iso/G0" "p_iso/G1" 31.3652
+cap "p_iso/G0" "q" 0.0456001
+cap "p_iso/G0" "clk" 0.0611905
+cap "p_iso/G1" "p_iso/D0" 0.0103137
+cap "p_iso/G1" "q" 0.0456001
+cap "p_iso/G1" "clk" 0.0305733
+cap "p_x/B" "p_cs2/D0" 2.06292
+cap "p_cs2/D0" "p_iso/G0" 0.0584296
+cap "p_cs2/D0" "p_iso/G1" 0.054564
+cap "p_cs2/D0" "p_iso/a_129_n200#" 0.179651
+cap "p_cs2/D0" "p_cs2/G0" 1.87611
+cap "p_b2/S1" "p_cs2/S1" 0.113304
+cap "p_b2/S1" "p_cs2/G1" 1.83392
+cap "p_b2/S1" "p_cs2/a_129_n400#" 3.14834
+cap "p_cs2/B" "p_b2/B" 0.145865
+cap "p_cs2/B" "p_cs1/D0" 0.133854
+cap "p_cs2/B" "p_b2/a_129_n1200#" 0.0456444
+cap "p_b2/B" "p_cs1/D0" 68.923
+cap "p_b2/B" "p_cs1/a_129_n400#" 0.791553
+cap "p_b2/B" "p_cs1/G1" 205.6
+cap "p_b2/B" "p_b2/a_129_n1200#" 73.9705
+cap "p_b2/B" "p_cs1/G0" 1.85895
+cap "p_cs1/D0" "p_cs1/G1" 49.7438
+cap "p_cs1/D0" "p_b2/a_129_n1200#" -27.1448
+cap "p_cs1/D0" "p_cs1/G0" -0.00204368
+cap "p_cs1/a_129_n400#" "p_cs1/G1" 0.00879128
+cap "p_cs1/a_129_n400#" "p_b2/a_129_n1200#" 0.313611
+cap "p_cs1/G1" "p_b2/a_129_n1200#" 60.0055
+cap "p_cs1/G1" "p_cs1/G0" 0.273257
+cap "p_b2/a_129_n1200#" "p_cs1/G0" 0.562293
+cap "p_b2/B" "p_b1/S1" 10.9357
+cap "p_b1/S1" "p_b2/a_129_n1200#" 2.07877
+cap "p_b1/S1" "p_cs1/G1" 5.76622
+cap "p_b1/S1" "p_cs1/G0" 2.21749
+cap "p_b1/S1" "p_cs1/S1" 0.113304
+cap "p_b1/S1" "p_cs1/a_129_n400#" 3.14834
+cap "p_b1/S1" "p_b1/B" 57.9929
+cap "p_b1/S1" "p_b1/D0" -11.1645
+cap "p_b1/S1" "p_b1/G0" 25.1581
+cap "p_b1/S1" "p_b1/G1" 24.3635
+cap "p_b1/S1" "p_b1/a_129_n1200#" -16.1735
+cap "p_b1/B" "p_cs1/G0" 0.429234
+cap "p_b1/B" "p_cs1/G1" 0.893749
+cap "p_b1/B" "p_cs1/a_129_n400#" 0.740408
+cap "p_b1/B" "p_b1/D0" 36.9816
+cap "p_b1/B" "p_b1/G0" 102.625
+cap "p_b1/B" "p_b1/G1" 102.68
+cap "p_b1/B" "p_b1/a_129_n1200#" 37.0282
+cap "p_cs1/G0" "p_b1/D0" 0.327932
+cap "p_cs1/G0" "p_b1/G0" 0.0276778
+cap "p_cs1/G1" "p_b1/D0" 0.735111
+cap "p_cs1/G1" "p_b1/G0" 0.0528239
+cap "p_cs1/a_129_n400#" "p_b1/D0" 0.590718
+cap "p_cs1/a_129_n400#" "p_b1/G0" 0.0449434
+cap "p_b1/D0" "p_b1/G0" 29.8412
+cap "p_b1/D0" "p_b1/G1" 0.0570097
+cap "p_b1/G0" "p_b1/G1" -15.2916
+cap "p_b1/G0" "p_b1/a_129_n1200#" 0.0570097
+cap "p_b1/G1" "p_b1/a_129_n1200#" 29.8421
+cap "p_rs2/S1" "p_rs2/D0" 28.0306
+cap "p_rs2/S1" "p_rs2/G1" 228.357
+cap "p_rs2/S1" "p_rs2/a_129_n200#" 32.7953
+cap "p_rs2/D0" "p_rs2/G1" 27.0106
+cap "p_rs2/G1" "p_rs2/a_129_n200#" 27.0179
+cap "p_rs2/G1" "p_rs1/D0" 0.0128259
+cap "p_rs2/a_129_n200#" "p_rs1/D0" 6.90502
+cap "p_x/S1" "p_rs2/D0" 0.58784
+cap "p_x/S1" "p_rs2/G1" 234.205
+cap "p_x/S1" "p_rs2/a_129_n200#" 0.917758
+cap "p_x/S1" "p_rs1/D0" 34.0407
+cap "p_x/S1" "p_rs1/a_129_n200#" 28.607
+cap "p_rs2/G1" "p_rs2/a_129_n200#" 0.0128259
+cap "p_rs2/G1" "p_rs1/D0" 27.0179
+cap "p_rs2/G1" "p_rs1/a_129_n200#" 27.0106
+cap "p_rs2/G1" "p_x/D0" 0.239353
+cap "p_rs2/G1" "p_x/G0" 0.712347
+cap "p_rs2/a_129_n200#" "p_rs1/D0" 6.90502
+cap "p_x/S1" "p_rs1/G1" 1.84166
+cap "p_x/S1" "p_rs1/a_129_n200#" 0.495949
+cap "p_x/S1" "p_x/D0" 13.7666
+cap "p_x/S1" "p_x/G0" 14.2354
+cap "p_x/S1" "p_x/G1" 12.5189
+cap "p_x/S1" "p_x/a_129_n800#" 7.77563
+cap "p_rs1/B" "p_x/D0" 2.45078
+cap "p_iso/S1" "p_x/D0" 9.58322
+cap "p_iso/S1" "p_x/G0" 6.22053
+cap "p_iso/S1" "p_x/G1" 6.22053
+cap "p_iso/S1" "p_x/a_129_n800#" 11.6735
+cap "p_iso/S1" "p_iso/D0" 0.103241
+cap "p_iso/S1" "p_iso/G0" 0.238166
+cap "p_x/D0" "p_x/G0" 6.22053
+cap "p_x/D0" "clk" 0.279913
+cap "p_x/G1" "p_x/a_129_n800#" 6.22053
+cap "p_x/a_129_n800#" "p_iso/D0" 5.61408
+cap "p_x/a_129_n800#" "p_iso/G0" 0.317754
+cap "p_x/B" "p_cs2/D0" 19.286
+cap "p_x/B" "p_iso/D0" 2.72671
+cap "p_x/B" "p_iso/G0" 2.1692
+cap "p_cs2/D0" "p_x/D0" 0.133274
+cap "p_cs2/D0" "p_x/G0" 4.4024
+cap "p_cs2/D0" "p_x/G1" 5.17519
+cap "p_cs2/D0" "p_x/a_129_n800#" 4.35674
+cap "p_cs2/D0" "p_iso/D0" 28.0429
+cap "p_cs2/D0" "p_iso/G0" 110.81
+cap "p_cs2/D0" "p_iso/G1" 115.636
+cap "p_cs2/D0" "p_iso/a_129_n200#" 27.0731
+cap "p_cs2/D0" "p_cs2/G0" 0.00659811
+cap "p_x/G1" "p_iso/G0" 1.10058
+cap "p_x/a_129_n800#" "p_iso/D0" 5.66501
+cap "p_x/a_129_n800#" "p_iso/G0" 0.254963
+cap "p_iso/D0" "p_iso/G0" 26.9536
+cap "p_iso/D0" "p_iso/G1" 0.0570097
+cap "p_iso/G0" "p_iso/G1" -15.2916
+cap "p_iso/G0" "p_iso/a_129_n200#" 0.0570097
+cap "p_iso/G1" "p_iso/a_129_n200#" 26.9536
+cap "p_cs2/D0" "p_iso/G1" 1.09095
+cap "p_cs2/D0" "p_iso/a_129_n200#" 0.444915
+cap "p_cs2/D0" "p_cs2/G0" 126.971
+cap "p_cs2/D0" "p_cs2/S1" 15.0307
+cap "p_cs2/D0" "p_cs2/G1" 16.1606
+cap "p_cs2/D0" "p_cs2/a_129_n400#" -2.86495
+cap "p_cs2/D0" "q" 0.0278446
+cap "p_iso/a_129_n200#" "p_cs2/G0" 0.00987263
+cap "p_cs2/G0" "p_cs2/S1" 0.0885905
+cap "p_cs2/G0" "p_cs2/G1" 0.519404
+cap "p_cs2/G0" "p_cs2/a_129_n400#" 0.0570097
+cap "p_b2/S1" "p_cs2/G0" 7.57911
+cap "p_b2/S1" "p_cs2/S1" 3.85926
+cap "p_b2/S1" "p_cs2/G1" 97.505
+cap "p_b2/S1" "p_cs2/a_129_n400#" 35.3221
+cap "p_b2/S1" "p_b2/a_129_n1200#" 0.0476288
+cap "p_b2/S1" "m1_4173_n62#" 0.166577
+cap "p_cs2/G0" "p_cs2/S1" -0.44087
+cap "p_cs2/G0" "p_cs2/G1" -15.811
+cap "p_cs2/G0" "p_cs2/a_129_n400#" 8.37596
+cap "p_cs2/G0" "m1_4173_n62#" 0.0106387
+cap "p_cs2/S1" "p_cs2/G1" -0.35228
+cap "p_cs2/S1" "p_cs2/a_129_n400#" 14.2703
+cap "p_cs2/G1" "p_cs2/a_129_n400#" 30.7413
+cap "p_cs2/G1" "p_b2/a_129_n1200#" 0.0289578
+cap "p_cs2/G1" "m1_4173_n62#" 0.0205114
+cap "p_cs2/B" "p_cs1/D0" 18.6584
+cap "p_cs2/B" "p_b2/a_129_n1200#" 0.890067
+cap "p_cs1/D0" "p_cs2/G1" 2.10555
+cap "p_cs1/D0" "p_cs2/a_129_n400#" 1.04089
+cap "p_cs1/D0" "p_b2/a_129_n1200#" 53.2152
+cap "p_cs1/D0" "p_b2/G0" 14.2825
+cap "p_cs1/D0" "p_b2/G1" 12.5604
+cap "p_cs1/D0" "p_cs1/G0" 0.207652
+cap "p_cs1/D0" "p_cs1/G1" 0.00321979
+cap "p_cs1/D0" "p_cs1/a_129_n400#" 0.00520475
+cap "p_cs2/G1" "p_b2/a_129_n1200#" 0.00440062
+cap "p_b2/a_129_n1200#" "p_cs1/G0" 2.53219
+cap "p_b2/a_129_n1200#" "p_cs1/S1" 0.00203453
+cap "p_b2/a_129_n1200#" "p_cs1/G1" 0.140162
+cap "p_b2/a_129_n1200#" "p_cs1/a_129_n400#" 0.0840403
+cap "p_b1/S1" "p_b2/a_129_n1200#" 25.4914
+cap "p_b1/S1" "p_b2/G0" 8.61908
+cap "p_b1/S1" "p_b2/G1" 10.3423
+cap "p_b1/S1" "p_cs1/G0" 139.405
+cap "p_b1/S1" "p_cs1/S1" 18.8899
+cap "p_b1/S1" "p_cs1/G1" 120.601
+cap "p_b1/S1" "p_cs1/a_129_n400#" 43.3252
+cap "p_b1/S1" "p_b1/D0" 1.8992
+cap "p_b1/S1" "p_b1/G0" 0.206149
+cap "p_b2/a_129_n1200#" "p_cs1/G0" 2.80467
+cap "p_b2/G0" "p_cs1/G0" 1.41416
+cap "p_b2/G1" "p_cs1/G0" 1.73534
+cap "p_cs1/G0" "p_cs1/S1" -0.35228
+cap "p_cs1/G0" "p_cs1/G1" -15.2916
+cap "p_cs1/G0" "p_cs1/a_129_n400#" 8.43297
+cap "p_cs1/S1" "p_cs1/G1" -0.35228
+cap "p_cs1/S1" "p_cs1/a_129_n400#" 14.2703
+cap "p_cs1/G1" "p_cs1/a_129_n400#" 30.7415
+cap "p_cs1/G1" "p_b1/D0" 3.05976
+cap "p_cs1/G1" "p_b1/G0" 2.26971
+cap "p_cs1/G1" "p_b1/G1" 1.81242
+cap "p_cs1/G1" "p_b1/a_129_n1200#" 0.397191
+cap "p_cs1/a_129_n400#" "p_b1/D0" 17.3692
+cap "p_cs1/a_129_n400#" "p_b1/G0" 1.83242
+cap "p_cs1/a_129_n400#" "p_b1/G1" 1.48711
+cap "p_cs1/a_129_n400#" "p_b1/a_129_n1200#" 0.288656
+cap "p_b1/S1" "p_cs1/G0" 4.02486
+cap "p_b1/S1" "p_cs1/S1" 2.28284
+cap "p_b1/S1" "p_cs1/G1" 5.07171
+cap "p_b1/S1" "p_cs1/a_129_n400#" 2.68005
+cap "p_b1/S1" "p_b1/D0" 34.2232
+cap "p_b1/S1" "p_b1/G0" 14.2825
+cap "p_b1/S1" "p_b1/G1" 12.5604
+cap "p_b1/S1" "p_b1/a_129_n1200#" 7.95171
+cap "p_cs1/G0" "p_b1/D0" 0.288987
+cap "p_cs1/S1" "p_b1/D0" 0.00271615
+cap "p_cs1/G1" "p_b1/D0" 3.06173
+cap "p_cs1/a_129_n400#" "p_b1/D0" 17.0805
+cap "p_x/B" "p_x/D0" 0.27066
+cap "p_x/B" "p_x/G0" 1.48514
+cap "p_x/B" "p_x/S1" 0.222334
+cap "p_x/B" "p_x/G1" 1.24816
+cap "p_x/B" "p_x/a_129_n800#" 0.177223
+cap "p_x/B" "p_x/D0" 0.117306
+cap "p_x/B" "p_x/G0" 0.264632
+cap "p_x/B" "p_x/S1" 0.00297102
+cap "p_x/B" "p_x/a_129_n800#" 0.00309482
+cap "p_x/D0" "p_x/G0" 0.124445
+cap "p_x/G0" "p_x/S1" 0.124445
+cap "p_x/S1" "p_x/G1" 0.124445
+cap "p_x/G1" "p_x/a_129_n800#" 0.124445
+cap "p_b2/B" "p_b2/D0" 5.45441
+cap "p_b2/B" "p_b2/G0" 5.83048
+cap "p_b2/B" "p_b2/S1" 3.08245
+cap "p_b2/B" "p_b2/G1" 4.83684
+cap "p_b2/B" "p_b2/a_129_n1200#" 2.44914
+cap "p_b1/B" "p_b1/D0" 5.45441
+cap "p_b1/B" "p_b1/G0" 5.83048
+cap "p_b1/B" "p_b1/S1" 3.08245
+cap "p_b1/B" "p_b1/G1" 4.83684
+cap "p_b1/B" "p_b1/a_129_n1200#" 2.44914
+merge "p_b1/VSUBS" "p_cs1/VSUBS" -3251 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -40256 -2912 -25760 -1764 0 0 0 0 0 0 0 0 0 0
+merge "p_cs1/VSUBS" "p_b2/VSUBS"
+merge "p_b2/VSUBS" "p_cs2/VSUBS"
+merge "p_cs2/VSUBS" "p_iso/VSUBS"
+merge "p_iso/VSUBS" "p_x/VSUBS"
+merge "p_x/VSUBS" "p_rs2/VSUBS"
+merge "p_rs2/VSUBS" "p_rs1/VSUBS"
+merge "p_rs1/VSUBS" "n_buf/S1"
+merge "n_buf/S1" "n_cs1/a_129_n100#"
+merge "n_cs1/a_129_n100#" "n_buf/B"
+merge "n_buf/B" "n_cs1/B"
+merge "n_cs1/B" "n_cs1/D0"
+merge "n_cs1/D0" "n_cs2/a_129_n100#"
+merge "n_cs2/a_129_n100#" "n_iso/B"
+merge "n_iso/B" "n_iso/S1"
+merge "n_iso/S1" "n_cs2/B"
+merge "n_cs2/B" "n_cs2/D0"
+merge "n_cs2/D0" "n_x4/B"
+merge "n_x4/B" "n_tail/B"
+merge "n_tail/B" "n_tail/S"
+merge "n_tail/S" "n_x3/B"
+merge "n_x3/B" "n_pair/B"
+merge "n_pair/B" "VSUBS"
+merge "VSUBS" "gnd"
+merge "p_iso/a_129_n200#" "p_cs1/G0" -695.551 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -14720 -1008 -132340 -4418 -10080 -352 -6624 -276 0 0 0 0
+merge "p_cs1/G0" "n_cs1/G0"
+merge "n_cs1/G0" "n_iso/a_129_n100#"
+merge "n_iso/a_129_n100#" "m1_4173_n62#"
+merge "p_cs1/a_129_n400#" "p_b1/G1" -2065.84 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -30080 -1872 -153800 -4596 -34560 -1464 -306912 -10516 0 0 0 0
+merge "p_b1/G1" "p_b1/G0"
+merge "p_b1/G0" "p_cs2/G1"
+merge "p_cs2/G1" "n_buf/G0"
+merge "n_buf/G0" "n_cs1/S1"
+merge "n_cs1/S1" "n_cs2/G1"
+merge "n_cs2/G1" "m1_5016_132#"
+merge "p_iso/G0" "p_rs1/D0" -807.112 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25760 -1764 0 0 0 0 0 0 0 0 0 0
+merge "p_rs1/D0" "p_x/G1"
+merge "p_x/G1" "p_x/D0"
+merge "p_x/D0" "n_iso/G0"
+merge "n_iso/G0" "n_x4/G"
+merge "n_x4/G" "n_x3/D"
+merge "n_x3/D" "m1_1489_5051#"
+merge "p_iso/G1" "p_rs1/a_129_n200#" -793.968 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25760 -1764 0 0 0 0 0 0 0 0 0 0
+merge "p_rs1/a_129_n200#" "p_x/a_129_n800#"
+merge "p_x/a_129_n800#" "p_x/G0"
+merge "p_x/G0" "n_iso/G1"
+merge "n_iso/G1" "n_x4/D"
+merge "n_x4/D" "n_x3/G"
+merge "n_x3/G" "m1_1805_5051#"
+merge "p_b1/B" "p_b2/B" -5914 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -40256 -2912 -29440 -2016 0 0 0 0 0 0 0 0 0 0
+merge "p_b2/B" "p_cs1/D0"
+merge "p_cs1/D0" "p_cs1/B"
+merge "p_cs1/B" "p_cs2/D0"
+merge "p_cs2/D0" "p_cs2/B"
+merge "p_cs2/B" "p_iso/S1"
+merge "p_iso/S1" "p_iso/B"
+merge "p_iso/B" "p_x/B"
+merge "p_x/B" "p_rs2/S1"
+merge "p_rs2/S1" "p_rs2/B"
+merge "p_rs2/B" "p_rs1/S1"
+merge "p_rs1/S1" "p_rs1/B"
+merge "p_rs1/B" "p_b1/S1"
+merge "p_b1/S1" "p_b2/S1"
+merge "p_b2/S1" "p_x/S1"
+merge "p_x/S1" "vdda"
+merge "p_rs2/G1" "p_rs2/G0" -575.046 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -18400 -1260 0 0 0 0 0 0 0 0 0 0
+merge "p_rs2/G0" "p_rs1/G1"
+merge "p_rs1/G1" "p_rs1/G0"
+merge "p_rs1/G0" "n_tail/G"
+merge "n_tail/G" "clk"
+merge "p_iso/D0" "p_cs2/G0" -809.585 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -14720 -1008 -77380 -2586 -11520 -464 -65424 -2236 0 0 0 0
+merge "p_cs2/G0" "n_iso/D0"
+merge "n_iso/D0" "n_cs2/G0"
+merge "n_cs2/G0" "m1_3857_n62#"
+merge "p_b2/a_129_n1200#" "p_b2/D0" -1191.91 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -11040 -756 -420000 -14060 0 0 0 0 0 0 0 0
+merge "p_b2/D0" "n_buf/a_129_n800#"
+merge "n_buf/a_129_n800#" "q"
+merge "p_b1/a_129_n1200#" "p_b1/D0" -2070.53 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -11040 -756 -504000 -16860 0 0 -64140 -2198 0 0 0 0
+merge "p_b1/D0" "n_buf/D0"
+merge "n_buf/D0" "qb"
+merge "n_tail/D" "n_pair/S1" -305.044 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -7360 -504 0 0 0 0 0 0 0 0 0 0
+merge "n_pair/S1" "m1_271_638#"
+merge "n_pair/G0" "inp" -73.9378 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3680 -252 0 0 0 0 0 0 0 0 0 0
+merge "p_rs2/a_129_n200#" "n_x4/S" -445.175 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -11040 -756 0 0 0 0 0 0 0 0 0 0
+merge "n_x4/S" "n_pair/a_129_n800#"
+merge "n_pair/a_129_n800#" "m1_427_5051#"
+merge "n_pair/G1" "inn" -82.1782 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3680 -252 0 0 0 0 0 0 0 0 0 0
+merge "p_cs2/a_129_n400#" "p_cs1/G1" -1154.1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -25760 -1764 -85300 -2850 -11520 -464 -31824 -1116 0 0 0 0
+merge "p_cs1/G1" "p_b2/G1"
+merge "p_b2/G1" "p_b2/G0"
+merge "p_b2/G0" "n_buf/G1"
+merge "n_buf/G1" "n_cs1/G1"
+merge "n_cs1/G1" "n_cs2/S1"
+merge "n_cs2/S1" "m1_4937_n62#"
+merge "p_rs2/D0" "n_x3/S" -315.074 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -11040 -756 0 0 0 0 0 0 0 0 0 0
+merge "n_x3/S" "n_pair/D0"
+merge "n_pair/D0" "m1_111_5051#"

@@ -1,0 +1,68 @@
+magic
+tech sky130A
+magscale 1 2
+timestamp 1795000134
+<< checkpaint >>
+rect -153 2511 2983 3350
+rect -1325 -1325 2983 2511
+rect -153 -2164 2983 -1325
+<< locali >>
+rect 415 553 445 633
+rect 1615 553 1643 633
+<< metal1 >>
+rect 1395 1834 1435 1880
+rect 195 1025 235 1071
+rect 86 859 186 883
+rect 86 807 110 859
+rect 162 807 186 859
+rect 86 783 186 807
+rect 1286 859 1386 883
+rect 1286 807 1310 859
+rect 1362 807 1386 859
+rect 1286 783 1386 807
+rect 244 379 344 403
+rect 244 327 268 379
+rect 320 327 344 379
+rect 244 303 344 327
+rect 1444 379 1544 403
+rect 1444 327 1468 379
+rect 1520 327 1544 379
+rect 1444 303 1544 327
+<< via1 >>
+rect 110 807 162 859
+rect 1310 807 1362 859
+rect 268 327 320 379
+rect 1468 327 1520 379
+<< metal2 >>
+rect 86 859 1386 883
+rect 86 807 110 859
+rect 162 807 1310 859
+rect 1362 807 1386 859
+rect 86 783 1386 807
+rect 244 379 1544 403
+rect 244 327 268 379
+rect 320 327 1468 379
+rect 1520 327 1544 379
+rect 244 303 1544 327
+use sky130_fd_pr__nfet_g5v0d10v5_2PPV84  mn
+timestamp 0
+transform 1 0 215 0 1 593
+box -280 -658 280 658
+use sky130_fd_pr__pfet_g5v0d10v5_QUWD6C  mp
+timestamp 0
+transform 1 0 1415 0 1 593
+box -308 -1497 308 1497
+<< labels >>
+rlabel via1 136 833 136 833 0 a
+port 1 nsew
+rlabel via1 1494 353 1494 353 0 b
+port 2 nsew
+rlabel metal1 215 1068 215 1068 0 en
+port 3 nsew
+rlabel metal1 1415 1857 1415 1857 0 enb
+port 4 nsew
+rlabel locali 430 593 430 593 0 vss
+port 5 nsew
+rlabel locali 1629 593 1629 593 0 vdd
+port 6 nsew
+<< end >>
