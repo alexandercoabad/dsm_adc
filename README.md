@@ -6,7 +6,7 @@ Entry to the SMACD 2027 Open-Source Design Challenge. Tiny Tapeout design `tt_um
 
 > **Status (28 Nov 2026): the submitted design is the routed Tiny Tapeout 2x2 tile** (`gds/tt_um_alexandercoabad_dsm_adc.gds`, 319.24 x 225.76 um): 1st-order switched-capacitor delta-sigma modulator (3.3 V), two 3.3 V to 1.8 V level shifters and the hardened CIC2 decimator macro (1.8 V) in one GDS, routed on met3/met4 only. Nothing here is silicon-proven, and the design is **not** sent to the Tiny Tapeout shuttle of 30 Nov 2026.
 > What is checked on the tile: official Tiny Tapeout precheck (GitHub Actions run #4, commit 06fa10d, 17 of 17 tests, `reports/tt_precheck/`); KLayout `sky130A_mr` deck 0 items and Magic top-level DRC clean; flat Netgen LVS "Circuits match uniquely" (5577 devices, 2802 nets) with six fault-injected references rejected (`layout/tile2x2/lvs/`); post-layout extraction of the modulator in the tile (wiring C only) with closed-loop checks at tt, ss and ff and a sine SNDR run (`layout/tile2x2/pex/`).
-> **Not done:** wire resistance on the tile, thermal noise at transistor level, mismatch beyond the comparator offset, supply-ripple case, the gate loads of the decimator and level shifters in the post-layout netlist, I/O pins driven by real sources. The `10 Gohm` bias resistor is not in the tile (see below).
+> **Not done:** wire resistance on the tile, thermal noise at transistor level, mismatch beyond the comparator offset, supply-ripple case, the gate loads of the decimator and level shifters in the post-layout netlist, I/O pins driven by real sources. The 10 Gohm bias resistor is not in the tile, but the tile SNDR runs include it (see Bias row below).
 > Sections below the line are the SMACD README of the earlier floorplans (wip90/wip91): their layout numbers (modulator 320.4 x 129.2 um, `adc_top` 532.9 x 172.8 um, SNDR 60.2 dB, 1599 fF) describe those floorplans, not the tile.
 
 ## The tile
@@ -19,7 +19,7 @@ Entry to the SMACD 2027 Open-Source Design Challenge. Tiny Tapeout design `tt_um
 | Analog pins | ua[0] vin, ua[1] vrp, ua[2] vrn, ua[3] vcm, ua[4] 3.3 V clock (1.024 MHz), ua[5] probe of the integrator output (`out`; connecting an instrument loads the node) |
 | Digital pins | uo_out[7:0] and uio_out[1:0]: 10-bit code at 8 kS/s (code = 512 + 640 x vin); unused uio_out/uio_oe tied to VGND |
 | Supplies | VAPWR 3.3 V (modulator), VDPWR 1.8 V (decimator), VGND |
-| Bias | no bias resistor and no `g` pin: the integrator input node is internal and sets its own bias (below) |
+| Bias | no bias resistor and no `g` pin: the integrator input node `g` is internal and floating. 24-clock power-up runs recover from g = 0 V and 3.3 V, but ngspice cannot run the floating node for thousands of clocks (stops at 80.6 us, "timestep too small"), so every SNDR figure below holds `g` with 10 Gohm to `out`. Whether the floating node stays in range on silicon is not shown (`layout/tile2x2/pex/SNDR_NOTES.md`) |
 
 ### Checks (tile)
 
@@ -49,7 +49,7 @@ cd layout/tile2x2 && klayout -b -r top_route.py   # router (needs layout/blocks/
 
 Entry to the SMACD 2027 Open-Source Design Challenge.
 
-> **Status (24 Nov 2026): entry candidate, not yet public or submitted.** A complete ADC exists as layout: the 1st-order switched-capacitor
+> **Status (29 Nov 2026): entry candidate, public at https://github.com/alexandercoabad/dsm_adc, not yet submitted.** A complete ADC exists as layout: the 1st-order switched-capacitor
 > modulator `dsm_top` (320.4 x 129.2 um = 41,410 um2) and the hardened CIC2 decimator are joined through two 3.3 V to 1.8 V level shifters in
 > `layout/adc_top/` (`adc_top.gds`, 532.9 x 172.8 um = 92,083 um2). Every cell and both integration levels are DRC-clean in Magic and in the official
 > KLayout deck and match their schematics in Netgen, with deliberately wrong layouts and netlists rejected (`reports/layout_signoff/SUMMARY.md`).
@@ -141,7 +141,7 @@ Deadlines from the call: submit by **19 Feb 2027**; camera-ready and DOI by **30
 
 | # | Plan | Why | Effort | State |
 |---|---|---|---|---|
-| 1 | Fill the paper placeholder (repository URL; affiliation and email are filled) and rebuild `paper/main.pdf` | The paper cannot be submitted with TODO text | 15 min | open (needs the public URL) |
+| 1 | Fill the paper placeholder (repository URL; affiliation and email are filled) and rebuild `paper/main.pdf` | The paper cannot be submitted with TODO text | 15 min | done 29 Nov: URL in the paper (rebuild once more before submitting) |
 | 2 | Push this repository public; clean-clone test (`make reproduce`, `make layout-*`, `tools/collect_signoff.py`) from the public URL | A repository without a public URL cannot win; judges score reproducibility | 1 h | open |
 | 3 | CI workflow that runs `make reproduce` and the DRC/LVS summary; pin the tool versions in a container recipe | Checklist items still unchecked; judges score pinned versions | 2-3 h | written (`.github/workflows/ci.yml`, `Dockerfile`), never run on GitHub or built; omits adc_top (needs the sky130_fd_sc_hd cell library) |
 | 4 | Post-layout simulation with wire resistance (RC extraction of the modulator) at tt/ss/ff | Today only wiring capacitance is simulated; this is the largest honest gap in "post-layout" | about 1 day (extraction) + about 3 h per corner for the 4096-sample SNDR | tt done 24-25 Nov: matched pair 56.71 dB (C only) vs 56.78 dB (with wire R), effect < 0.1 dB; ss/ff and the full 7170-R netlist open |

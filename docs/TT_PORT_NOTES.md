@@ -20,7 +20,8 @@ The old `adc_top` (chip-level wiring) uses met5 for 39 shapes: three supply/cloc
 6. Run the TT flow (`gds.yaml`): the workflow in `.github/workflows` is copied from your `ttsky-analog-template` (`tt-gds-action@ttsky26d`, `pdk: sky130A`).
 
 ## Design risks to settle before tape-out
-* **Bias resistor (settled 28 Nov 2026): none on the tile.** The tile has no `g` pad and no 10 Gohm element; the integrator input node `g` is internal and floating. Closed-loop simulations of the extracted modulator (wip90 floorplan, `layout/top_compact/tb_psr_loop.py`, 24 clocks per input level, typical corner, 27 C) show the loop sets its own bias:
+* **Bias resistor (28-29 Nov 2026): none on the tile; long-run behaviour of the floating node not demonstrated.** The 4096-sample SNDR runs hold `g` with a 10 Gohm resistor to `out`, because ngspice stops at 80.6 us ("timestep too small") when `g` is fully floating (`layout/tile2x2/pex/SNDR_NOTES.md`). Only the short power-up runs below were done without it. If you want a safety net, `ua[6]`/`ua[7]` are free but not connected to `g` on this tile; adding a connection needs a re-route.
+  Short-run evidence: The tile has no `g` pad and no 10 Gohm element; the integrator input node `g` is internal and floating. Closed-loop simulations of the extracted modulator (wip90 floorplan, `layout/top_compact/tb_psr_loop.py`, 24 clocks per input level, typical corner, 27 C) show the loop sets its own bias:
   | case | density at vin = 0 / +0.3 V / -0.4 V (ideal 0.50 / 0.69 / 0.25) | out swing | g range |
   |---|---|---|---|
   | no element, power-up with g = 0 V | 0.50 / 0.75 / 0.25 | 0.98-2.13 V | 1.51-1.75 V |
