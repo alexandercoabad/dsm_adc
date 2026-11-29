@@ -1,4 +1,4 @@
-# dsm_top, tight floorplan (wip50, 23 Nov 2026): the submitted modulator
+# dsm_top, tight floorplan (23 Nov 2026): the submitted modulator
 
 Same blocks and netlist as before; `topdef.py` changed (comparator moved up beside the clock generator, 12 um channel between the rows, q/qb/g/out/clk pads moved closer), `top_route.py` gained `fix_pad_spacing`, and `fix_slits.py` fills 0.275 um met3 slits between an off-grid block pin strap and a router wire of the same net (LVS match shows no short was made).
 Bounding box 320.4 x 129.2 um = **41,410 um2**. The previous floorplan (360.5 x 142.2 um = 51,256 um2, extracted, simulated and with all audio/INL results) is kept unchanged in `../top_compact_verified/` as the fallback; the first one is `../top/` (61,496 um2).

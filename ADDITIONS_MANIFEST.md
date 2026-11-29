@@ -1,4 +1,4 @@
-# Files added from wip91 (29 Nov 2026)
+# Files added from the earlier SMACD tree (29 Nov 2026)
 Add all of these to the repo root with the same paths. Files already in the repo were not changed, except `.gitignore` (merged), `README.md` (`paper/main.pdf` -> `paper/paper_main.pdf`) and `docs/PLAN.md` (paper path and URL line).
 
 | folder | files | what |
@@ -35,4 +35,4 @@ Add all of these to the repo root with the same paths. Files already in the repo
 | `requirements.txt` | 1 | Python packages |
 | `tb` | 1 | CIC testbench |
 
-Not copied on purpose: `paper/main.*` and `main.tex.before_thesis` (old wip91 paper; the current one is `paper/paper_main.tex`), `layout/tile2x2_pex/` (duplicate of `layout/tile2x2/pex/`).
+Not copied on purpose: `paper/main.*` and `main.tex.before_thesis` (old paper; the current one is `paper/paper_main.tex`), `layout/tile2x2_pex/` (duplicate of `layout/tile2x2/pex/`).

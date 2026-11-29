@@ -7,7 +7,7 @@ Layout: `../dsm_top.gds` (tight floorplan, 320.4 x 129.2 um, all 21 nets routed)
 | `pex_top.tcl` -> `dsm_top_pex.spice` | raw extraction: 1898 fF raw |
 | `ca/cap_array_pex.spice` | `cap_array` extracted alone, to measure the extractor's plate-overlap capacitance |
 | `make_pex_netlist.py` -> `dsm_top_pex_sim.spice`, `dsm_top_nopar_sim.spice` | corrected netlist (1599 fF) and control (devices only); subckt `dsm_top_pex` with the TOP_PORTS |
-| `prune_pex.py` -> `dsm_top_pex_pruned.spice` | 388 couplings < 1 fF (82 fF) lumped to ground; 151 couplings + 55 ground lumps remain (the script was rewritten on 21 Nov; run on the wip21 netlist it gives the same 86 fF and 55 lumps, but counts 361/158 where the earlier ad hoc pruning reported 328/208) |
+| `prune_pex.py` -> `dsm_top_pex_pruned.spice` | 388 couplings < 1 fF (82 fF) lumped to ground; 151 couplings + 55 ground lumps remain (the script was rewritten on 21 Nov; run on the earlier netlist it gives the same 86 fF and 55 lumps, but counts 361/158 where the earlier ad hoc pruning reported 328/208) |
 | `net_caps.py`, `net_caps_corrected.json` | per-net C table (21 nets, all mapped to extracted nodes) |
 | `pex_res.tcl`, `net_res.py`, `net_res.json` | `extresist` (10 ohm tolerance): worst terminal-to-terminal wire resistance |
 | `../tb_top_loop.py`, `../loop_*.json` | closed-loop DC test (below) |

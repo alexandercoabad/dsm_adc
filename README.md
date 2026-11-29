@@ -7,7 +7,7 @@ Entry to the SMACD 2027 Open-Source Design Challenge. Tiny Tapeout design `tt_um
 > **Status (28 Nov 2026): the submitted design is the routed Tiny Tapeout 2x2 tile** (`gds/tt_um_alexandercoabad_dsm_adc.gds`, 319.24 x 225.76 um): 1st-order switched-capacitor delta-sigma modulator (3.3 V), two 3.3 V to 1.8 V level shifters and the hardened CIC2 decimator macro (1.8 V) in one GDS, routed on met3/met4 only. Nothing here is silicon-proven, and the design is **not** sent to the Tiny Tapeout shuttle of 30 Nov 2026.
 > What is checked on the tile: official Tiny Tapeout precheck (GitHub Actions run #4, commit 06fa10d, 17 of 17 tests, `reports/tt_precheck/`); KLayout `sky130A_mr` deck 0 items and Magic top-level DRC clean; flat Netgen LVS "Circuits match uniquely" (5577 devices, 2802 nets) with six fault-injected references rejected (`layout/tile2x2/lvs/`); post-layout extraction of the modulator in the tile (wiring C only) with closed-loop checks at tt, ss and ff and a sine SNDR run (`layout/tile2x2/pex/`).
 > **Not done:** wire resistance on the tile, thermal noise at transistor level, mismatch beyond the comparator offset, supply-ripple case, the gate loads of the decimator and level shifters in the post-layout netlist, I/O pins driven by real sources. The 10 Gohm bias resistor is not in the tile, but the tile SNDR runs include it (see Bias row below).
-> Sections below the line are the SMACD README of the earlier floorplans (wip90/wip91): their layout numbers (modulator 320.4 x 129.2 um, `adc_top` 532.9 x 172.8 um, SNDR 60.2 dB, 1599 fF) describe those floorplans, not the tile.
+> Sections below the line are the SMACD README of the earlier floorplans (modulator-only and adc_top versions): their layout numbers (modulator 320.4 x 129.2 um, `adc_top` 532.9 x 172.8 um, SNDR 60.2 dB, 1599 fF) describe those floorplans, not the tile.
 
 ## The tile
 
@@ -33,7 +33,7 @@ Entry to the SMACD 2027 Open-Source Design Challenge. Tiny Tapeout design `tt_um
 | Sine SNDR, extracted tile modulator, 4096 samples, 0.4 V (-6 dBFS) at 1.75 kHz, 4 kHz band | tt 56.39 dB with junction areas / 58.84 dB without (areas alone move it by about 2 dB); ss 125 C 3.0 V 51.68 dB; ff -40 C 3.6 V 58.60 dB (with areas; no matched control without areas at ss/ff). Testbench adds a 10 Gohm out-g path (`SNDR_NOTES.md`) | `layout/tile2x2/pex/results/`, `SNDR_NOTES.md` |
 | xschem schematics | top + 7 analog blocks at transistor level, decimator as a symbol; generated from the verified netlists, 119 devices and 14 top-level instances re-checked against the SPICE (xschem itself not run) | `schem/xschem/` |
 
-Method and limits of the tile extraction (`layout/tile2x2/pex/README.md`): Magic flat extraction of `tile.gds` with the decimator and level shifters removed, coupling and substrate capacitance, no wire resistance, 297 fF of Cs/Ci plate overlap removed (it is inside the MIM device models), 417 couplings < 1 fF lumped to ground, 1843 fF total (wip90 extraction: 1599 fF). It is not a sign-off RC extraction. Single-run SNDR varies by several dB with junction-area handling and start phase (the wip90 study moved it 56.7 to 60.2 dB), so do not rank results that differ by a few dB. The thesis INL/DNL are not compared.
+Method and limits of the tile extraction (`layout/tile2x2/pex/README.md`): Magic flat extraction of `tile.gds` with the decimator and level shifters removed, coupling and substrate capacitance, no wire resistance, 297 fF of Cs/Ci plate overlap removed (it is inside the MIM device models), 417 couplings < 1 fF lumped to ground, 1843 fF total (earlier floorplan: 1599 fF). It is not a sign-off RC extraction. Single-run SNDR varies by several dB with junction-area handling and start phase (the earlier-floorplan study moved it 56.7 to 60.2 dB), so do not rank results that differ by a few dB. The thesis INL/DNL are not compared.
 
 ### Reproduce the tile
 ```
@@ -44,7 +44,7 @@ cd layout/tile2x2 && klayout -b -r top_route.py   # router (needs layout/blocks/
 
 ---
 
-## Earlier README (wip91: modulator-only and adc_top floorplans)
+## Earlier README (modulator-only and adc_top floorplans)
 
 
 Entry to the SMACD 2027 Open-Source Design Challenge.
@@ -154,7 +154,7 @@ Deadlines from the call: submit by **19 Feb 2027**; camera-ready and DOI by **30
 Order of work and what each step must not break:
 - Items 1-3 are the submission minimum and should be finished by mid-January 2027.
 - Items 4-6 change the post-layout numbers; if any SNDR, INL or audio result moves, update `layout/top_compact/AUDIO.md`, this README and the paper together, keep the old results in a dated subfolder, and report both.
-- The earlier floorplans (`layout/top/`, `layout/top_compact_verified/`, `layout/adc_top_verified/`, `layout/adc_top_below/`) are **not included in this repository** (they are in the wip90/wip91 archive); numbers quoted for them in this README and in `layout/README.md` are history, not reproducible from here.
+- The earlier floorplans (`layout/top/`, `layout/top_compact_verified/`, `layout/adc_top_verified/`, `layout/adc_top_below/`) are **not included in this repository** (they are in the author's archive); numbers quoted for them in this README and in `layout/README.md` are history, not reproducible from here.
 - Nothing in this list is silicon-proven; the README must keep saying so.
 
 ## Checklist against the challenge requirements
@@ -235,7 +235,7 @@ The thesis INL/DNL values are deliberately not compared; no noise, mismatch or p
 [2] A. C. Abad and I. R. Sta Rita, selectable-gain inverter amplifier `tt_um_alexandercoabad_mixedsignal`, Tiny Tapeout SKY 25a (2025). The selectable-gain network is not used in this entry; only the inverter core is reused.
 
 
-## Integrator bias (wip91)
+## Integrator bias
 The 10 Gohm resistor between `out` and `g` used in the earlier results is not required. `layout/top_compact/tb_psr_loop.py` runs the extracted modulator (`pex/dsm_top_pex_pruned.spice`) with the element removed (`none`) or replaced by an anti-parallel pFET pair (`pair`), starting from a DC solution or from a power-up (Vdda ramp 0 to 3.3 V in 2 us, clock from 4 us, `g` initially 0 V or 3.3 V). 24 clocks per input level, typical corner, 27 C:
 
 | case | density at vin = 0 / +0.3 / -0.4 V (ideal 0.50 / 0.69 / 0.25) | g range |
@@ -247,4 +247,4 @@ The 10 Gohm resistor between `out` and `g` used in the earlier results is not re
 | pFET pair, DC start | 0.50 / 0.625 / 0.25 | 1.51-1.75 V |
 | pFET pair, power-up, g0 = 0 V | 0.50 / 0.75 / 0.25 | 1.51-1.75 V |
 
-Limits: counts from 24 clocks are coarse; only the typical corner; leakage on `g` is whatever the PDK models give; the SNDR figures elsewhere in this README were taken with the 10 Gohm resistor. The two **tile** rows use the extraction of the Tiny Tapeout tile (decimator and level shifters removed, wiring C only, 1843 fF; `layout/tile2x2/pex/`); the other rows are the wip90 floorplan.
+Limits: counts from 24 clocks are coarse; only the typical corner; leakage on `g` is whatever the PDK models give; the SNDR figures elsewhere in this README were taken with the 10 Gohm resistor. The two **tile** rows use the extraction of the Tiny Tapeout tile (decimator and level shifters removed, wiring C only, 1843 fF; `layout/tile2x2/pex/`); the other rows are the earlier floorplan.
