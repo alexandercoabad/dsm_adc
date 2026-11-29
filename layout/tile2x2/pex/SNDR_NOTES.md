@@ -1,4 +1,4 @@
-# Tile SNDR on the extracted netlist (28 Nov 2026, in progress)
+# Tile SNDR on the extracted netlist (28-29 Nov 2026)
 Netlist `tile_pex_pruned.spice` (modulator only, wiring C, no wire R, 1843 fF). Testbench `tb_top_sndr.py`: A = 0.4 V, vref 0.8 V, 1.024 MHz, N = 4096 + 64 start-up clocks, fin = 7 bins = 1.75 kHz, Hann window, band 0..4 kHz (OSR 128).
 
 ## Why the first attempt stopped at 80 us
@@ -11,5 +11,5 @@ tt, 27 C, 3.3 V, `pexp` (with junction areas): **56.39 dB** (Hann, +-2 bins, ban
 tt, `pexn` (without junction areas): **58.84 dB** (Hann +-2), 58.89 dB (+-3), 59.15 dB (Blackman +-3); density 0.4976. Files `results/*pexn_tt*`, `results/spectrum_tt_pair.png`.
 Matched pair: 56.39 / 58.84 dB, a 2.4 dB difference from the junction-area assignment alone (as in layout/top_compact/pex/README.md, +-2 dB); quote the tile as 57.6 +- 1.2 dB or give both. Analysis choices move each number by up to 1 dB. The earlier layout's matched pair was 60.2 (areas) / 56.7 dB (no areas), so the two layouts agree within that spread.
 ss, 125 C, 3.0 V, pexp: 51.68 dB (density 0.4968); earlier layout 51.76 dB. No matched pexn control run at ss.
-ff, -40 C, 3.6 V (time step T/100): pending
+ff, -40 C, 3.6 V, pexp (time step T/100): 58.60 dB (density 0.499); earlier layout 58.61 dB. No matched pexn control run at ff.
 Reminder from the earlier work (layout/top_compact/pex/README.md): the loop SNDR depends on the junction-area assignment of the extraction by about +-2 dB, so `pexp` and `pexn` are reported together.
