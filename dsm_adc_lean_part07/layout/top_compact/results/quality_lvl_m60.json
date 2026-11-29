@@ -1,0 +1,22 @@
+{
+ "case": "lvl_m60",
+ "corner": "tt",
+ "temp": 27.0,
+ "vdd": 3.3,
+ "N": 4096,
+ "amp_V": 0.0008,
+ "amp_dBFS": -60.0,
+ "dc_V": 0.0,
+ "density": 0.4995,
+ "out_V": [
+  1.11,
+  2.022
+ ],
+ "signal_dBFS": -55.22,
+ "noise_in_band_dBFS": -50.62,
+ "sndr_dB": -4.6,
+ "largest_other_bin": 14,
+ "largest_other_bin_Hz": 3500.0,
+ "largest_other_dBFS": -55.39,
+ "spur_below_signal_dB": 0.2
+}

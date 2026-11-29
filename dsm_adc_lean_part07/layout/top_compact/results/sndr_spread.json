@@ -1,0 +1,37 @@
+{
+ "pexn_tt": {
+  "hann_pm2_as_reported": 56.71,
+  "hann_pm3": 57.42,
+  "blackman_pm3": 57.24
+ },
+ "pexp_ff": {
+  "hann_pm2_as_reported": 58.61,
+  "hann_pm3": 59.06,
+  "blackman_pm3": 58.29
+ },
+ "pexp_ss": {
+  "hann_pm2_as_reported": 51.76,
+  "hann_pm3": 51.79,
+  "blackman_pm3": 51.95
+ },
+ "pexp_tt": {
+  "hann_pm2_as_reported": 60.19,
+  "hann_pm3": 61.07,
+  "blackman_pm3": 60.55
+ },
+ "rcs_tt": {
+  "hann_pm2_as_reported": 52.78,
+  "hann_pm3": 52.81,
+  "blackman_pm3": 53.74
+ },
+ "rcsn_tt": {
+  "hann_pm2_as_reported": 56.78,
+  "hann_pm3": 57.85,
+  "blackman_pm3": 58.22
+ },
+ "rcz_tt": {
+  "hann_pm2_as_reported": 47.57,
+  "hann_pm3": 47.62,
+  "blackman_pm3": 47.5
+ }
+}
