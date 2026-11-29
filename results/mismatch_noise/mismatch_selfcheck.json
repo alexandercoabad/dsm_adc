@@ -1,0 +1,114 @@
+{
+ "note": "see the module docstring",
+ "A_nominal": {
+  "nfet w=8 l=0.5": {
+   "Id_original_uA": 229.7582,
+   "Id_patched_zero_uA": 229.7582,
+   "rel_diff": 0.0
+  },
+  "nfet w=4 l=2": {
+   "Id_original_uA": 16.5776,
+   "Id_patched_zero_uA": 16.5776,
+   "rel_diff": 0.0
+  },
+  "nfet w=16 l=2": {
+   "Id_original_uA": 65.6489,
+   "Id_patched_zero_uA": 65.6489,
+   "rel_diff": 0.0
+  },
+  "pfet w=8 l=0.5": {
+   "Id_original_uA": 37.4991,
+   "Id_patched_zero_uA": 37.4991,
+   "rel_diff": 0.0
+  },
+  "pfet w=4 l=2": {
+   "Id_original_uA": 1.7687,
+   "Id_patched_zero_uA": 1.7687,
+   "rel_diff": 0.0
+  },
+  "pfet w=16 l=2": {
+   "Id_original_uA": 6.2096,
+   "Id_patched_zero_uA": 6.2096,
+   "rel_diff": 0.0
+  }
+ },
+ "BC_per_instance_and_scaling": {
+  "nfet w=8 l=0.5": {
+   "devices": 400,
+   "distinct_values": 400,
+   "Id_nominal_uA": 229.758,
+   "sigma_Id_over_Id_percent": 2.738,
+   "sigma_Vgs_equiv_mV": 7.233,
+   "A_VT_equiv_mV_um": 14.47,
+   "pair_offset_sigma_mV": 10.229
+  },
+  "nfet w=4 l=2": {
+   "devices": 400,
+   "distinct_values": 400,
+   "Id_nominal_uA": 16.578,
+   "sigma_Id_over_Id_percent": 1.255,
+   "sigma_Vgs_equiv_mV": 2.726,
+   "A_VT_equiv_mV_um": 7.71,
+   "pair_offset_sigma_mV": 3.855
+  },
+  "nfet w=16 l=2": {
+   "devices": 400,
+   "distinct_values": 400,
+   "Id_nominal_uA": 65.649,
+   "sigma_Id_over_Id_percent": 0.636,
+   "sigma_Vgs_equiv_mV": 1.388,
+   "A_VT_equiv_mV_um": 7.85,
+   "pair_offset_sigma_mV": 1.963
+  },
+  "nfet w=64 l=2": {
+   "devices": 400,
+   "distinct_values": 400,
+   "Id_nominal_uA": 262.673,
+   "sigma_Id_over_Id_percent": 0.331,
+   "sigma_Vgs_equiv_mV": 0.723,
+   "A_VT_equiv_mV_um": 8.18,
+   "pair_offset_sigma_mV": 1.022
+  },
+  "pfet w=8 l=0.5": {
+   "devices": 400,
+   "distinct_values": 400,
+   "Id_nominal_uA": 37.499,
+   "sigma_Id_over_Id_percent": 3.525,
+   "sigma_Vgs_equiv_mV": 5.438,
+   "A_VT_equiv_mV_um": 10.88,
+   "pair_offset_sigma_mV": 7.69
+  },
+  "pfet w=4 l=2": {
+   "devices": 400,
+   "distinct_values": 400,
+   "Id_nominal_uA": 1.769,
+   "sigma_Id_over_Id_percent": 2.234,
+   "sigma_Vgs_equiv_mV": 2.615,
+   "A_VT_equiv_mV_um": 7.4,
+   "pair_offset_sigma_mV": 3.699
+  },
+  "pfet w=16 l=2": {
+   "devices": 400,
+   "distinct_values": 400,
+   "Id_nominal_uA": 6.21,
+   "sigma_Id_over_Id_percent": 1.261,
+   "sigma_Vgs_equiv_mV": 1.379,
+   "A_VT_equiv_mV_um": 7.8,
+   "pair_offset_sigma_mV": 1.951
+  },
+  "pfet w=64 l=2": {
+   "devices": 400,
+   "distinct_values": 400,
+   "Id_nominal_uA": 24.629,
+   "sigma_Id_over_Id_percent": 0.62,
+   "sigma_Vgs_equiv_mV": 0.675,
+   "A_VT_equiv_mV_um": 7.64,
+   "pair_offset_sigma_mV": 0.955
+  }
+ },
+ "D_seeds": {
+  "same_seed_identical": true,
+  "different_seed_differs": true,
+  "two_devices_in_one_netlist_differ": true
+ }
+}

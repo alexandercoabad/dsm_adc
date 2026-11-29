@@ -1,0 +1,95 @@
+[
+ {
+  "corner": "tt",
+  "temp": 27,
+  "vdd": 3.3,
+  "vg_bias_V": 1.626,
+  "idd_bias_uA": 486.5,
+  "dc_gain_VV": -137.0,
+  "dc_gain_dB": 42.7,
+  "linear_input_range_V": [
+   1.62,
+   1.632
+  ],
+  "out_at_half_gain_V": [
+   0.947,
+   2.387
+  ],
+  "ac_dc_gain_dB": 42.9,
+  "f3dB_kHz": 1875.7,
+  "open_loop_unity_gain_MHz": 250.74,
+  "phase_margin_beta1_deg": 80.6,
+  "loop_unity_gain_MHz_beta0.667": 165.92,
+  "phase_margin_beta0.667_deg": 84.1,
+  "CL_F": 1.5e-12,
+  "input_noise_nV_rtHz": {
+   "100Hz": 215.0,
+   "1000Hz": 77.3,
+   "10000Hz": 27.8,
+   "100000Hz": 10.3
+  },
+  "input_noise_4kHz_band_uVrms": 6.15
+ },
+ {
+  "corner": "ss",
+  "temp": 125,
+  "vdd": 3.0,
+  "vg_bias_V": 1.506,
+  "idd_bias_uA": 276.4,
+  "dc_gain_VV": -130.6,
+  "dc_gain_dB": 42.3,
+  "linear_input_range_V": [
+   1.5,
+   1.512
+  ],
+  "out_at_half_gain_V": [
+   0.854,
+   2.19
+  ],
+  "ac_dc_gain_dB": 42.5,
+  "f3dB_kHz": 1182.8,
+  "open_loop_unity_gain_MHz": 151.08,
+  "phase_margin_beta1_deg": 81.1,
+  "loop_unity_gain_MHz_beta0.667": 100.04,
+  "phase_margin_beta0.667_deg": 84.4,
+  "CL_F": 1.5e-12,
+  "input_noise_nV_rtHz": {
+   "100Hz": 244.8,
+   "1000Hz": 88.0,
+   "10000Hz": 31.8,
+   "100000Hz": 11.9
+  },
+  "input_noise_4kHz_band_uVrms": 7.0
+ },
+ {
+  "corner": "ff",
+  "temp": -40,
+  "vdd": 3.6,
+  "vg_bias_V": 1.764,
+  "idd_bias_uA": 896.5,
+  "dc_gain_VV": -132.7,
+  "dc_gain_dB": 42.5,
+  "linear_input_range_V": [
+   1.756,
+   1.77
+  ],
+  "out_at_half_gain_V": [
+   1.038,
+   2.633
+  ],
+  "ac_dc_gain_dB": 42.6,
+  "f3dB_kHz": 3212.1,
+  "open_loop_unity_gain_MHz": 408.89,
+  "phase_margin_beta1_deg": 80.3,
+  "loop_unity_gain_MHz_beta0.667": 270.48,
+  "phase_margin_beta0.667_deg": 83.9,
+  "CL_F": 1.5e-12,
+  "input_noise_nV_rtHz": {
+   "100Hz": 176.2,
+   "1000Hz": 63.3,
+   "10000Hz": 22.8,
+   "100000Hz": 8.3
+  },
+  "input_noise_4kHz_band_uVrms": 5.04
+ }
+]

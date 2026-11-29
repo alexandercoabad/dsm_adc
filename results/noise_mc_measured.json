@@ -1,0 +1,133 @@
+{
+ "note": "behavioural model; capacitor ratio and comparator offset from PDK models / transistor-level Monte Carlo, other sigmas assumed",
+ "cap_ratio_sigma": 0.0010922842930614542,
+ "comp_offset": {
+  "tt_27": {
+   "n": 78,
+   "mean_mV": -1.55,
+   "std_mV": 12.99,
+   "max_abs_mV": 38.5
+  }
+ },
+ "cases": [
+  {
+   "label": "noiseless reference",
+   "runs": 200,
+   "mean": 56.72,
+   "std": 2.25,
+   "min": 52.23,
+   "max": 65.58,
+   "p5": 53.34,
+   "params": {
+    "kTC": false,
+    "amp_uV": 0
+   }
+  },
+  {
+   "label": "kT/C + amplifier noise, 27 C",
+   "runs": 200,
+   "mean": 56.49,
+   "std": 2.07,
+   "min": 52.5,
+   "max": 63.32,
+   "p5": 53.44,
+   "params": {
+    "T": 300.0
+   }
+  },
+  {
+   "label": "kT/C + amplifier noise, 110 C",
+   "runs": 200,
+   "mean": 56.49,
+   "std": 2.07,
+   "min": 52.46,
+   "max": 64.49,
+   "p5": 53.44,
+   "params": {
+    "T": 383.0
+   }
+  },
+  {
+   "label": "capacitor ratio sigma 0.109 % (PDK MIM model)",
+   "runs": 200,
+   "mean": 56.49,
+   "std": 2.06,
+   "min": 52.5,
+   "max": 63.32,
+   "p5": 53.43,
+   "params": {
+    "sig_eps": 0.0010922842930614542
+   }
+  },
+  {
+   "label": "comparator offset sigma 13.0 mV (measured, tt 27 C)",
+   "runs": 200,
+   "mean": 56.72,
+   "std": 2.29,
+   "min": 52.47,
+   "max": 63.3,
+   "p5": 53.32,
+   "params": {
+    "sig_vos": 0.01299
+   }
+  },
+  {
+   "label": "comparator offset sigma 13.0 mV (largest of the corners)",
+   "runs": 200,
+   "mean": 56.72,
+   "std": 2.29,
+   "min": 52.47,
+   "max": 63.3,
+   "p5": 53.32,
+   "params": {
+    "sig_vos": 0.01299
+   }
+  },
+  {
+   "label": "comparator offset sigma 39.0 mV (3 x worst sigma)",
+   "runs": 200,
+   "mean": 56.76,
+   "std": 2.07,
+   "min": 52.84,
+   "max": 62.78,
+   "p5": 53.65,
+   "params": {
+    "sig_vos": 0.03897
+   }
+  },
+  {
+   "label": "all measured sigmas together, 27 C (comparator noise 0.5 mV, reference asymmetry 2 mV assumed, leak 1e-3)",
+   "runs": 200,
+   "mean": 58.29,
+   "std": 2.83,
+   "min": 51.51,
+   "max": 65.27,
+   "p5": 53.87,
+   "params": {
+    "T": 300.0,
+    "sig_cmp": 0.0005,
+    "sig_eps": 0.0010922842930614542,
+    "sig_dvref": 0.002,
+    "sig_vos": 0.01299,
+    "leak": 0.001
+   }
+  },
+  {
+   "label": "all measured sigmas together, 110 C, worst-corner offset sigma",
+   "runs": 200,
+   "mean": 58.33,
+   "std": 2.84,
+   "min": 51.22,
+   "max": 65.27,
+   "p5": 53.88,
+   "params": {
+    "T": 383.0,
+    "sig_cmp": 0.0005,
+    "sig_eps": 0.0010922842930614542,
+    "sig_dvref": 0.002,
+    "sig_vos": 0.01299,
+    "leak": 0.001
+   }
+  }
+ ]
+}

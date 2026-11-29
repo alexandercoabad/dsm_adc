@@ -1,0 +1,10 @@
+A nominal (max relative difference): 0.0
+nfet w=8 l=0.5     {'distinct_values': 400, 'sigma_Id_over_Id_percent': 2.738, 'sigma_Vgs_equiv_mV': 7.233, 'A_VT_equiv_mV_um': np.float64(14.47), 'pair_offset_sigma_mV': np.float64(10.229)}
+nfet w=4 l=2       {'distinct_values': 400, 'sigma_Id_over_Id_percent': 1.255, 'sigma_Vgs_equiv_mV': 2.726, 'A_VT_equiv_mV_um': np.float64(7.71), 'pair_offset_sigma_mV': np.float64(3.855)}
+nfet w=16 l=2      {'distinct_values': 400, 'sigma_Id_over_Id_percent': 0.636, 'sigma_Vgs_equiv_mV': 1.388, 'A_VT_equiv_mV_um': np.float64(7.85), 'pair_offset_sigma_mV': np.float64(1.963)}
+nfet w=64 l=2      {'distinct_values': 400, 'sigma_Id_over_Id_percent': 0.331, 'sigma_Vgs_equiv_mV': 0.723, 'A_VT_equiv_mV_um': np.float64(8.18), 'pair_offset_sigma_mV': np.float64(1.022)}
+pfet w=8 l=0.5     {'distinct_values': 400, 'sigma_Id_over_Id_percent': 3.525, 'sigma_Vgs_equiv_mV': 5.438, 'A_VT_equiv_mV_um': np.float64(10.88), 'pair_offset_sigma_mV': np.float64(7.69)}
+pfet w=4 l=2       {'distinct_values': 400, 'sigma_Id_over_Id_percent': 2.234, 'sigma_Vgs_equiv_mV': 2.615, 'A_VT_equiv_mV_um': np.float64(7.4), 'pair_offset_sigma_mV': np.float64(3.699)}
+pfet w=16 l=2      {'distinct_values': 400, 'sigma_Id_over_Id_percent': 1.261, 'sigma_Vgs_equiv_mV': 1.379, 'A_VT_equiv_mV_um': np.float64(7.8), 'pair_offset_sigma_mV': np.float64(1.951)}
+pfet w=64 l=2      {'distinct_values': 400, 'sigma_Id_over_Id_percent': 0.62, 'sigma_Vgs_equiv_mV': 0.675, 'A_VT_equiv_mV_um': np.float64(7.64), 'pair_offset_sigma_mV': np.float64(0.955)}
+D {'same_seed_identical': True, 'different_seed_differs': True, 'two_devices_in_one_netlist_differ': True}

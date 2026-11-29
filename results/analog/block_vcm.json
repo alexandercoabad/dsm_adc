@@ -1,0 +1,77 @@
+[
+ {
+  "corner": "tt",
+  "temp": 27,
+  "points": [
+   {
+    "vdd": 3.0,
+    "vcm_V": 1.4576,
+    "ratio": 0.4859,
+    "idd_uA": 40.4
+   },
+   {
+    "vdd": 3.3,
+    "vcm_V": 1.6242,
+    "ratio": 0.4922,
+    "idd_uA": 61.2
+   },
+   {
+    "vdd": 3.6,
+    "vcm_V": 1.7908,
+    "ratio": 0.4974,
+    "idd_uA": 85.8
+   }
+  ],
+  "line_regulation_mV_per_V": 555.3
+ },
+ {
+  "corner": "ss",
+  "temp": 125,
+  "points": [
+   {
+    "vdd": 3.0,
+    "vcm_V": 1.5065,
+    "ratio": 0.5022,
+    "idd_uA": 34.5
+   },
+   {
+    "vdd": 3.3,
+    "vcm_V": 1.6768,
+    "ratio": 0.5081,
+    "idd_uA": 49.4
+   },
+   {
+    "vdd": 3.6,
+    "vcm_V": 1.8468,
+    "ratio": 0.513,
+    "idd_uA": 66.6
+   }
+  ],
+  "line_regulation_mV_per_V": 567.2
+ },
+ {
+  "corner": "ff",
+  "temp": -40,
+  "points": [
+   {
+    "vdd": 3.0,
+    "vcm_V": 1.4303,
+    "ratio": 0.4768,
+    "idd_uA": 49.9
+   },
+   {
+    "vdd": 3.3,
+    "vcm_V": 1.5947,
+    "ratio": 0.4832,
+    "idd_uA": 78.8
+   },
+   {
+    "vdd": 3.6,
+    "vcm_V": 1.7595,
+    "ratio": 0.4888,
+    "idd_uA": 113.2
+   }
+  ],
+  "line_regulation_mV_per_V": 548.7
+ }
+]
