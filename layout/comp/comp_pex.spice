@@ -1,0 +1,104 @@
+* NGSPICE file created from comp.ext - technology: sky130A
+
+.subckt sky130_fd_pr__pfet_g5v0d10v5_QUWD6C B D S G VSUBS
+X0 S G D B sky130_fd_pr__pfet_g5v0d10v5 ad=3.48 pd=24.58 as=3.48 ps=24.58 w=12 l=0.5
+C0 S VSUBS 1.89237f
+C1 D VSUBS 1.89237f
+C2 G VSUBS 0.39607f
+C3 B VSUBS 8.00609f
+.ends
+
+.subckt sky130_fd_pr__pfet_g5v0d10v5_BTZ5PE B D S G VSUBS
+X0 S G D B sky130_fd_pr__pfet_g5v0d10v5 ad=1.16 pd=8.58 as=1.16 ps=8.58 w=4 l=0.5
+C0 S VSUBS 0.65192f
+C1 D VSUBS 0.65192f
+C2 G VSUBS 0.39607f
+C3 B VSUBS 3.82419f
+.ends
+
+.subckt sky130_fd_pr__nfet_g5v0d10v5_YJRXUS B D S G
+X0 S G D B sky130_fd_pr__nfet_g5v0d10v5 ad=2.32 pd=16.58 as=2.32 ps=16.58 w=8 l=0.5
+C0 S B 1.27215f
+C1 D B 1.27215f
+C2 G B 0.38281f
+.ends
+
+.subckt sky130_fd_pr__pfet_g5v0d10v5_5XJSMP B D S G VSUBS
+X0 S G D B sky130_fd_pr__pfet_g5v0d10v5 ad=0.58 pd=4.58 as=0.58 ps=4.58 w=2 l=0.5
+C0 S VSUBS 0.3418f
+C1 D VSUBS 0.3418f
+C2 G VSUBS 0.39607f
+C3 B VSUBS 2.77871f
+.ends
+
+.subckt sky130_fd_pr__nfet_g5v0d10v5_RJ9VG4 B D S G
+X0 S G D B sky130_fd_pr__nfet_g5v0d10v5 ad=0.29 pd=2.58 as=0.29 ps=2.58 w=1 l=0.5
+C0 S B 0.18675f
+C1 D B 0.18675f
+C2 G B 0.38281f
+.ends
+
+.subckt sky130_fd_pr__pfet_g5v0d10v5_J6GKRA B D S G VSUBS
+X0 S G D B sky130_fd_pr__pfet_g5v0d10v5 ad=2.32 pd=16.58 as=2.32 ps=16.58 w=8 l=0.5
+C0 S VSUBS 1.27215f
+C1 D VSUBS 1.27215f
+C2 G VSUBS 0.39607f
+C3 B VSUBS 5.91514f
+.ends
+
+.subckt sky130_fd_pr__nfet_g5v0d10v5_2PPV84 B D S G
+X0 S G D B sky130_fd_pr__nfet_g5v0d10v5 ad=1.16 pd=8.58 as=1.16 ps=8.58 w=4 l=0.5
+C0 S B 0.65192f
+C1 D B 0.65192f
+C2 G B 0.38281f
+.ends
+
+.subckt comp gnd qb inn q inp clk vdda
+XXcb2p_1 vdda q vdda Xcb2p_1/G gnd sky130_fd_pr__pfet_g5v0d10v5_QUWD6C
+XXcs1pb_0 vdda Xcb1p_1/G Xcs1pb_0/S Xcb2p_1/G gnd sky130_fd_pr__pfet_g5v0d10v5_BTZ5PE
+XXcmt_0 gnd Xcmt_0/D gnd clk sky130_fd_pr__nfet_g5v0d10v5_YJRXUS
+XXcm10_0 vdda Xcm4_0/S vdda clk gnd sky130_fd_pr__pfet_g5v0d10v5_5XJSMP
+XXcs2nb_0 gnd Xcb2p_1/G gnd Xcb1p_1/G sky130_fd_pr__nfet_g5v0d10v5_RJ9VG4
+XXcb2n_0 gnd q gnd Xcb2p_1/G sky130_fd_pr__nfet_g5v0d10v5_YJRXUS
+XXcm9_0 vdda Xcm9_0/D vdda clk gnd sky130_fd_pr__pfet_g5v0d10v5_5XJSMP
+XXcm7_0 vdda Xcm7_0/D vdda clk gnd sky130_fd_pr__pfet_g5v0d10v5_5XJSMP
+XXciso1p_0 vdda Xcs2pa_0/G vdda Xcm7_0/D gnd sky130_fd_pr__pfet_g5v0d10v5_5XJSMP
+XXcs2pa_0 vdda Xcs2pb_0/S vdda Xcs2pa_0/G gnd sky130_fd_pr__pfet_g5v0d10v5_BTZ5PE
+XXcm5_0 vdda Xcm7_0/D vdda Xcm8_0/D gnd sky130_fd_pr__pfet_g5v0d10v5_J6GKRA
+XXciso1n_0 gnd Xcs2pa_0/G gnd Xcm7_0/D sky130_fd_pr__nfet_g5v0d10v5_RJ9VG4
+XXcs1nb_0 gnd Xcb1p_1/G gnd Xcb2p_1/G sky130_fd_pr__nfet_g5v0d10v5_RJ9VG4
+XXcm3_0 gnd Xcm7_0/D Xcm9_0/D Xcm8_0/D sky130_fd_pr__nfet_g5v0d10v5_2PPV84
+XXcm1_0 gnd Xcm9_0/D Xcmt_0/D inp sky130_fd_pr__nfet_g5v0d10v5_YJRXUS
+XXciso2p_0 vdda Xcs1pa_0/G vdda Xcm8_0/D gnd sky130_fd_pr__pfet_g5v0d10v5_5XJSMP
+XXcs1pa_0 vdda Xcs1pb_0/S vdda Xcs1pa_0/G gnd sky130_fd_pr__pfet_g5v0d10v5_BTZ5PE
+XXcs2na_0 gnd Xcb2p_1/G gnd Xcs2pa_0/G sky130_fd_pr__nfet_g5v0d10v5_RJ9VG4
+XXcb1p_0 vdda qb vdda Xcb1p_1/G gnd sky130_fd_pr__pfet_g5v0d10v5_QUWD6C
+XXcb1p_1 vdda qb vdda Xcb1p_1/G gnd sky130_fd_pr__pfet_g5v0d10v5_QUWD6C
+XXciso2n_0 gnd Xcs1pa_0/G gnd Xcm8_0/D sky130_fd_pr__nfet_g5v0d10v5_RJ9VG4
+XXcm8_0 vdda Xcm8_0/D vdda clk gnd sky130_fd_pr__pfet_g5v0d10v5_5XJSMP
+XXcs2pb_0 vdda Xcb2p_1/G Xcs2pb_0/S Xcb1p_1/G gnd sky130_fd_pr__pfet_g5v0d10v5_BTZ5PE
+XXcb1n_0 gnd qb gnd Xcb1p_1/G sky130_fd_pr__nfet_g5v0d10v5_YJRXUS
+XXcm6_0 vdda Xcm8_0/D vdda Xcm7_0/D gnd sky130_fd_pr__pfet_g5v0d10v5_J6GKRA
+XXcm4_0 gnd Xcm8_0/D Xcm4_0/S Xcm7_0/D sky130_fd_pr__nfet_g5v0d10v5_2PPV84
+XXcs1na_0 gnd Xcb1p_1/G gnd Xcs1pa_0/G sky130_fd_pr__nfet_g5v0d10v5_RJ9VG4
+XXcb2p_0 vdda q vdda Xcb2p_1/G gnd sky130_fd_pr__pfet_g5v0d10v5_QUWD6C
+XXcm2_0 gnd Xcm4_0/S Xcmt_0/D inn sky130_fd_pr__nfet_g5v0d10v5_YJRXUS
+C0 inn gnd 1.80714f
+C1 Xcb1p_1/G gnd 14.2024f
+C2 Xcm4_0/S gnd 6.15755f
+C3 Xcm8_0/D gnd 12.5535f
+C4 qb gnd 11.0516f
+C5 Xcs1pa_0/G gnd 7.93734f
+C6 Xcs1pb_0/S gnd 3.81261f
+C7 inp gnd 1.91141f
+C8 Xcm9_0/D gnd 5.79659f
+C9 Xcm7_0/D gnd 12.2006f
+C10 Xcb2p_1/G gnd 14.7264f
+C11 Xcs2pa_0/G gnd 9.19127f
+C12 vdda gnd 34.8483f
+C13 Xcs2pb_0/S gnd 2.64462f
+C14 q gnd 11.8873f
+C15 Xcmt_0/D gnd 2.08987f
+C16 clk gnd 8.86452f
+.ends
+
