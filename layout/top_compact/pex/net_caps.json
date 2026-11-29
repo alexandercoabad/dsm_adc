@@ -1,0 +1,254 @@
+{
+ "vdda": {
+  "node": "vdda",
+  "total_fF": 605.58,
+  "to_gnd_fF": 343.09,
+  "to_other_nets_fF": 128.39,
+  "to_internal_fF": 134.11,
+  "top_coupled": {
+   "p1": 16.68,
+   "cc": 16.11,
+   "p1a": 14.66
+  }
+ },
+ "gnd": {
+  "node": "gnd",
+  "total_fF": 842.6,
+  "to_gnd_fF": 0.0,
+  "to_other_nets_fF": 571.67,
+  "to_internal_fF": 270.92,
+  "top_coupled": {
+   "vdda": 343.09,
+   "out": 57.07,
+   "b": 25.16
+  }
+ },
+ "clk": {
+  "node": "clk",
+  "total_fF": 26.71,
+  "to_gnd_fF": 4.45,
+  "to_other_nets_fF": 14.88,
+  "to_internal_fF": 7.38,
+  "top_coupled": {
+   "vdda": 5.93,
+   "p2": 5.58,
+   "p1ab": 1.07
+  }
+ },
+ "p1a": {
+  "node": "clkgen_0/p1a",
+  "total_fF": 74.36,
+  "to_gnd_fF": 16.29,
+  "to_other_nets_fF": 24.89,
+  "to_internal_fF": 33.18,
+  "top_coupled": {
+   "vdda": 14.66,
+   "p1ab": 2.92,
+   "p1": 2.28
+  }
+ },
+ "p1ab": {
+  "node": "clkgen_0/p1ab",
+  "total_fF": 45.26,
+  "to_gnd_fF": 5.89,
+  "to_other_nets_fF": 37.31,
+  "to_internal_fF": 2.06,
+  "top_coupled": {
+   "p1b": 9.55,
+   "q": 8.22,
+   "p2": 6.32
+  }
+ },
+ "p1": {
+  "node": "clkgen_0/p1",
+  "total_fF": 63.47,
+  "to_gnd_fF": 10.63,
+  "to_other_nets_fF": 30.31,
+  "to_internal_fF": 22.52,
+  "top_coupled": {
+   "vdda": 16.68,
+   "p2b": 3.02,
+   "cc": 2.86
+  }
+ },
+ "p1b": {
+  "node": "clkgen_0/p1b",
+  "total_fF": 51.97,
+  "to_gnd_fF": 6.48,
+  "to_other_nets_fF": 41.99,
+  "to_internal_fF": 3.5,
+  "top_coupled": {
+   "vdda": 14.34,
+   "p1ab": 9.55,
+   "p2b": 3.79
+  }
+ },
+ "p2": {
+  "node": "clkgen_0/p2",
+  "total_fF": 51.17,
+  "to_gnd_fF": 10.24,
+  "to_other_nets_fF": 32.32,
+  "to_internal_fF": 8.61,
+  "top_coupled": {
+   "vdda": 10.13,
+   "p1ab": 6.32,
+   "clk": 5.58
+  }
+ },
+ "p2b": {
+  "node": "clkgen_0/p2b",
+  "total_fF": 36.49,
+  "to_gnd_fF": 6.44,
+  "to_other_nets_fF": 28.27,
+  "to_internal_fF": 1.78,
+  "top_coupled": {
+   "vdda": 11.56,
+   "p2": 4.1,
+   "p1b": 3.79
+  }
+ },
+ "cc": {
+  "node": "clkgen_0/cc",
+  "total_fF": 42.58,
+  "to_gnd_fF": 8.69,
+  "to_other_nets_fF": 23.46,
+  "to_internal_fF": 10.44,
+  "top_coupled": {
+   "vdda": 16.11,
+   "p1": 2.86,
+   "p1a": 1.16
+  }
+ },
+ "q": {
+  "node": "q",
+  "total_fF": 65.49,
+  "to_gnd_fF": 14.59,
+  "to_other_nets_fF": 40.83,
+  "to_internal_fF": 10.07,
+  "top_coupled": {
+   "qb": 21.61,
+   "p1ab": 8.22,
+   "vdda": 8.02
+  }
+ },
+ "qb": {
+  "node": "qb",
+  "total_fF": 56.74,
+  "to_gnd_fF": 14.59,
+  "to_other_nets_fF": 35.99,
+  "to_internal_fF": 6.16,
+  "top_coupled": {
+   "q": 21.61,
+   "vdda": 8.68,
+   "p1b": 2.94
+  }
+ },
+ "vcm": {
+  "node": "vcm",
+  "total_fF": 52.12,
+  "to_gnd_fF": 11.97,
+  "to_other_nets_fF": 28.68,
+  "to_internal_fF": 11.47,
+  "top_coupled": {
+   "out": 10.32,
+   "vdda": 5.98,
+   "vin": 3.14
+  }
+ },
+ "t": {
+  "node": "tg_x0p5_mf_4/b",
+  "total_fF": 23.16,
+  "to_gnd_fF": 7.22,
+  "to_other_nets_fF": 15.94,
+  "to_internal_fF": 0.0,
+  "top_coupled": {
+   "b": 5.71,
+   "g": 2.24,
+   "vdda": 2.12
+  }
+ },
+ "g": {
+  "node": "g",
+  "total_fF": 97.36,
+  "to_gnd_fF": 20.99,
+  "to_other_nets_fF": 32.96,
+  "to_internal_fF": 43.4,
+  "top_coupled": {
+   "out": 25.6,
+   "t": 2.24,
+   "p1b": 2.07
+  }
+ },
+ "out": {
+  "node": "out",
+  "total_fF": 116.1,
+  "to_gnd_fF": 57.07,
+  "to_other_nets_fF": 40.88,
+  "to_internal_fF": 18.15,
+  "top_coupled": {
+   "g": 25.6,
+   "vcm": 10.32,
+   "vdda": 2.27
+  }
+ },
+ "b": {
+  "node": "tg_x0p5_mf_5/b",
+  "total_fF": 43.88,
+  "to_gnd_fF": 25.16,
+  "to_other_nets_fF": 18.72,
+  "to_internal_fF": 0.0,
+  "top_coupled": {
+   "t": 5.71,
+   "dac": 2.31,
+   "vin": 1.99
+  }
+ },
+ "dac": {
+  "node": "tg_x0p5_mf_2/a",
+  "total_fF": 16.46,
+  "to_gnd_fF": 2.92,
+  "to_other_nets_fF": 13.54,
+  "to_internal_fF": 0.0,
+  "top_coupled": {
+   "vrn": 4.26,
+   "b": 2.31,
+   "vrp": 2.21
+  }
+ },
+ "vin": {
+  "node": "vin",
+  "total_fF": 10.23,
+  "to_gnd_fF": 2.15,
+  "to_other_nets_fF": 7.93,
+  "to_internal_fF": 0.15,
+  "top_coupled": {
+   "vcm": 3.14,
+   "b": 1.99,
+   "vdda": 0.78
+  }
+ },
+ "vrp": {
+  "node": "vrp",
+  "total_fF": 13.75,
+  "to_gnd_fF": 1.08,
+  "to_other_nets_fF": 11.97,
+  "to_internal_fF": 0.71,
+  "top_coupled": {
+   "vrn": 6.02,
+   "dac": 2.21,
+   "p2": 0.95
+  }
+ },
+ "vrn": {
+  "node": "vrn",
+  "total_fF": 16.27,
+  "to_gnd_fF": 1.74,
+  "to_other_nets_fF": 14.37,
+  "to_internal_fF": 0.17,
+  "top_coupled": {
+   "vrp": 6.02,
+   "dac": 4.26,
+   "vcm": 1.02
+  }
+ }
+}

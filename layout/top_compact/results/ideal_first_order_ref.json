@@ -1,0 +1,32 @@
+{
+ "-60": {
+  "sndr_min": -8.0,
+  "sndr_median": -3.8,
+  "sndr_max": -0.3,
+  "noise_dBFS_median": -51.3
+ },
+ "-40": {
+  "sndr_min": 11.3,
+  "sndr_median": 13.4,
+  "sndr_max": 25.5,
+  "noise_dBFS_median": -53.6
+ },
+ "-20": {
+  "sndr_min": 37.0,
+  "sndr_median": 43.1,
+  "sndr_max": 52.7,
+  "noise_dBFS_median": -63.1
+ },
+ "-6": {
+  "sndr_min": 51.4,
+  "sndr_median": 58.2,
+  "sndr_max": 63.9,
+  "noise_dBFS_median": -64.2
+ },
+ "-3": {
+  "sndr_min": 59.1,
+  "sndr_median": 63.2,
+  "sndr_max": 66.2,
+  "noise_dBFS_median": -66.2
+ }
+}

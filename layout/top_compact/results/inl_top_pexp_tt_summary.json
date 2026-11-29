@@ -1,0 +1,22 @@
+{
+ "points": 17,
+ "meas_cycles": 512,
+ "vin_range_V": [
+  -0.78,
+  0.78
+ ],
+ "slope_codes_per_V": 634.7410759175468,
+ "ideal_slope": 640.0,
+ "gain_error_pct": -0.8217068878833111,
+ "offset_LSB10": -1.058823529411825,
+ "inl_lsq_max_LSB": 1.9607843137252985,
+ "inl_lsq_pp_LSB": 3.3529411764702104,
+ "inl_endpoint_max_LSB": 2.0000000000001137,
+ "dnl_step_max_LSB": 0.032258064516129004,
+ "dnl_step_size_LSB": 62.0,
+ "measurement_resolution_LSB": 2.0,
+ "integrator_out_V": [
+  0.8153820489930239,
+  2.335165992115355
+ ]
+}

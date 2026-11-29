@@ -1,0 +1,132 @@
+timestamp 1623994624
+version 8.3
+tech sky130A
+style ngspice()
+scale 1000 1 500000
+resistclasses 4400000 2200000 950000 3050000 120000 197000 114000 191000 120000 197000 114000 191000 48200 319800 2000000 48200 48200 12800 125 125 47 47 29 5
+use sky130_fd_pr__pfet_g5v0d10v5_MXRB4E hp 1 0 0 0 1 6764
+use sky130_fd_pr__pfet_g5v0d10v5_JZRWPF mp 1 0 0 0 1 4675
+use sky130_fd_pr__nfet_g5v0d10v5_ET2AWD mn 1 0 0 0 1 2600
+use sky130_fd_pr__nfet_g5v0d10v5_7LT2GF hn 1 0 0 0 1 571
+node "en" 0 38.4814 -113 922 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2312 204 0 0 0 0 0 0 0 0 0 0
+node "m1_n356_722#" 3 1126.02 -356 722 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 25600 1280 454400 5024 0 0 0 0 0 0 0 0
+node "vcm" 7 2061.91 -1185 4437 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 101360 3912 724880 7880 0 0 0 0 0 0 0 0
+node "enb" 0 38.4814 -113 7186 m1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 2312 204 0 0 0 0 0 0 0 0 0 0
+node "gnd" 83 3278.65 -499 1004 li 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 39200 1120 41600 1600 1368040 17358 0 0 0 0 0 0 0 0
+node "li_n1326_5124#" 23 3115.18 -1326 5124 li 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 19600 560 72000 3360 1740720 17232 0 0 0 0 0 0 0 0
+node "vdda" 18 1889.27 -971 7268 li 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 19600 560 46400 2080 740720 8032 0 0 0 0 0 0 0 0
+substrate "VSUBS" 0 0 -1073741817 -1073741817 space 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0
+cap "li_n1326_5124#" "vdda" 242.368
+cap "li_n1326_5124#" "vcm" 388.255
+cap "li_n1326_5124#" "enb" 0.334704
+cap "vdda" "enb" 7.94166
+cap "gnd" "vcm" 3.73158
+cap "gnd" "m1_n356_722#" 167.168
+cap "gnd" "en" 0.480218
+cap "m1_n356_722#" "en" 10.3824
+cap "hn/S3" "hn/a_287_n313#" 569.605
+cap "hn/S3" "hn/G" 179.747
+cap "hn/a_287_n313#" "hn/G" 226.386
+cap "hn/a_287_n313#" "mn/D" 0.137896
+cap "hn/a_287_n313#" "mn/G" 2.08673
+cap "hn/G" "mn/D" 0.523508
+cap "hn/G" "mn/G" 9.68733
+cap "hn/B" "hn/a_287_n313#" 36.5139
+cap "hn/B" "hn/G" 0.140202
+cap "hn/a_287_n313#" "hn/G" 85.9478
+cap "hn/a_287_n313#" "hn/S3" 9.67729
+cap "hn/G" "mn/G" 0.0566503
+cap "mn/G" "hn/S3" 2.27717
+cap "mn/G" "hn/a_287_n313#" 128.112
+cap "mn/G" "hn/G" 10.0986
+cap "hn/S3" "hn/a_287_n313#" 22.0779
+cap "hn/S3" "hn/G" 0.768662
+cap "mn/G" "hn/B" 0.0041112
+cap "mn/G" "hn/a_287_n313#" 7.24242
+cap "mn/G" "hn/G" 0.0566694
+cap "hn/B" "hn/a_287_n313#" 39.6877
+cap "hn/a_287_n313#" "hn/G" 0.694738
+cap "mp/S3" "mn/G" 0.777841
+cap "mp/S4" "mn/G" 168.641
+cap "mp/S4" "mn/B" 14.0127
+cap "mn/G" "mn/B" 104.572
+cap "mn/G" "mn/S" 4.09304
+cap "mp/S4" "mn/G" 0.0889519
+cap "mp/S4" "mn/B" 3.7165
+cap "mp/S4" "mn/S" 0.129941
+cap "mn/G" "mn/B" 1.52828
+cap "mn/G" "mn/S" 0.394652
+cap "mn/B" "mn/S" 0.412174
+cap "mp/S3" "mn/D" 40.1885
+cap "mp/S4" "hp/B" 21.9565
+cap "mp/S4" "mn/D" 1427.65
+cap "mp/S4" "hp/G" 0.804803
+cap "mp/S4" "hp/S9" 0.0200588
+cap "hp/B" "mn/D" 13.3597
+cap "mn/D" "hp/G" 20.5768
+cap "mn/D" "hp/S9" 0.183741
+cap "mn/D" "mn/B" 2.17773
+cap "mn/D" "mn/S" 0.0532988
+cap "mp/S4" "hp/B" 14.8742
+cap "mp/S4" "mn/D" 784.136
+cap "mp/S4" "hp/G" 0.437972
+cap "mp/S4" "hp/S9" 0.0140196
+cap "hp/B" "mn/D" 9.31431
+cap "mn/D" "hp/G" 11.2148
+cap "mn/D" "hp/S9" 0.122494
+cap "mn/D" "mn/B" 1.49097
+cap "mn/D" "mn/S" 0.48971
+cap "mp/S4" "hp/S9" 893.558
+cap "mp/S4" "mp/D4" 0.0140196
+cap "mp/S4" "mp/G" 1.67411
+cap "mp/S4" "hp/G" 604.147
+cap "hp/S9" "hp/G" 110.287
+cap "mp/D4" "hp/G" 0.0612469
+cap "mp/G" "hp/G" 20.5745
+cap "mp/S4" "hp/S9" 534.489
+cap "mp/S4" "mp/G" 1.38591
+cap "mp/S4" "hp/G" 309.966
+cap "hp/S9" "hp/G" 63.8201
+cap "mp/D4" "hp/G" 0.0612469
+cap "mp/G" "hp/G" 11.4046
+cap "hp/S9" "hp/a_761_n375#" 258.731
+cap "hp/S9" "hp/G" 222.719
+cap "hp/a_761_n375#" "hp/G" 8.83549
+cap "hp/S9" "hp/a_761_n375#" 134.377
+cap "hp/S9" "hp/G" 122.203
+cap "hp/a_761_n375#" "hp/G" 4.96285
+merge "hp/a_761_n375#" "hp/D8" -2966.22 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5644 -400 -33120 -2268 0 0 0 0 0 0 0 0 0 0
+merge "hp/D8" "hp/D6"
+merge "hp/D6" "hp/D4"
+merge "hp/D4" "hp/D2"
+merge "hp/D2" "hp/D0"
+merge "hp/D0" "mp/S4"
+merge "mp/S4" "mp/S3"
+merge "mp/S3" "mp/S1"
+merge "mp/S1" "mp/B"
+merge "mp/B" "li_n1326_5124#"
+merge "hp/G" "enb" -116.805 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2312 -204 0 0 0 0 0 0 0 0 0 0
+merge "hp/VSUBS" "mp/VSUBS" -532.413 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -11288 -800 -7360 -504 0 0 0 0 0 0 0 0 0 0
+merge "mp/VSUBS" "hn/S3"
+merge "hn/S3" "hn/S1"
+merge "hn/S1" "hn/B"
+merge "hn/B" "mn/B"
+merge "mn/B" "VSUBS"
+merge "VSUBS" "gnd"
+merge "hn/a_287_n313#" "hn/D2" -405.128 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -14720 -1008 0 0 0 0 0 0 0 0 0 0
+merge "hn/D2" "hn/D0"
+merge "hn/D0" "mn/S"
+merge "mn/S" "m1_n356_722#"
+merge "mp/D4" "mp/D2" -1137.5 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -17480 -1340 0 0 0 0 0 0 0 0 0 0
+merge "mp/D2" "mp/D0"
+merge "mp/D0" "mn/G"
+merge "mn/G" "mp/G"
+merge "mp/G" "mn/D"
+merge "mn/D" "vcm"
+merge "hn/G" "en" -63.4875 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2312 -204 0 0 0 0 0 0 0 0 0 0
+merge "hp/B" "hp/S9" -1705.09 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -5644 -400 -18400 -1260 0 0 0 0 0 0 0 0 0 0
+merge "hp/S9" "hp/S7"
+merge "hp/S7" "hp/S5"
+merge "hp/S5" "hp/S3"
+merge "hp/S3" "hp/S1"
+merge "hp/S1" "vdda"

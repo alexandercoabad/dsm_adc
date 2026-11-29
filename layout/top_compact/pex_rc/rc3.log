@@ -1,0 +1,170 @@
+
+Magic 8.3 revision 704 - Compiled on Wed Nov 18 18:56:07 PST 2026.
+Starting magic under Tcl interpreter
+Using the terminal as the console.
+WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime issues [rlim_cur=20000]
+Using NULL graphics device.
+Could not find file 'sky130A.tech' in any of these directories:
+         . $CAD_ROOT/magic/sys $CAD_ROOT/magic/sys/current
+Failed to load technology "sky130A"
+Processing system .magicrc file
+Switching to WIRING tool.
+Switching to NETLIST tool.
+Switching to PICK tool.
+Switching to BOX tool.
+Sourcing design .magicrc for technology sky130A ...
+2 Magic internal units = 1 Lambda
+Input style sky130(): scaleFactor=2, multiplier=2
+The following types are not handled by extraction and will be treated as non-electrical types:
+    ubm 
+Scaled tech values by 2 / 1 to match internal grid scaling
+Loading sky130A Device Generator Menu ...
+Loading "rc3.tcl" from command line.
+Warning: Calma reading is not undoable!  I hope that's OK.
+Library written using GDS-II Release 6.0
+Library name: LIB
+Reading "sky130_fd_pr__nfet_g5v0d10v5_XDK3YF".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_5P4MW7".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_8T3SAF".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_7N2TME".
+Reading "sky130_fd_pr__cap_mim_m3_1_JS2Y8Z".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_Z77CMW".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_2PPV84".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_YJRXUS".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_RQVLVT".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_C8JDP9".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_4L8FHD".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_9HGTJJ".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_FKTA3B".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_2PPV84$1".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_HKK92S".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_KYRSGX".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_YJRXUS$1".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_WB2VJZ".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_9BDQA4".
+Reading "sky130_fd_pr__cap_mim_m3_1_MHCNCU".
+Reading "sky130_fd_pr__cap_mim_m3_1_64QFDR".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_P2LHF6".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_P7LTMB".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_QUWD6C".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_FKTA3B$1".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_99RJQ2".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_7LT2GF".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_ET2AWD".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_JZRWPF".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_MXRB4E".
+Reading "sky130_fd_pr__pfet_g5v0d10v5_2GJDY8".
+Reading "sky130_fd_pr__nfet_g5v0d10v5_NQQZ82".
+Reading "ota_core".
+Reading "cap_array".
+Reading "comp_compact".
+Reading "clkgen".
+Reading "vcm_replica".
+Reading "tg_x0p5_mf".
+Reading "dsm_top".
+CIF file read warning: CIF style sky130(): units rescaled by factor of 5 / 1
+Warning:  Extract option "do unique" disabled because "extract unique" was run.
+Processing dsm_top_flat3
+Extracting dsm_top_flat3 into dsm_top_flat3.ext:
+Processing cell dsm_top_flat3 for resistance extraction.
+Extracting clk
+Extracting clkgen_0.cc
+Extracting clkgen_0.n_a1.D
+Extracting clkgen_0.n_a1.G
+Extracting clkgen_0.n_b1.D
+Extracting clkgen_0.n_b1.G
+Extracting clkgen_0.n_cb.G
+Extracting clkgen_0.n_cn.S1
+Extracting clkgen_0.n_e2.G
+Extracting clkgen_0.n_n1.G0
+Extracting clkgen_0.p_n1.S1
+Extracting clkgen_0.p_n2.S1
+Extracting comp_compact_0.n_tail.D
+Extracting comp_compact_0.n_x4.S
+Extracting comp_compact_0.p_b1.G0
+Extracting comp_compact_0.p_b2.G0
+Extracting comp_compact_0.p_cs1.G0
+Extracting comp_compact_0.p_cs1.S1
+Extracting comp_compact_0.p_cs2.G0
+Extracting comp_compact_0.p_cs2.S1
+Extracting comp_compact_0.p_rs2.D0
+Extracting comp_compact_0.p_x.D0
+Extracting comp_compact_0.p_x.G0
+Extracting g
+Extracting gnd
+Extracting ota_core_0.hp.D30
+Extracting ota_core_0.mn.S1
+Extracting out
+Extracting q
+Extracting qb
+Extracting tg_x0p5_mf_2.a
+Extracting tg_x0p5_mf_3.en
+Extracting tg_x0p5_mf_3.enb
+Extracting tg_x0p5_mf_4.b
+Extracting tg_x0p5_mf_4.en
+Extracting tg_x0p5_mf_4.enb
+Extracting tg_x0p5_mf_5.b
+Extracting tg_x0p5_mf_5.en
+Extracting tg_x0p5_mf_5.enb
+Extracting vcm
+Extracting vcm_replica_0.hp.D0
+Extracting vcm_replica_0.mn.S
+Extracting vdda
+Extracting vin
+Extracting vrn
+Extracting vrp
+Total Nets: 56
+Nets extracted: 46 (0.821429)
+Nets output: 33 (0.589286)
+exttosim finished.
+Note:  This option has been deprecated and is unused.
+Extracting clk
+Extracting clkgen_0.cc
+Extracting clkgen_0.n_a1.D
+Extracting clkgen_0.n_a1.G
+Extracting clkgen_0.n_b1.D
+Extracting clkgen_0.n_b1.G
+Extracting clkgen_0.n_cb.G
+Extracting clkgen_0.n_cn.S1
+Extracting clkgen_0.n_e2.G
+Extracting clkgen_0.n_n1.G0
+Extracting clkgen_0.p_n1.S1
+Extracting clkgen_0.p_n2.S1
+Extracting comp_compact_0.n_tail.D
+Extracting comp_compact_0.n_x4.S
+Extracting comp_compact_0.p_b1.G0
+Extracting comp_compact_0.p_b2.G0
+Extracting comp_compact_0.p_cs1.G0
+Extracting comp_compact_0.p_cs1.S1
+Extracting comp_compact_0.p_cs2.G0
+Extracting comp_compact_0.p_cs2.S1
+Extracting comp_compact_0.p_rs2.D0
+Extracting comp_compact_0.p_x.D0
+Extracting comp_compact_0.p_x.G0
+Extracting g
+Extracting gnd
+Extracting ota_core_0.hp.D30
+Extracting ota_core_0.mn.S1
+Extracting out
+Extracting q
+Extracting qb
+Extracting tg_x0p5_mf_2.a
+Extracting tg_x0p5_mf_3.en
+Extracting tg_x0p5_mf_3.enb
+Extracting tg_x0p5_mf_4.b
+Extracting tg_x0p5_mf_4.en
+Extracting tg_x0p5_mf_4.enb
+Extracting tg_x0p5_mf_5.b
+Extracting tg_x0p5_mf_5.en
+Extracting tg_x0p5_mf_5.enb
+Extracting vcm
+Extracting vcm_replica_0.hp.D0
+Extracting vcm_replica_0.mn.S
+Extracting vdda
+Extracting vin
+Extracting vrn
+Extracting vrp
+Total Nets: 56
+Nets extracted: 46 (0.821429)
+Nets output: 33 (0.589286)
+exttospice finished.
