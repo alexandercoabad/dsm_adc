@@ -30,7 +30,8 @@ Entry to the SMACD 2027 Open-Source Design Challenge. Tiny Tapeout design `tt_um
 | Netgen flat LVS vs the composed schematic | match, 5577 devices, 2802 nets; 6 fault-injected references fail as they must | `layout/tile2x2/lvs/` |
 | Closed loop, extracted modulator, 3 DC levels, 16 counted bits | density 0.500 / 0.688 / 0.250 = ideal at tt (vcm 1.631 V), ss 125 C 3.0 V (1.512 V), ff -40 C 3.6 V (1.767 V) | `layout/tile2x2/pex/loop_tile_*.json` |
 | Power-up without bias element, g = 0 V and 3.3 V at t = 0 | recovers; g range 1.51-1.75 V in both | `layout/tile2x2/pex/psr_tile_*.json` |
-| Sine SNDR, extracted tile modulator, tt, 4096 samples, 0.4 V at 1.75 kHz | {{SNDR}} | `layout/tile2x2/pex/results/` |
+| Sine SNDR, extracted tile modulator, 4096 samples, 0.4 V (-6 dBFS) at 1.75 kHz, 4 kHz band | tt 56.39 dB with junction areas / 58.84 dB without (areas alone move it by about 2 dB); ss 125 C 3.0 V 51.68 dB; ff -40 C 3.6 V 58.60 dB (with areas; no matched control without areas at ss/ff). Testbench adds a 10 Gohm out-g path (`SNDR_NOTES.md`) | `layout/tile2x2/pex/results/`, `SNDR_NOTES.md` |
+| xschem schematics | top + 7 analog blocks at transistor level, decimator as a symbol; generated from the verified netlists, 119 devices and 14 top-level instances re-checked against the SPICE (xschem itself not run) | `schem/xschem/` |
 
 Method and limits of the tile extraction (`layout/tile2x2/pex/README.md`): Magic flat extraction of `tile.gds` with the decimator and level shifters removed, coupling and substrate capacitance, no wire resistance, 297 fF of Cs/Ci plate overlap removed (it is inside the MIM device models), 417 couplings < 1 fF lumped to ground, 1843 fF total (wip90 extraction: 1599 fF). It is not a sign-off RC extraction. Single-run SNDR varies by several dB with junction-area handling and start phase (the wip90 study moved it 56.7 to 60.2 dB), so do not rank results that differ by a few dB. The thesis INL/DNL are not compared.
 
