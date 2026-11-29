@@ -26,6 +26,6 @@ def run(kind='pexp', corner='tt', temp=27, vdd=3.3, N=4096, A=0.4, vref=0.8, f=1
     return dict(kind=kind, corner=corner, temp=temp, vdd=vdd, N=N, amp_V=A, fin_Hz=fin, band_bins=band, sndr_dB=round(float(s), 2), mean_density=round(float(np.mean(bits)), 4)), bits
 if __name__ == '__main__':
     kind = sys.argv[1]; c = sys.argv[2] if len(sys.argv) > 2 else 'tt'; temp = float(sys.argv[3]) if len(sys.argv) > 3 else 27; vdd = float(sys.argv[4]) if len(sys.argv) > 4 else 3.3; N = int(sys.argv[5]) if len(sys.argv) > 5 else 4096
-    r, bits = run(kind, c, temp, vdd, N, fin_bin=int(os.environ.get('FINBIN', '7'))); print(json.dumps(r))
+    r, bits = run(kind, c, temp, vdd, N); print(json.dumps(r))
     os.makedirs(os.path.join(HERE, 'results'), exist_ok=True)
     json.dump(r, open(os.path.join(HERE, 'results', f'top_sndr_{kind}_{c}' + ('' if DIV == 50 else f'_dt{DIV}') + os.environ.get('TAG', '') + '.json'), 'w')); open(os.path.join(HERE, 'results', f'top_bits_{kind}_{c}' + ('' if DIV == 50 else f'_dt{DIV}') + os.environ.get('TAG', '') + '.txt'), 'w').write(''.join('1' if x else '0' for x in bits))

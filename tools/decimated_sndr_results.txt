@@ -1,0 +1,7 @@
+top_bits_pexn_tt_r1e10.txt         codes 30  amplitude 216 codes  decimated SNDR 54.7 dB
+top_bits_pexp_tt_r1e10.txt         codes 30  amplitude 216 codes  decimated SNDR 54.9 dB
+top_bits_rcs0_tt_r1e10.txt         codes 30  amplitude 215 codes  decimated SNDR 50.9 dB
+top_bits_rcs_tt_r1e10.txt          codes 30  amplitude 216 codes  decimated SNDR 50.7 dB
+top_bits_rcsn_tt_r1e10.txt         codes 30  amplitude 217 codes  decimated SNDR 52.9 dB
+top_bits_pexp_tt_bin9.txt          codes 30  amplitude 194 codes  decimated SNDR 52.5 dB
+top_bits_pexp_tt_bin11.txt         codes 30  amplitude 169 codes  decimated SNDR 49.3 dB
