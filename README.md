@@ -141,7 +141,7 @@ Deadlines from the call: submit by **19 Feb 2027**; camera-ready and DOI by **30
 
 | # | Plan | Why | Effort | State |
 |---|---|---|---|---|
-| 1 | Fill the paper placeholder (repository URL; affiliation and email are filled) and rebuild `paper/main.pdf` | The paper cannot be submitted with TODO text | 15 min | done 29 Nov: URL in the paper (rebuild once more before submitting) |
+| 1 | Fill the paper placeholder (repository URL; affiliation and email are filled) and rebuild `paper/paper_main.pdf` | The paper cannot be submitted with TODO text | 15 min | done 29 Nov: URL in the paper (rebuild once more before submitting) |
 | 2 | Push this repository public; clean-clone test (`make reproduce`, `make layout-*`, `tools/collect_signoff.py`) from the public URL | A repository without a public URL cannot win; judges score reproducibility | 1 h | open |
 | 3 | CI workflow that runs `make reproduce` and the DRC/LVS summary; pin the tool versions in a container recipe | Checklist items still unchecked; judges score pinned versions | 2-3 h | written (`.github/workflows/ci.yml`, `Dockerfile`), never run on GitHub or built; omits adc_top (needs the sky130_fd_sc_hd cell library) |
 | 4 | Post-layout simulation with wire resistance (RC extraction of the modulator) at tt/ss/ff | Today only wiring capacitance is simulated; this is the largest honest gap in "post-layout" | about 1 day (extraction) + about 3 h per corner for the 4096-sample SNDR | tt done 24-25 Nov: matched pair 56.71 dB (C only) vs 56.78 dB (with wire R), effect < 0.1 dB; ss/ff and the full 7170-R netlist open |
@@ -154,7 +154,7 @@ Deadlines from the call: submit by **19 Feb 2027**; camera-ready and DOI by **30
 Order of work and what each step must not break:
 - Items 1-3 are the submission minimum and should be finished by mid-January 2027.
 - Items 4-6 change the post-layout numbers; if any SNDR, INL or audio result moves, update `layout/top_compact/AUDIO.md`, this README and the paper together, keep the old results in a dated subfolder, and report both.
-- `layout/top_compact_verified/` and `layout/adc_top_verified/` keep the previous floorplan with its own results; do not delete them before the paper and README agree on one set of numbers.
+- The earlier floorplans (`layout/top/`, `layout/top_compact_verified/`, `layout/adc_top_verified/`, `layout/adc_top_below/`) are **not included in this repository** (they are in the wip90/wip91 archive); numbers quoted for them in this README and in `layout/README.md` are history, not reproducible from here.
 - Nothing in this list is silicon-proven; the README must keep saying so.
 
 ## Checklist against the challenge requirements
