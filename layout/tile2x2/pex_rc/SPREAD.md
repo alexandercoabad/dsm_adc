@@ -12,3 +12,13 @@ One netlist varies by about 1 dB across tones, so the 48.5 to 58.8 dB spread bet
 ## Time-step sensitivity (30 Nov 2026)
 Tile netlist `pexp`, TT, 4096 samples, 10 GOhm path: the bitstream at a time step of T/25 is identical (0 of 4096 bits differ) to the T/50 run (56.39 dB), so the SNDR is not limited by the step size between these two.
 A finer T/100 could not be run: ngspice stopped at 1.518 ms of 4.06 ms ("timestep too small") with reltol 1e-4 and again with 1e-5; reltol 1e-5 plus abstol 1e-13 stopped at 35 us. The 10 dB spread between the netlist variants is therefore not an artefact of the step size in the tested range, but a finer-step or tighter-tolerance confirmation was not possible.
+
+## Resolution of the wire-resistance question (30 Nov)
+
+Single runs cannot resolve it, and this repo does not claim they do.
+
+- `tools/mc_ideal.py`: an ideal first-order loop (no circuit, same Hann/band analysis as `tb_top_sndr.py`), 300 random start states: mean 56.9 dB, SD 2.7 dB, range 52 to 66 dB. A spread of several dB between netlists is intrinsic to one run.
+- The same pex netlist with real resistors (rcs, 51.8 dB) and with all 604 resistors set to 1 mOhm (rcs0, 48.5 dB) differ in the opposite sense to a resistor penalty; pexp (56.4 dB) vs rcs0 differs by 7.9 dB with no resistor difference.
+- Physical bound: worst signal path RC about 0.1 to 0.18 ns against a 488 ns clock half period.
+
+Conclusion: no measurable effect is expected, but it is a bound and not a measurement.
