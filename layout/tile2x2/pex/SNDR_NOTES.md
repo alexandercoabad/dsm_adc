@@ -13,3 +13,10 @@ Matched pair: 56.39 / 58.84 dB, a 2.4 dB difference from the junction-area assig
 ss, 125 C, 3.0 V, pexp: 51.68 dB (density 0.4968); earlier layout 51.76 dB. No matched pexn control run at ss.
 ff, -40 C, 3.6 V, pexp (time step T/100): 58.60 dB (density 0.499); earlier layout 58.61 dB. No matched pexn control run at ff.
 Reminder from the earlier work (layout/top_compact/pex/README.md): the loop SNDR depends on the junction-area assignment of the extraction by about +-2 dB, so `pexp` and `pexn` are reported together.
+
+## No-resistor runs (30 Nov)
+Tile pexp, TT, no out-g resistor, same bench as the 10 GOhm runs.
+- default solver: stalls at 80.6 us (timestep too small).
+- `SOLVEROPT="trtol=3"`: 2931 of 4160 clocks, out stays 1.0-2.15 V, no drift, then stalls (partial data: results/noleak_trtol3_partial_out.txt).
+- `SOLVEROPT="method=gear"`: all 4160 clocks, SNDR 59.51 dB, density 0.4976 (results/top_sndr_pexp_tt_noleak_gear.json). Single run; the spread between runs is several dB.
+An older run with a 1e13 leak held g at 1.624-1.634 V up to its stall at 3.46 ms. Conclusion: the stall is numerical. Silicon leakage on the node is not modelled.
