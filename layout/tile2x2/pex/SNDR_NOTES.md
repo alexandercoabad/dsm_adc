@@ -29,3 +29,9 @@ An older run with a 1e13 leak held g at 1.624-1.634 V up to its stall at 3.46 ms
 
 ## Tile INL, all 17 points (30 Nov)
 Levels 16, 18, 22 (not converging at the default solver) ran with method=gear, 10 GOhm leak: gain error -0.66 %, max |INL| 2.26 LSB10 (resolution 2 LSB10).
+
+## Idle tone on the tile (30 Nov)
+`tb_tile_quality.py idle_dc` (+3.2 mV DC, no resistor, method=gear): density exactly 0.500, in-band power -223 dBFS, nothing in 0-10 kHz: the loop locks into 0101. Earlier floorplan showed a tone near 5 kHz (-42 dBFS). One input only; other small DC values not run.
+
+## Leak sensitivity (30 Nov; leak_sens.py, 400 clocks, T/25)
+out-g leak 1e12 and 1e14 ohm: the first 400 bits are identical to the 1e10 run (0 differences). The `g_V`/`out_V` fields in the json hold v(out) and the time column (wrdata column mix-up); only the bit comparison is used.
