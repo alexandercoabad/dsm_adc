@@ -14,11 +14,11 @@ bits = open(os.path.join(H, '..', 'pex', 'results', 'top_bits_pexp_tt_r1e10.txt'
 w = np.hanning(n); X = np.abs(np.fft.rfft((xs-xs.mean())*w))**2; f = np.fft.rfftfreq(n, 1/F)/1e3; k = np.argmax(X[2:int(5000*n/F)])+2; sig = X[k-1:k+2].sum()
 ax[1].semilogx(f[1:], 10*np.log10(np.maximum(X[1:], 1e-30)/sig), lw=.5); ax[1].axvline(4, color='k', ls='--', lw=.6); ax[1].set(xlabel='frequency (kHz)', ylabel='dB rel. tone', title='(b) spectrum, $-$6 dBFS, N = 4096', ylim=(-110, 5)); ax[1].grid(alpha=.3)
 ax[1].text(4.6, -100, 'band edge 4 kHz', fontsize=6)
-ref = json.load(open(os.path.join(H, '..', '..', 'top_compact', 'results', 'ideal_first_order_ref.json'))); lv = sorted(int(k) for k in ref); pts = [(-6, 56.39)]
-for case, dB in (('lvl_m40', -40), ('lvl_m20', -20), ('lvl_m3', -3)):
+ref = json.load(open(os.path.join(H, '..', '..', 'top_compact', 'results', 'ideal_first_order_ref.json'))); lv = sorted(int(k) for k in ref); pts = [(-6, 56.39), (-20, 39.4)]  # -20 dBFS: tile, no resistor, Gear solver (separate run by the author, see ../pex/SNDR_NOTES.md)
+for case, dB in (('lvl_m40', -40), ('lvl_m3', -3)):
     fn = R(f'tilequality_{case}.json')
     if os.path.exists(fn): pts.append((dB, json.load(open(fn))['sndr_dB']))
 pts.sort(); print('level points', pts)
 ax[2].fill_between(lv, [ref[str(l)]['sndr_min'] for l in lv], [ref[str(l)]['sndr_max'] for l in lv], color='0.85', label='ideal 1st-order, 12 runs'); ax[2].plot(lv, [ref[str(l)]['sndr_median'] for l in lv], 'k--', lw=.7, label='ideal, median')
-ax[2].plot(*zip(*pts), 'o-', ms=3, lw=.9, label='extracted tile (1 run each)'); ax[2].set(xlabel='input level (dBFS)', ylabel='SNDR, 4 kHz band (dB)', title='(c) SNDR versus level'); ax[2].legend(loc='upper left'); ax[2].grid(alpha=.3)
+ax[2].plot(*zip(*pts), 'o', ms=4, label='extracted tile (1 run each)'); ax[2].set(xlabel='input level (dBFS)', ylabel='SNDR, 4 kHz band (dB)', title='(c) SNDR versus level (2 tile runs)'); ax[2].legend(loc='upper left'); ax[2].grid(alpha=.3)
 fig.tight_layout(pad=0.4, w_pad=0.8); out = os.path.join(H, '..', '..', '..', 'figures', 'paper_results.pdf'); fig.savefig(out); print(out)
