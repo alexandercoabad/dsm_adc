@@ -26,3 +26,6 @@ An older run with a 1e13 leak held g at 1.624-1.634 V up to its stall at 3.46 ms
 
 ## Tile level sweep (30 Nov, no resistor, method=gear, single runs)
 -3 dBFS 62.55 dB; -20 dBFS 39.41 dB; -40 dBFS 8.47 dB (signal -41.84 dBFS). Earlier floorplan: 61.4 / 44.6 / 14.7 dB.
+
+## Tile INL, all 17 points (30 Nov)
+Levels 16, 18, 22 (not converging at the default solver) ran with method=gear, 10 GOhm leak: gain error -0.66 %, max |INL| 2.26 LSB10 (resolution 2 LSB10).
