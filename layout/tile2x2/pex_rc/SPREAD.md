@@ -22,3 +22,6 @@ Single runs cannot resolve it, and this repo does not claim they do.
 - Physical bound: worst signal path RC about 0.1 to 0.18 ns against a 488 ns clock half period.
 
 Conclusion: no measurable effect is expected, but it is a bound and not a measurement.
+
+### Paired 200-clock run (tools/wr_delta.py, 0.4 V, 1.75 kHz, 10 GOhm out-g)
+g (integrator input) with wire R is 2.5 mV above rcs0 (R shorted), constant over the run; rcs0 vs pexp differ by 0.02 mV. v(out) then drifts apart (5 to 40 mV over 28 clocks) as the loop absorbs the offset; bits diverge at clock 29 (rcs vs rcs0) and 57 (rcs0 vs pexp). Bit density 0.680 / 0.675 / 0.675. Reading: an inverter-threshold offset of 0.3 % of Vref from supply IR drop; no settling or gain signature. Limited to 200 clocks, one stimulus.
