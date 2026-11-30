@@ -1,11 +1,11 @@
 """Teaching figure: sine input -> bitstream of the extracted modulator -> decimated code of the CIC2 RTL.
-The bitstream is the real result of the extracted-layout run (layout/top_compact/results/top_bits_pexp_tt.txt: tt, 27 C, 3.3 V,
+The bitstream is the real result of the extracted-layout run (default layout/tile2x2/pex/results/top_bits_pexp_tt_r1e10.txt, tile netlist, 10 GOhm leak; BITS=<file> overrides: tt, 27 C, 3.3 V,
 0.4 V peak sine, fin = 1.75 kHz, 4096 clocks at 1.024 MHz). It is fed to rtl/cic2.v and rtl/cic_adc_out.v under Icarus Verilog.
 usage: python3 tools/demo_waveforms.py   -> figures/demo/demo_waveforms.png, figures/demo/demo_data.csv"""
 import os, subprocess, tempfile, numpy as np
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-bits = np.array([int(c) for c in open(os.path.join(ROOT, 'layout/top_compact/results/top_bits_pexp_tt.txt')).read().strip()])
+bits = np.array([int(c) for c in open(os.environ.get('BITS', os.path.join(ROOT, 'layout/tile2x2/pex/results/top_bits_pexp_tt_r1e10.txt'))).read().strip()])
 N = len(bits); f = 1.024e6; T = 1/f; R = 128; A = 0.4; Vref = 0.8; M = 7; start = 64
 fin = M*f/N
 d = tempfile.mkdtemp()

@@ -1,0 +1,24 @@
+"""Paper results figure for the TILE netlist (tt): (a) INL of the 17-point DC sweep, (b) spectrum of the -6 dBFS sine run, (c) SNDR versus level.
+Inputs: results/inl_tile_pexp_tt_level_*.json (tb_tile_inl.py), ../pex/results/top_bits_pexp_tt_r1e10.txt, results/tilequality_lvl_*.json (tb_tile_quality.py),
+../../top_compact/results/ideal_first_order_ref.json.  usage: plot_paper_fig_tile.py -> ../../../figures/paper_results.pdf  (prints the numbers quoted in the paper)"""
+import os, glob, json, numpy as np, matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+H = os.path.dirname(os.path.abspath(__file__)); R = lambda f: os.path.join(H, 'results', f)
+plt.rcParams.update({'font.size': 7, 'axes.titlesize': 7.5, 'legend.fontsize': 6, 'font.family': 'serif'})
+fig, ax = plt.subplots(1, 3, figsize=(7.2, 2.25))
+d = sorted([json.load(open(f)) for f in glob.glob(R('inl_tile_pexp_tt_level_*.json'))], key=lambda r: r['k'])
+x = np.array([r['vin'] for r in d]); code = 1024*np.array([r['ones_density'] for r in d]); b, a = np.polyfit(x, code, 1); inl = code - (a + b*x); res = 1024/d[0]['meas_cycles']
+print('levels', len(d), 'max |INL| LSB10', round(float(np.abs(inl).max()), 2), 'end-point INL', round(float(inl[0]), 2), round(float(inl[-1]), 2), 'gain error %', round(100*(b*1.6/1024 - 1), 2), 'resolution', res)
+ax[0].axhspan(-res/2, res/2, color='0.88', label=r'$\pm$1 LSB$_{10}$: sweep resolution'); ax[0].plot(x, inl, 'o-', ms=2.5, lw=.8, label='INL vs least-squares line')
+ax[0].set(xlabel='DC input relative to vcm (V)', ylabel='INL (LSB$_{10}$)', title='(a) INL, %d DC levels' % len(d)); ax[0].set_ylim(-3, 3.6); ax[0].legend(loc='upper left'); ax[0].grid(alpha=.3)
+bits = open(os.path.join(H, '..', 'pex', 'results', 'top_bits_pexp_tt_r1e10.txt')).read().strip(); xs = np.array([int(c) for c in bits if c in '01'])*2.0-1; n = len(xs); F = 1.024e6
+w = np.hanning(n); X = np.abs(np.fft.rfft((xs-xs.mean())*w))**2; f = np.fft.rfftfreq(n, 1/F)/1e3; k = np.argmax(X[2:int(5000*n/F)])+2; sig = X[k-1:k+2].sum()
+ax[1].semilogx(f[1:], 10*np.log10(np.maximum(X[1:], 1e-30)/sig), lw=.5); ax[1].axvline(4, color='k', ls='--', lw=.6); ax[1].set(xlabel='frequency (kHz)', ylabel='dB rel. tone', title='(b) spectrum, $-$6 dBFS, N = 4096', ylim=(-110, 5)); ax[1].grid(alpha=.3)
+ax[1].text(4.6, -100, 'band edge 4 kHz', fontsize=6)
+ref = json.load(open(os.path.join(H, '..', '..', 'top_compact', 'results', 'ideal_first_order_ref.json'))); lv = sorted(int(k) for k in ref); pts = [(-6, 56.39)]
+for case, dB in (('lvl_m40', -40), ('lvl_m20', -20), ('lvl_m3', -3)):
+    fn = R(f'tilequality_{case}.json')
+    if os.path.exists(fn): pts.append((dB, json.load(open(fn))['sndr_dB']))
+pts.sort(); print('level points', pts)
+ax[2].fill_between(lv, [ref[str(l)]['sndr_min'] for l in lv], [ref[str(l)]['sndr_max'] for l in lv], color='0.85', label='ideal 1st-order, 12 runs'); ax[2].plot(lv, [ref[str(l)]['sndr_median'] for l in lv], 'k--', lw=.7, label='ideal, median')
+ax[2].plot(*zip(*pts), 'o-', ms=3, lw=.9, label='extracted tile (1 run each)'); ax[2].set(xlabel='input level (dBFS)', ylabel='SNDR, 4 kHz band (dB)', title='(c) SNDR versus level'); ax[2].legend(loc='upper left'); ax[2].grid(alpha=.3)
+fig.tight_layout(pad=0.4, w_pad=0.8); out = os.path.join(H, '..', '..', '..', 'figures', 'paper_results.pdf'); fig.savefig(out); print(out)
