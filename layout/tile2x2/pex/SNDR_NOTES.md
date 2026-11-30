@@ -23,3 +23,6 @@ An older run with a 1e13 leak held g at 1.624-1.634 V up to its stall at 3.46 ms
 
 ## Supply ripple on the tile (30 Nov)
 `tb_tile_quality.py psrr`, no resistor, `method=gear`: 50 mV peak, 2.75 kHz on vdda; ripple tone -64.58 dBFS, PSRR 40.5 dB (0.474 mV input-referred), SNDR 62.3 dB in the same run (single run). Previous floorplan: about 39 dB.
+
+## Tile level sweep (30 Nov, no resistor, method=gear, single runs)
+-3 dBFS 62.55 dB; -20 dBFS 39.41 dB; -40 dBFS 8.47 dB (signal -41.84 dBFS). Earlier floorplan: 61.4 / 44.6 / 14.7 dB.

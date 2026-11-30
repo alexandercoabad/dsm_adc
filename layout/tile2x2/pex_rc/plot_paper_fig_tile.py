@@ -17,13 +17,13 @@ def spec(fn):
 for fn, lab, c in (('top_bits_pexp_tt_r1e10.txt', 'with junction areas, 56.4 dB', 'C0'), ('top_bits_pexn_tt_r1e10.txt', 'without, 58.8 dB', 'C1')):
     f, X = spec(fn); ax[1].semilogx(f[1:], 10*np.log10(np.maximum(X[1:], 1e-30)), lw=.5, color=c, alpha=.85, label=lab)
 ax[1].axvline(4, color='k', ls='--', lw=.6); ax[1].set(xlabel='frequency (kHz)', ylabel='dB rel. tone', title='(b) spectra, N = 4096', ylim=(-110, 5)); ax[1].grid(alpha=.3); ax[1].legend(loc='upper left', fontsize=5.5)
-ref = json.load(open(os.path.join(H, '..', '..', 'top_compact', 'results', 'ideal_first_order_ref.json'))); lv = sorted(int(k) for k in ref); pts = [(-6, 56.39), (-20, 39.4)]  # -20 dBFS: tile, no resistor, Gear solver (separate run by the author, see ../pex/SNDR_NOTES.md)
-for case, dB in (('lvl_m40', -40), ('lvl_m3', -3)):
-    fn = R(f'tilequality_{case}.json')
+ref = json.load(open(os.path.join(H, '..', '..', 'top_compact', 'results', 'ideal_first_order_ref.json'))); lv = sorted(int(k) for k in ref); pts = [(-6, 56.39)]  # -6 dBFS: tile, 10 GOhm leak (top_sndr_pexp_tt_r1e10.json); the other levels: tile, no resistor, Gear solver (../pex/results/tilequality_lvl_*.json)
+for case, dB in (('lvl_m40', -40), ('lvl_m20', -20), ('lvl_m3', -3)):
+    fn = os.path.join(H, '..', 'pex', 'results', f'tilequality_{case}.json')
     if os.path.exists(fn): pts.append((dB, json.load(open(fn))['sndr_dB']))
 pts.sort(); print('level points', pts)
 ax[2].fill_between(lv, [ref[str(l)]['sndr_min'] for l in lv], [ref[str(l)]['sndr_max'] for l in lv], color='0.85', label='ideal 1st-order, 12 runs'); ax[2].plot(lv, [ref[str(l)]['sndr_median'] for l in lv], 'k--', lw=.7, label='ideal, median')
-ax[2].plot(*zip(*pts), 'o', ms=4, label='extracted tile (1 run each)'); ax[2].set(xlabel='input level (dBFS)', ylabel='SNDR, 4 kHz band (dB)', title='(c) SNDR vs level'); ax[2].legend(loc='upper left'); ax[2].grid(alpha=.3)
+ax[2].plot(*zip(*pts), 'o-', ms=3.5, lw=.8, label='extracted tile (1 run each)'); ax[2].set(xlabel='input level (dBFS)', ylabel='SNDR, 4 kHz band (dB)', title='(c) SNDR vs level'); ax[2].legend(loc='upper left'); ax[2].grid(alpha=.3)
 
 # (d) all tile single runs against the spread of an ideal first-order loop (tools/mc_ideal.py, same analysis, random start state)
 ns = {'np': np}; exec(open(os.path.join(H, '..', '..', '..', 'tools', 'mc_ideal.py')).read().split("rng=np.random.default_rng(1)")[0], ns)
