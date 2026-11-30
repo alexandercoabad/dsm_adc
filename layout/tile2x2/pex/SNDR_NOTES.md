@@ -20,6 +20,3 @@ Tile pexp, TT, no out-g resistor, same bench as the 10 GOhm runs.
 - `SOLVEROPT="trtol=3"`: 2931 of 4160 clocks, out stays 1.0-2.15 V, no drift, then stalls (partial data: results/noleak_trtol3_partial_out.txt).
 - `SOLVEROPT="method=gear"`: all 4160 clocks, SNDR 59.51 dB, density 0.4976 (results/top_sndr_pexp_tt_noleak_gear.json). Single run; the spread between runs is several dB.
 An older run with a 1e13 leak held g at 1.624-1.634 V up to its stall at 3.46 ms. Conclusion: the stall is numerical. Silicon leakage on the node is not modelled.
-
-## Supply ripple on the tile (30 Nov)
-`tb_tile_quality.py psrr`, no resistor, `method=gear`: 50 mV peak, 2.75 kHz on vdda; ripple tone -64.58 dBFS, PSRR 40.5 dB (0.474 mV input-referred), SNDR 62.3 dB in the same run (single run). Previous floorplan: about 39 dB.
