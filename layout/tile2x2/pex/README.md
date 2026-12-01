@@ -10,7 +10,7 @@
 | 0 V | 0.50 / 0.75 / 0.25 | 1.12-2.13 V | 1.51-1.75 V |
 | 3.3 V | 0.50 / 0.625 / 0.25 | 1.12-2.12 V | 1.51-1.75 V |
 Both start states end in the same g range as the earlier-floorplan extraction (1.51-1.75 V). The +0.3 V density is 12/16 and 10/16 bits: one counting step (0.0625) either side of the ideal 0.69, so it shows no bias or offset problem but is not a precision figure (SNDR not run on the tile).
-Limits: wiring C only, no wire R, no junction-leak model beyond the PDK, typical corner only; the decimator and level shifters are not in this netlist (their input gate loads on q and ua[4] are missing, as in the earlier-floorplan netlist); total C 1843 fF vs 1599 fF for the earlier-floorplan extraction.
+Limits: wiring C only, no wire R, no junction-leak model beyond the PDK, typical corner only; the decimator and level shifters are not in this netlist (the extracted level shifters were added in a separate run, `gate_loads/`: 59.51 dB, all bits identical; the decimator's own gate load is still not modelled); total C 1843 fF vs 1599 fF for the earlier-floorplan extraction.
 
 ## Closed-loop DC check on the tile netlist (tb_top_loop.py, no bias element, 32 clocks per level, first 16 skipped, 16 counted bits)
 | corner | vcm | density at vin = 0 / +0.3 / -0.4 V (ideal 0.50 / 0.688 / 0.25) | out swing |
