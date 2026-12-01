@@ -10,8 +10,8 @@ This is a testbench choice, not a layout change: the tile has no bias element. 1
 tt, 27 C, 3.3 V, `pexp` (with junction areas): **56.39 dB** (Hann, +-2 bins, band 16 bins = 4 kHz), 57.41 dB with +-3 bins, 56.89 dB with Blackman +-3; bit density 0.4976; peak at bin 7. Files `results/top_sndr_pexp_tt_r1e10.json`, `results/top_bits_pexp_tt_r1e10.txt` (4096 bits), `results/spectrum_pexp_tt.png`. Ran 22:26 to 23:17 (51 min).
 tt, `pexn` (without junction areas): **58.84 dB** (Hann +-2), 58.89 dB (+-3), 59.15 dB (Blackman +-3); density 0.4976. Files `results/*pexn_tt*`, `results/spectrum_tt_pair.png`.
 Matched pair: 56.39 / 58.84 dB, a 2.4 dB difference from the junction-area assignment alone (as in layout/top_compact/pex/README.md, +-2 dB); quote the tile as 57.6 +- 1.2 dB or give both. Analysis choices move each number by up to 1 dB. The earlier layout's matched pair was 60.2 (areas) / 56.7 dB (no areas), so the two layouts agree within that spread.
-ss, 125 C, 3.0 V, pexp: 51.68 dB (density 0.4968); earlier layout 51.76 dB. No matched pexn control run at ss.
-ff, -40 C, 3.6 V, pexp (time step T/100): 58.60 dB (density 0.499); earlier layout 58.61 dB. No matched pexn control run at ff.
+ss, 125 C, 3.0 V, pexp: 51.68 dB (density 0.4968); earlier layout 51.76 dB. Matched pexn control (30 Nov, 10 GOhm, method=gear): 56.25 dB (density 0.4956).
+ff, -40 C, 3.6 V, pexp (time step T/100): 58.60 dB (density 0.499); earlier layout 58.61 dB. Matched pexn control (30 Nov, 10 GOhm, T/100, trtol=3 because default and gear stalled at 0.33 and 2.1-2.8 ms): 55.23 dB (density 0.499).
 Reminder from the earlier work (layout/top_compact/pex/README.md): the loop SNDR depends on the junction-area assignment of the extraction by about +-2 dB, so `pexp` and `pexn` are reported together.
 
 ## No-resistor runs (30 Nov)
@@ -35,3 +35,6 @@ Levels 16, 18, 22 (not converging at the default solver) ran with method=gear, 1
 
 ## Leak sensitivity (30 Nov; leak_sens.py, 400 clocks, T/25)
 out-g leak 1e12 and 1e14 ohm: the first 400 bits are identical to the 1e10 run (0 differences). The `g_V`/`out_V` fields in the json hold v(out) and the time column (wrdata column mix-up); only the bit comparison is used.
+
+## Level-shifter gate loads (30 Nov)
+gate_loads/tile_pex_with_shifters.spice: the tile modulator netlist plus the extracted thick-oxide level shifter (levelshift_ext.spice) on q and on clk, 1.8 V rail, assumed 5 fF (q) and 30 fF (clk) on the shifter outputs. Full 4160-clock run, no resistor, method=gear: 59.51 dB, all 4096 bits identical to the unloaded run. The bench clock is an ideal source, so the clock load has no effect there; the decimator's own wiring and clock tree beyond the assumed capacitances are not modelled.
