@@ -9,3 +9,10 @@ test/sim_build
 test/__pycache__/
 test/results.xml
 test/gate_level_netlist.v
+
+# LaTeX build output (keep paper_main.tex and paper_main.pdf)
+paper/*.aux
+paper/*.log
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.out
