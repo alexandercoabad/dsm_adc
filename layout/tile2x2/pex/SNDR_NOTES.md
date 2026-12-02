@@ -43,4 +43,4 @@ gate_loads/tile_pex_with_shifters.spice: the tile modulator netlist plus the ext
 See layout/tile2x2/pex_rc/wr_stat/README.md: 8 paired tones, mean rcs - rcs0 = +1.57 dB (SE 1.34, 95 % interval -1.6 to +4.8 dB).
 
 ## Source impedance and sf/fs/110 C on the tile (zc_final, 1-2 Dec)
-See CORNERS_SOURCE_Z.md: sf 50.08, fs 51.73, tt 110 C 47.77 dB (lowest of all tile runs, one run, no control); 1 and 10 kOhm in series with vin/vrp/vrn 55.73 and 61.09 dB (Gear; not matched to the trapezoidal baseline 56.39). Single runs.
+See CORNERS_SOURCE_Z.md: sf 50.08, fs 51.73, tt 110 C 47.77 dB (lowest of all tile runs; matched pexn control 46.53 dB with Gear, 2 Dec); 1 and 10 kOhm in series with vin/vrp/vrn 55.73 and 61.09 dB (Gear; matched Gear baseline at ideal sources 59.00 dB, 2 Dec). Single runs.

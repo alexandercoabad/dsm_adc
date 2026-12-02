@@ -11,6 +11,6 @@ Netlist `tile_pex_pruned.spice` (wiring C, junction areas), 4096 samples, 0.4 V 
 | tt, 110 C, 3.3 V | 47.77 dB | default | 0.4963 |
 
 Reading (single runs, no noise or mismatch; the ideal first-order loop alone spans 52-66 dB, SD 2.7 dB, from the start state):
-* Source impedance: 1 and 10 kOhm are inside the run-to-run spread on both sides of the baseline (55.7, 61.1 vs 56.4); no degradation seen. The RC settling (10 kOhm x 2 pF = 20 ns of a 488 ns half period) is small, as expected. The Gear runs are not matched to the trapezoidal baseline; a Gear run at an ideal source was not made.
+* Source impedance: 1 and 10 kOhm are inside the run-to-run spread on both sides of the baseline (55.7, 61.1 vs 56.4); no degradation seen. The RC settling (10 kOhm x 2 pF = 20 ns of a 488 ns half period) is small, as expected. Matched Gear baseline at ideal sources (1 mOhm), added 2 Dec: 59.00 dB, density 0.4976 (`top_sndr_pexp_tt_gearbase_r1e10.json`), so the 1 and 10 kOhm runs are -3.3 and +2.1 dB from it, inside the spread.
 * sf, fs: 4.5-6 dB below tt, like ss (51.7 dB); not a resolved effect on its own.
-* 110 C: 47.8 dB, below the ideal-loop range and the lowest value of all tile runs; consistent with leakage/threshold offset growing with temperature, but one run with no control, so only a likely degradation.
+* 110 C: 47.8 dB, below the ideal-loop range and the lowest value of all tile runs; consistent with leakage/threshold offset growing with temperature, but matched control without junction areas, 2 Dec (Gear, the default solver stalled): 46.53 dB (`top_sndr_pexn_tt_t110n_gear_r1e10.json`). Both netlists are 9-12 dB below tt at 27 C, so the 110 C degradation is real in this model; the cause (leakage, threshold shift) was not isolated.
