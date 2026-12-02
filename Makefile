@@ -71,7 +71,7 @@ layout-adc-top:                          ## combined chip: build, DRC (Magic + K
 	PATH=$(OPENEDA)/magicinst/bin:$$PATH PDK_ROOT=$(OPENEDA)/pdk/share/pdk sh -c 'cd layout/adc_top && klayout -b -r build_adc_top.py && klayout -b -r connectivity_adc.py && ./drc.sh && ./lvs.sh && python3 tb_interface.py'
 
 tile-check:                              ## 2x2 tile signoff: Magic DRC, official KLayout DRC, no-met5 check, flat LVS (5577 devices, 2802 nets) and 6 fault-injection negatives; prints TILE CHECK: PASS/FAIL (about 3 minutes)
-	PATH=$(OPENEDA)/magicinst/bin:$$PATH PDK_ROOT=$(OPENEDA)/pdk/share/pdk sh -c 'cd layout/tile2x2 && ./check_tile.sh'
+	PATH=$(OPENEDA)/magicinst/bin:$$PATH PDK_ROOT=$(OPENEDA)/pdk/share/pdk sh -c 'cd layout/tile2x2 && bash check_tile.sh'
 
 tile-loop: pdk                             ## extracted tile modulator, closed-loop DC check at tt, ss, ff: bit density at three inputs vs ideal (Gear solver: the default trapezoidal solver gives a false 0.875/1.0 at ff, a numerical artifact, see pex/SNDR_NOTES.md; about 3 minutes)
 	for c in tt ss ff; do SOLVEROPT='method=gear trtol=3' SKY130PR=$(SKY130PR) python3 layout/tile2x2/pex/tile_loop.py $$c 27 3.3 || exit 1; done
