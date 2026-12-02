@@ -7,7 +7,7 @@ export SIMTMP   ?= $(CURDIR)/.simtmp
 # where tools/setup_open_pdks.sh installed Magic and the PDK (used by the layout targets)
 OPENEDA       ?= $(HOME)/openeda
 
-.PHONY: reproduce pdk cic synth smoke ideal stepcheck comparator analog-corners layout-tg-mf tg-mf-ron layout-ota layout-mim layout-comp layout-vcm layout-top-compact layout-clkgen layout-levelshift layout-adc-top clean
+.PHONY: reproduce pdk cic synth smoke ideal stepcheck comparator analog-corners layout-tg-mf tg-mf-ron layout-ota layout-mim layout-comp layout-vcm layout-top-compact layout-clkgen layout-levelshift layout-adc-top tile-check tile-loop tile-sndr clean
 reproduce: pdk cic synth smoke ideal   ## everything that runs in a few minutes
 	@echo "reproduce: OK"
 
@@ -69,6 +69,15 @@ layout-top-compact:                              ## analog top level: route, DRC
 
 layout-adc-top:                          ## combined chip: build, DRC (Magic + KLayout), flat LVS with 5 fault injections, interface timing (needs SC_HD_CELLS: sky130_fd_sc_hd cells/ dir, and SKY130PR)
 	PATH=$(OPENEDA)/magicinst/bin:$$PATH PDK_ROOT=$(OPENEDA)/pdk/share/pdk sh -c 'cd layout/adc_top && klayout -b -r build_adc_top.py && klayout -b -r connectivity_adc.py && ./drc.sh && ./lvs.sh && python3 tb_interface.py'
+
+tile-check:                              ## 2x2 tile signoff: Magic DRC, official KLayout DRC, no-met5 check, flat LVS (5577 devices, 2802 nets) and 6 fault-injection negatives; prints TILE CHECK: PASS/FAIL (about 3 minutes)
+	PATH=$(OPENEDA)/magicinst/bin:$$PATH PDK_ROOT=$(OPENEDA)/pdk/share/pdk sh -c 'cd layout/tile2x2 && ./check_tile.sh'
+
+tile-loop: pdk                             ## extracted tile modulator, closed-loop DC check at tt, ss, ff: bit density at three inputs vs ideal (Gear solver: the default trapezoidal solver gives a false 0.875/1.0 at ff, a numerical artifact, see pex/SNDR_NOTES.md; about 3 minutes)
+	for c in tt ss ff; do SOLVEROPT='method=gear trtol=3' SKY130PR=$(SKY130PR) python3 layout/tile2x2/pex/tile_loop.py $$c 27 3.3 || exit 1; done
+
+tile-sndr: pdk                             ## extracted tile, 4096-point SNDR run (no wire R, Gear solver): about 70 minutes, not part of reproduce. Writes results/top_sndr_pexp_tt_remake.json, does not overwrite the shipped run
+	SKY130PR=$(SKY130PR) TAG=_remake python3 layout/tile2x2/pex/tb_top_sndr.py pexp tt 27 3.3 4096
 
 clean:
 	rm -rf .simtmp results/cic/sim.vvp

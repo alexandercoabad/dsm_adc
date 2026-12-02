@@ -49,7 +49,7 @@ Cloned `TinyTapeout/tt-support-tools` (main, commit 21568ef, 16 Nov 2026). The a
 * **Not verified:** `tt-support-tools` has no `ttsky26d` branch (only main and ttsky25a), so I could not confirm this DEF is byte-identical to what `tt-gds-action@ttsky26d` uses. Re-run the action's precheck before trusting pin positions.
 
 ## Skeleton tile (27 Nov 2026, 20:15)
-The GDS action failed with "cannot stat gds/<top>.gds" because `gds/` and `lef/` were empty (`custom_gds` only copies prebuilt files). `layout/tools/make_skeleton.py` (KLayout, `pip install klayout`) now writes a skeleton: boundary 319.24 x 225.76, the 51 template met4 pins, VGND/VDPWR/VAPWR stripes at x = 20, 60, 150 (2 um wide, y 5..220.76), and the decimator placed top-right. **No modulator and no routing**, so LVS/connectivity would fail; it only exercises the pipeline.
+The GDS action failed with "cannot stat gds/<top>.gds" because `gds/` and `lef/` were empty (`custom_gds` only copies prebuilt files). A throw-away KLayout script (not kept in this repo, it was replaced by the routed tile below) wrote a skeleton: boundary 319.24 x 225.76, the 51 template met4 pins, VGND/VDPWR/VAPWR stripes at x = 20, 60, 150 (2 um wide, y 5..220.76), and the decimator placed top-right. **No modulator and no routing**, so LVS/connectivity would fail; it only exercises the pipeline.
 * `dsm_top_nomet5.gds` cannot be dropped in: it is one 320.4 x 129.2 um cell, wider than the tile. It does have sub-cells (clkgen, vcm_replica, 6 x tg_x0p5_mf, cap_array, ota_core, comp_compact) but its top level has about 15,000 met3 and 7,700 met4 routing shapes, so re-placing the sub-cells into the tile needs a re-route (OpenROAD or Magic, not available in the sandbox).
 
 ## Routed tile (28 Nov 2026, 04:30)

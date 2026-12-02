@@ -12,7 +12,7 @@ for (a, b) in ((72, 20), (72, 16), (72, 5), (71, 44)):
     i = l.find_layer(a, b); n = 0 if i is None else pya.Region(t.begin_shapes_rec(i)).count()
     print("layer %d/%d shapes: %d" % (a, b, n))
 P
-klayout -b -r check/m5.py -rd x=1 -rd src=$G 2>&1 | tail -4 || true
+klayout -b -r check/m5.py -rd x=1 -rd src=$G 2>&1 | tail -4 | tee check/m5.out || true
 fi
 if [ $S = all ] || [ $S = klayout ]; then
 klayout -b -r $PDK_ROOT/sky130A/libs.tech/klayout/drc/sky130A_mr.drc -rd input=$G -rd topcell=$TOP -rd report=$PWD/check/klayout.lyrdb -rd feol=true -rd beol=true -rd offgrid=true -rd thr=2 > check/klayout.log 2>&1
@@ -31,7 +31,7 @@ puts "TOPDRC_TOTAL \$n"
 puts [drc listall why]
 quit -noprompt
 T
-(cd check && magic -dnull -noconsole -rcfile $RC drc.tcl < /dev/null > magic_drc.log 2>&1); grep -E "TOPDRC_TOTAL" check/magic_drc.log; fi
+(cd check && magic -dnull -noconsole -rcfile $RC drc.tcl < /dev/null > magic_drc.log 2>&1); grep -E "Total DRC errors found" check/magic_drc.log; fi
 if [ $S = all ] || [ $S = lvs ]; then
 cp ext_tile.tcl check/; sed -i "s#gds read tile.gds#gds read $G#" check/ext_tile.tcl
 (cd check && magic -dnull -noconsole -rcfile $RC ext_tile.tcl < /dev/null > ext.log 2>&1)
@@ -49,4 +49,13 @@ run() { rm -f $2; netgen-lvs -batch lvs "check/tile_flat.spice $TOP" "$1 $TOP" $
 if run lvs/tile_sch.spice check/lvs.out; then echo "LVS: MATCH"; grep -E "Number of (devices|nets)" check/lvs.out | head -2; else echo "LVS: FAIL"; fi
 for r in lvs/ref/neg_*.spice; do n=$(basename $r .spice)
   if run $r check/lvs_$n.out; then echo "negative test $n NOT detected"; else echo "negative test $n detected"; fi; done
+fi
+if [ $S = all ]; then
+  FAIL=0
+  grep -q "shapes: [1-9]" check/m5.out 2>/dev/null && FAIL=1
+  [ "$(grep -c '<item>' check/klayout.lyrdb)" = 0 ] || FAIL=1
+  grep -q "Total DRC errors found: 0" check/magic_drc.log || FAIL=1
+  grep -q "Circuits match uniquely" check/lvs.out || FAIL=1
+  for r in lvs/ref/neg_*.spice; do n=$(basename $r .spice); grep -q "Circuits match uniquely" check/lvs_$n.out && FAIL=1; done
+  if [ $FAIL = 0 ]; then echo "TILE CHECK: PASS"; else echo "TILE CHECK: FAIL"; exit 1; fi
 fi

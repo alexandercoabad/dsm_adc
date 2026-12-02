@@ -5,7 +5,7 @@ Same bench as tb_top_sndr.py (1.024 MHz, N = 4096 + 64 start-up, q sampled 0.4 T
   psrr    : vin, vrp, vrn are FIXED voltages (vcm0 +/- ...), not referenced to the vcm replica, and vdda carries a 50 mV peak sine at bin 11 (2.75 kHz) on top of 3.3 V
 usage: tb_top_quality.py CASE   -> results/quality_<case>.json, results/quality_<case>_bits.txt   (about 50 min each)"""
 import sys, os, json, numpy as np
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, 'common')); import simlib
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'common')); import simlib
 def check_complete(a, so, ncyc, T):
     if a[-1, 0] < ncyc*T*0.999: raise RuntimeError('ngspice stopped early at %.4g of %.4g s:\n%s' % (a[-1, 0], ncyc*T, so[-600:]))
 VREF = 0.8; N = int(os.environ.get('NB', 4096)); START = 64; F = 1.024e6; T = 1/F; VCM0 = 1.631

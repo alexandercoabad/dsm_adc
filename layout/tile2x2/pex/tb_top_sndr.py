@@ -2,7 +2,8 @@
 N = 4096 samples (+ 64 start-up), fin = 7 bins = 1.75 kHz (coherent), Hann window, band 0..4 kHz (OSR 128, as the CIC2 decimator), signal = peak bin +-2, DC and bin 1 excluded from the noise.
 usage: [LEAK=1e10] tb_top_sndr.py pexp|pexn [corner] [temp] [vdd] [N]   -> results/top_sndr_<kind>_<corner>.json ; ~0.7 s per clock cycle on the 2-core cloud machine (about 50 min for N = 4096)"""
 import sys, os, json, numpy as np
-HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', '..', 'common'))   # SMACD common/ (mylib.py, simlib.py); needs SKY130PR = path of skywater-pdk-libs-sky130_fd_pr; import simlib
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.join(HERE, '..', '..', '..', 'common'))   # repo common/ (mylib.py, simlib.py); needs SKY130PR = path of skywater-pdk-libs-sky130_fd_pr
+import simlib
 def check_complete(a, so, ncyc, T):
     if a[-1, 0] < ncyc*T*0.999: raise RuntimeError('ngspice stopped early at %.4g of %.4g s:\n%s' % (a[-1, 0], ncyc*T, so[-600:]))
 def sndr(bits, f, fin_bin, osr=128, amp_ref=None):

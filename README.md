@@ -39,6 +39,10 @@ Method and limits of the tile extraction (`layout/tile2x2/pex/README.md`): Magic
 ```
 cd layout/tile2x2 && klayout -b -r top_route.py   # router (needs layout/blocks/*.gds, included)
 # post-route repair: fix_slits_tile.py, patch_tile.py; LVS: gen_tile_sch.py then lvs/; negative tests: make_neg_tile.py
+make tile-check    # Magic + KLayout DRC, flat LVS, 6 fault-injection negatives -> "TILE CHECK: PASS" (about 3 min)
+make tile-loop     # extracted-netlist closed loop at tt/ss/ff (about 3 min)
+make tile-sndr     # 4096-point SNDR of the extracted tile, about 70 min, writes results/top_sndr_pexp_tt_remake.json
+# CI: .github/workflows/ci.yml runs reproduce, layout-signoff, tile and container jobs (not yet run on GitHub)
 # TT flow: push to GitHub, workflow .github/workflows/gds.yaml (tt-gds-action@ttsky26d)
 ```
 
