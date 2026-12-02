@@ -84,9 +84,11 @@ Tools: Magic 8.3.704, KLayout 0.28 with the official \texttt{sky130A\_mr.drc} de
 \begin{table}[t]\caption{What the repository re-runs}\label{tab:repro}\centering\small
 \begin{tabular}{@{}p{0.40\columnwidth}p{0.54\columnwidth}@{}}\toprule Command & Checks (time)\\\midrule
 \texttt{make reproduce} & CIC bit-exact, synthesis, ideal 57.3/55.2\,dB (minutes)\\
-\texttt{make comparator} & comparator offset, delay (15\,s)\\ \texttt{make analog-corners} & comparator, clock generator, 5 corners (4\,min)\\
-\texttt{make layout-top-compact} & route, DRC, LVS, faults (4\,min)\\ \texttt{make layout-adc-top} & earlier chip DRC, flat LVS, interface\\ tile: \texttt{top\_route.py}, LVS scripts & route, DRC, flat LVS, faults (minutes)\\ GitHub Actions \texttt{gds.yaml} & Tiny Tapeout precheck, 17 tests (4\,min)\\
-extracted SNDR runs & about 1\,h each; scripts, not make targets\\\bottomrule\end{tabular}\end{table}
+\texttt{make comparator}, \texttt{analog-corners} & comparator, clock generator, 5 corners (4\,min)\\
+\texttt{make layout-top-compact}, \texttt{layout-adc-top} & earlier floorplans: route, DRC, LVS, faults (4\,min)\\
+\texttt{make tile-check}, \texttt{tile-loop} & tile DRC, flat LVS, 6 faults; extracted loop at tt/ss/ff (3\,min each)\\
+GitHub Actions \texttt{ci.yml}, \texttt{gds.yaml} & the above; Tiny Tapeout precheck, 17 tests\\
+\texttt{make tile-sndr}, other SNDR runs & 70\,min to about 1\,h each\\\bottomrule\end{tabular}\end{table}
 
 \section{Limitations and Conclusion}
 Audio-band checks (TT, earlier floorplan): SNDR is 44.6\,dB at $-20$\,dBFS and 14.7\,dB at $-40$\,dBFS, and there is no signal response at $-60$\,dBFS. On the tile (no resistor, Gear solver, one run each) SNDR is 62.6\,dB at $-3$\,dBFS, 39.4\,dB at $-20$\,dBFS (noise floor $-59.5$\,dBFS, a spur at the 4\,kHz band edge) and 8.5\,dB at $-40$\,dBFS (signal $-41.8$\,dBFS, i.e.\ 1.8\,dB below the input level), against 61.4, 44.6 and 14.7\,dB on the earlier floorplan; layout or run-to-run spread is not shown. Figure~\ref{fig:res}(c) shows SNDR against input level. At SS (125\,\textdegree C, 3.0\,V) the SNDR at $-6$\,dBFS is 51.8\,dB and at FF 58.6\,dB; the tile netlist gives 51.7 and 58.6\,dB (56.3 and 55.2 without junction areas; single runs, 10\,G$\Omega$ path).

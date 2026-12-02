@@ -1,6 +1,6 @@
 # Plan to a valid SMACD 2027 entry
 
-> **Update 24 Nov 2026:** this plan was written on 18-19 Nov. The whole-ADC GDS, DRC, LVS, extraction and post-layout runs it lists as missing now exist (root `README.md` status and checklist, `reports/layout_signoff/SUMMARY.md`). Still open: public repository, CI workflow, pinned container, wire-resistance and noise/mismatch simulation, paper submission. The table below is the 19 Nov state and is kept for the record.
+> **Update 24 Nov 2026:** this plan was written on 18-19 Nov. The whole-ADC GDS, DRC, LVS, extraction and post-layout runs it lists as missing now exist (root `README.md` status and checklist, `reports/layout_signoff/SUMMARY.md`). Since then (2 Dec 2026) the repository is public and the CI workflow and container have run green on GitHub (run #3). Still open: wire-resistance and noise/mismatch simulation, paper submission. The table below is the 19 Nov state and is kept for the record.
 
 Deadline: **19 Feb 2027** (paper on EasyChair + public repository). Written 18 Nov 2026 (updated 19 Nov): about 13 weeks.
 Source of requirements: the Open-Source Design Challenge call (PDF in the project files). **I could not open the SMACD paper-guidelines page
@@ -15,7 +15,7 @@ from the sandbox, so check the template, EasyChair link and any registration/abs
 | Clean DRC and LVS reports, open tools | Done for every cell and the chip (Magic, official KLayout deck, Netgen, negative tests): `reports/layout_signoff/SUMMARY.md`. Not a foundry sign-off. |
 | Open tools end to end | Yes so far (ngspice, Icarus, Yosys, Python) |
 | Licence: Apache-2.0 / CERN-OHL, docs CC-BY-4.0 | Apache-2.0 present; docs notice added in README |
-| One command / CI that reproduces results (scores points, optional) | `make reproduce`, `make layout-*`, `.github/workflows/ci.yml` and `Dockerfile` written; never run on GitHub or built |
+| One command / CI that reproduces results (scores points, optional) | `make reproduce`, `make layout-*`, `.github/workflows/ci.yml` and `Dockerfile` ran green on GitHub on 2 Dec 2026 (run #3, commit 3d09ec8) |
 | 4-page IEEE paper | Written, 4 pages (`paper/paper_main.tex`); repository URL filled 29 Nov 2026 |
 | Archive with DOI at camera-ready (30 Apr) | Later (Zenodo) |
 
