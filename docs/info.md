@@ -8,4 +8,4 @@ Apply 3.3 V to VAPWR and 1.8 V to VDPWR. Drive ua[4] with a 1.024 MHz, 3.3 V clo
 
 ## External hardware
 
-A bench supply or source for each analog pin (vin, vrp, vrn, vcm, a 3.3 V 1.024 MHz clock). No bias resistor is needed: the integrator input node is internal and sets its own bias (see docs/TT_PORT_NOTES.md).
+A bench supply or source for each analog pin (vin, vrp, vrn, vcm, a 3.3 V 1.024 MHz clock). No bias resistor is used: the integrator input node is internal and floating; in simulation it settles to the same range from both start states and a full-length no-resistor run works with the Gear solver, but its leakage on silicon is not modelled (see docs/TT_PORT_NOTES.md).

@@ -38,3 +38,9 @@ out-g leak 1e12 and 1e14 ohm: the first 400 bits are identical to the 1e10 run (
 
 ## Level-shifter gate loads (30 Nov)
 gate_loads/tile_pex_with_shifters.spice: the tile modulator netlist plus the extracted thick-oxide level shifter (levelshift_ext.spice) on q and on clk, 1.8 V rail, assumed 5 fF (q) and 30 fF (clk) on the shifter outputs. Full 4160-clock run, no resistor, method=gear: 59.51 dB, all 4096 bits identical to the unloaded run. The bench clock is an ideal source, so the clock load has no effect there; the decimator's own wiring and clock tree beyond the assumed capacitances are not modelled.
+
+## Wire-resistance statistic (1-2 Dec)
+See layout/tile2x2/pex_rc/wr_stat/README.md: 8 paired tones, mean rcs - rcs0 = +1.57 dB (SE 1.34, 95 % interval -1.6 to +4.8 dB).
+
+## Source impedance and sf/fs/110 C on the tile (zc_final, 1-2 Dec)
+See CORNERS_SOURCE_Z.md: sf 50.08, fs 51.73, tt 110 C 47.77 dB (lowest of all tile runs, one run, no control); 1 and 10 kOhm in series with vin/vrp/vrn 55.73 and 61.09 dB (Gear; not matched to the trapezoidal baseline 56.39). Single runs.
