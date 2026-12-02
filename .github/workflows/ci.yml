@@ -5,12 +5,14 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - run: find . -name '*.sh' -exec chmod +x {} +   # zip uploads lose the executable bit
       - run: sudo apt-get update && sudo apt-get install -y ngspice iverilog yosys python3-numpy python3-scipy python3-matplotlib
       - run: make reproduce
   layout-signoff:       # builds Magic + Sky130A (about 6 min), then DRC/LVS of every cell
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - run: find . -name '*.sh' -exec chmod +x {} +   # zip uploads lose the executable bit
       - run: sudo apt-get update && sudo apt-get install -y ngspice python3-numpy python3-scipy tcl-dev tk-dev libx11-dev libcairo2-dev libgl1-mesa-dev libglu1-mesa-dev m4 klayout netgen-lvs
       - run: bash tools/setup_open_pdks.sh $HOME/openeda
       - run: |
@@ -21,6 +23,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - run: find . -name '*.sh' -exec chmod +x {} +   # zip uploads lose the executable bit
       - run: sudo apt-get update && sudo apt-get install -y ngspice python3-numpy python3-scipy tcl-dev tk-dev libx11-dev libcairo2-dev libgl1-mesa-dev libglu1-mesa-dev m4 klayout netgen-lvs
       - run: bash tools/setup_open_pdks.sh $HOME/openeda
       - run: make pdk
@@ -29,4 +32,5 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
+      - run: find . -name '*.sh' -exec chmod +x {} +   # zip uploads lose the executable bit
       - run: docker build -t smacd-dsm . && docker run --rm -v $PWD:/work -w /work smacd-dsm make reproduce
