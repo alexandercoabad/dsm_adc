@@ -41,7 +41,7 @@ pinout:
   # Bidirectional pins
   uio[0]: "code[8] (output)"
   uio[1]: "code[9] (output)"
-  uio[2]: ""
+  uio[2]: "code_valid (output)"
   uio[3]: ""
   uio[4]: ""
   uio[5]: ""
