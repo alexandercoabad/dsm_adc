@@ -42,7 +42,7 @@ cd layout/tile2x2 && klayout -b -r top_route.py   # router (needs layout/blocks/
 make tile-check    # Magic + KLayout DRC, flat LVS, 6 fault-injection negatives -> "TILE CHECK: PASS" (about 3 min)
 make tile-loop     # extracted-netlist closed loop at tt/ss/ff (about 3 min)
 make tile-sndr     # 4096-point SNDR of the extracted tile, about 70 min, writes results/top_sndr_pexp_tt_remake.json
-# CI: .github/workflows/ci.yml runs reproduce, layout-signoff, tile and container jobs (run #3 on GitHub, commit 3d09ec8: all four jobs passed, 24 min 48 s)
+# CI: .github/workflows/ci.yml runs reproduce, layout-signoff, tile and container jobs (run #5 on GitHub, commit 9c43f99: all four jobs passed, 11 min; run #3, commit 3d09ec8, also passed)
 # TT flow: push to GitHub, workflow .github/workflows/gds.yaml (tt-gds-action@ttsky26d)
 ```
 
@@ -146,7 +146,7 @@ Deadlines from the call: submit by **19 Feb 2027**; camera-ready and DOI by **30
 | # | Plan | Why | Effort | State |
 |---|---|---|---|---|
 | 1 | Fill the paper placeholder (repository URL; affiliation and email are filled) and rebuild `paper/paper_main.pdf` | The paper cannot be submitted with TODO text | 15 min | done 29 Nov: URL in the paper (rebuild once more before submitting) |
-| 2 | Push this repository public; clean-clone test (`make reproduce`, `make layout-*`, `tools/collect_signoff.py`) from the public URL | A repository without a public URL cannot win; judges score reproducibility | 1 h | open |
+| 2 | Push this repository public; clean-clone test (`make reproduce`, `make layout-*`, `tools/collect_signoff.py`) from the public URL | A repository without a public URL cannot win; judges score reproducibility | 1 h | done: public at https://github.com/alexandercoabad/dsm_adc (opens logged out); the CI jobs run on a clean checkout of it: `make reproduce`, `make layout-*` + `tools/collect_signoff.py`, the tile checks and the container build all passed in run #5 (commit 9c43f99, 3 Dec 2026) |
 | 3 | CI workflow that runs `make reproduce` and the DRC/LVS summary; pin the tool versions in a container recipe | Checklist items still unchecked; judges score pinned versions | 2-3 h | done: `.github/workflows/ci.yml` and `Dockerfile` ran on GitHub (run #3, commit 3d09ec8, reproduce / layout-signoff / tile / container all green); omits adc_top (needs the sky130_fd_sc_hd cell library); base image digest not pinned |
 | 4 | Post-layout simulation with wire resistance (RC extraction of the modulator) at tt/ss/ff | Today only wiring capacitance is simulated; this is the largest honest gap in "post-layout" | about 1 day (extraction) + about 3 h per corner for the 4096-sample SNDR | tt done 24-25 Nov: matched pair 56.71 dB (C only) vs 56.78 dB (with wire R), effect < 0.1 dB; ss/ff and the full 7170-R netlist open |
 | 5 | Supply-ripple case | Only a gap in the audio-use checks | 2-3 h | done on the tile (30 Nov): 40.5 dB at 2.75 kHz, no resistor, Gear solver (`layout/tile2x2/pex/results/tilequality_psrr.json`) |
