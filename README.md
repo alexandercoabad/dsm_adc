@@ -82,7 +82,7 @@ transistor-level FFT verification, the decimator in open RTL, and (planned) layo
 
 ## Related submission, disclosed
 
-The modulator alone (without the decimator and level shifters) was submitted as a block proposal to the Chipalooza Challenge #4 (separate public repository `chipalooza4-dsm-modulator`, closed on 23 Nov 2026). That entry describes the first floorplan (`layout/top/`, 0.061 mm2); this repository contains the later tight floorplan and the integrated chip, which are not part of that entry. `docs/chipalooza4_modulator_proposal/` holds the proposal as submitted.
+The modulator alone (without the decimator and level shifters) was submitted as a block proposal to the Chipalooza Challenge #4 (separate public repository `chipalooza4-dsm-modulator`, closed on 23 Nov 2026); it was not selected to continue. That entry describes the first floorplan (`layout/top/`, 0.061 mm2); this repository contains the later tight floorplan and the integrated chip, which are not part of that entry. `docs/chipalooza4_modulator_proposal/` holds the proposal as submitted.
 
 ## Open tools and PDK
 

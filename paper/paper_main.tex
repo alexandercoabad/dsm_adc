@@ -23,7 +23,7 @@ Few mixed-signal converters come with open layout, open verification and results
 The thesis layout used a unipolar modulator on the filter's supply, with no level shifter; a bipolar modulator could not share its substrate. This work does not solve that case. It addresses a related step: the analog part runs at 3.3\,V, the digital part at 1.8\,V, and thick-oxide level shifters connect the two domains on one substrate.
 The paper contributes (i) a scripted modulator layout with DRC and LVS at block, modulator and tile level; (ii) one Tiny Tapeout tile GDS that holds the modulator, the level shifters and an open-RTL decimator, checked by the Tiny Tapeout precheck; (iii) extracted-layout results for INL, waveforms and audio-band limits; and (iv) a flow in which each claim is tied to a command. Background: the decimator follows Hogenauer's CIC structure~\cite{hog} and the loop follows the standard treatment of first-order modulators~\cite{schreier}.
 The integrator amplifier is the self-biased inverter core of the selectable-gain amplifier of~\cite{v1}, reused with script-modified sizes; the gain-select network is not used.
-I also proposed the modulator alone, with an earlier floorplan, to Chipalooza \#4. Repository: \texttt{github.com/alexandercoabad/dsm\_adc} (DOI at camera-ready).
+Repository: \texttt{github.com/alexandercoabad/dsm\_adc} (DOI at camera-ready).
 
 \begin{table}[t]\caption{Thesis design~\cite{abad} against this work}\label{tab:thesis}\centering\small
 \begin{tabular}{@{}p{0.19\columnwidth}p{0.34\columnwidth}p{0.37\columnwidth}@{}}\toprule & Thesis (2011) & This work\\\midrule
