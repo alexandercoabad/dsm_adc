@@ -7,7 +7,7 @@ export SIMTMP   ?= $(CURDIR)/.simtmp
 # where tools/setup_open_pdks.sh installed Magic and the PDK (used by the layout targets)
 OPENEDA       ?= $(HOME)/openeda
 
-.PHONY: reproduce pdk cic synth smoke ideal stepcheck comparator analog-corners layout-tg-mf tg-mf-ron layout-ota layout-mim layout-comp layout-vcm layout-top-compact layout-clkgen layout-levelshift layout-adc-top tile-check tile-loop tile-sndr clean
+.PHONY: reproduce pdk cic synth smoke ideal stepcheck comparator analog-corners layout-tg-mf tg-mf-ron layout-ota layout-mim layout-comp layout-vcm layout-top-compact layout-clkgen layout-levelshift layout-adc-top tile-check tile-loop tile-sndr tile-gl ota-noise clean
 reproduce: pdk cic synth smoke ideal   ## everything that runs in a few minutes
 	@echo "reproduce: OK"
 
@@ -78,6 +78,12 @@ tile-loop: pdk                             ## extracted tile modulator, closed-l
 
 tile-sndr: pdk                             ## extracted tile, 4096-point SNDR run (no wire R, Gear solver): about 70 minutes, not part of reproduce. Writes results/top_sndr_pexp_tt_remake.json, does not overwrite the shipped run
 	SKY130PR=$(SKY130PR) TAG=_remake python3 layout/tile2x2/pex/tb_top_sndr.py pexp tt 27 3.3 4096
+
+tile-gl:                                 ## replay the tile bitstream through the hardened decimator netlist (gate level, sky130_fd_sc_hd functional models) and compare with the RTL and the Python model; needs SC_HD_CELLS and iverilog, not part of CI
+	bash layout/tile2x2/gl/run_gl.sh
+
+ota-noise: pdk                               ## small-signal .noise of the integrator OTA at tt, ss, 110 C (about 2 minutes, needs SKY130PR)
+	for a in "tt 27" "ss 27" "tt 110"; do SKY130PR=$(SKY130PR) python3 layout/ota/noise/ota_noise.py $$a || exit 1; done
 
 clean:
 	rm -rf .simtmp results/cic/sim.vvp
