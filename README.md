@@ -86,6 +86,10 @@ transistor-level FFT verification, the decimator in open RTL, and (planned) layo
 
 The modulator alone (without the decimator and level shifters) was submitted as a block proposal to the Chipalooza Challenge #4 (separate public repository `chipalooza4-dsm-modulator`, closed on 23 Nov 2026); it was not selected to continue. That entry describes the first floorplan (`layout/top/`, 0.061 mm2); this repository contains the later tight floorplan and the integrated chip, which are not part of that entry. `docs/chipalooza4_modulator_proposal/` holds the proposal as submitted.
 
+## Use of AI tools, disclosed
+
+Claude Sonnet 5.5 (Anthropic, free account) was used in this project and in the paper for the scripts, simulation runs, analysis and drafting of the repository and the text. The author is responsible for the content.
+
 ## Open tools and PDK
 
 | | Version |
