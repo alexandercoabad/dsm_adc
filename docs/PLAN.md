@@ -1,6 +1,6 @@
 # Plan to a valid SMACD 2027 entry
 
-> **Update 24 Nov 2026:** this plan was written on 18-19 Nov. The whole-ADC GDS, DRC, LVS, extraction and post-layout runs it lists as missing now exist (root `README.md` status and checklist, `reports/layout_signoff/SUMMARY.md`). Since then (2 Dec 2026) the repository is public and the CI workflow and container have run green on GitHub (run #3). Still open: wire-resistance and noise/mismatch simulation, paper submission. The table below is the 19 Nov state and is kept for the record.
+> **Update 24 Nov 2026:** this plan was written on 18-19 Nov. The whole-ADC GDS, DRC, LVS, extraction and post-layout runs it lists as missing now exist (root `README.md` status and checklist, `reports/layout_signoff/SUMMARY.md`). Since then (2 Dec 2026) the repository is public and the CI workflow and container have run green on GitHub (latest `ci` run #39). Still open: wire-resistance and noise/mismatch simulation, paper submission. The table below is the 19 Nov state and is kept for the record.
 
 Deadline: **19 Feb 2027** (paper on EasyChair + public repository). Written 18 Nov 2026 (updated 19 Nov): about 13 weeks.
 Source of requirements: the Open-Source Design Challenge call (PDF in the project files). **I could not open the SMACD paper-guidelines page
