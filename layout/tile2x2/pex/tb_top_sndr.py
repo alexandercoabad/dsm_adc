@@ -15,7 +15,7 @@ DIV = int(os.environ.get('TSTEP_DIV', '50'))   # time step = T/DIV
 # LEAK=1e10 adds the 10 Gohm out-g resistor of the SMACD testbench.  The tile has none; WITHOUT it ngspice stops at 80.57 us (clock fall of cycle 82): see SNDR_NOTES.md   # time step = T/DIV; the ff corner needs 100 (see AUDIO.md)
 def run(kind='pexp', corner='tt', temp=27, vdd=3.3, N=4096, A=0.4, vref=0.8, f=1.024e6, fin_bin=7, start=int(os.environ.get('START', '64'))):
     T = 1/f; fin = fin_bin*f/N; ncyc = N + start
-    inc = os.path.join(HERE, {'pexp': 'tile_pex_pruned.spice', 'pexn': 'tile_pexn_pruned.spice'}[kind])   # pexn = the same netlist without ad/as/pd/ps
+    inc = os.environ.get('NETLIST') or os.path.join(HERE, {'pexp': 'tile_pex_pruned.spice', 'pexn': 'tile_pexn_pruned.spice'}[kind])   # pexn = the same netlist without ad/as/pd/ps
     b = f".include {inc}\nVdda vdda 0 {vdd}\nVclk clk 0 PULSE(0 {vdd} 0 {T/400:.3g} {T/400:.3g} {T/2 - T/400:.6g} {T:.6g})\n"
     b += f"Bvin vin 0 V = v(vcm) + {A}*sin(2*3.14159265358979*{fin:.9g}*time)\nBvrp vrp 0 V = v(vcm) + {vref}\nBvrn vrn 0 V = v(vcm) - {vref}\n" + (f"Rleak out g {os.environ['LEAK']}\n" if os.environ.get('LEAK') else "")
     b += f"Xd vdda 0 clk vin vrp vrn vcm q qb g out dsm_top_pex\n.options reltol=1e-4 vntol=1e-7 {os.environ.get('SOLVEROPT', '')}\n.control\nsave v(q) v(out)\ntran {T/DIV:.6g} {ncyc*T:.6g} 0 {T/DIV:.6g}\nwrdata OUT v(q) v(out)\n.endc\n"

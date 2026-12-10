@@ -7,7 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, os.path.jo
 corner, temp, vdd = (sys.argv[1], float(sys.argv[2]), float(sys.argv[3])) if len(sys.argv) > 3 else ('tt', 27.0, 3.3)
 f, vref, hold, vins = 1.024e6, 0.8, 24, (0.0, 0.3, -0.4); T = 1 / f
 pts = ','.join(f"{k*hold*T:.9g},{l},{(k+1)*hold*T-2e-9:.9g},{l}" for k, l in enumerate(vins))
-b = f".include {os.path.join(HERE, 'tile_pex_pruned.spice')}\nVdda vdda 0 {vdd}\nVclk clk 0 PULSE(0 {vdd} 0 {T/400:.3g} {T/400:.3g} {T/2 - T/400:.6g} {T:.6g})\n"
+b = f".include {os.environ.get('NETLIST') or os.path.join(HERE, 'tile_pex_pruned.spice')}\nVdda vdda 0 {vdd}\nVclk clk 0 PULSE(0 {vdd} 0 {T/400:.3g} {T/400:.3g} {T/2 - T/400:.6g} {T:.6g})\n"
 b += f"Bvin vin 0 V = v(vcm) + pwl(time,{pts})\nBvrp vrp 0 V = v(vcm) + {vref}\nBvrn vrn 0 V = v(vcm) - {vref}\n"
 if os.environ.get('LEAK'): b += f"Rleak out g {os.environ['LEAK']}\n"
 b += "Xd vdda 0 clk vin vrp vrn vcm q qb g out dsm_top_pex\n"
