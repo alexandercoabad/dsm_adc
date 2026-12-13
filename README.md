@@ -255,6 +255,7 @@ Same architecture (1st-order SC delta-sigma, 2nd-order CIC, OSR 128, 4 kHz band,
 | INL | not compared (the thesis figures may contain typing errors) | about +/-1.1 LSB10, at a 1-LSB measurement floor (33 DC levels, ideal comparator and clock) |
 | DNL | not compared (same reason) | step DNL 0.03 LSB (a slope check, not code-width DNL) |
 | Power | 2.7 mW average, 29.4 mW peak | not measured |
+| Integrator op-amp | folded cascode with an inverting second stage, 1.5 pF compensation (after Yap), gain at least 60 dB, UGBW 22 MHz (thesis Ch. 6.15) | self-biased inverter OTA, 42 dB, UGBW 151 to 409 MHz (a different amplifier) |
 
 The thesis INL/DNL values are deliberately not compared; no noise, mismatch or parasitics are included in the numbers here. The other thesis numbers are from its Chapter 6.
 
