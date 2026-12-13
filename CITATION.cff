@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this design, please cite it as below."
+title: "Delta-sigma ADC with CIC decimator on Sky130, built with open tools"
+authors:
+  - family-names: "Abad"
+    given-names: "Alexander Co"
+repository-code: "https://github.com/alexandercoabad/dsm_adc"
+license: Apache-2.0
+keywords: [delta-sigma, ADC, Sky130, Tiny Tapeout, open-source]

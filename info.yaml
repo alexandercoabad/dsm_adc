@@ -52,7 +52,7 @@ pinout:
   ua[0]: "vin: analog input, centred on vcm"
   ua[1]: "vrp: positive reference"
   ua[2]: "vrn: negative reference"
-  ua[3]: "vcm: common-mode reference"
+  ua[3]: "vcm: on-chip common-mode (replica output), measure only"
   ua[4]: "clk3v3: 1.024 MHz modulator clock, 3.3 V swing"
   ua[5]: "probe: integrator output (out)"
 

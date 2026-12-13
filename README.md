@@ -9,6 +9,24 @@ Entry to the SMACD 2027 Open-Source Design Challenge. Tiny Tapeout design `tt_um
 > **Not done:** thermal noise of the whole loop at transistor level (the integrator OTA alone was run as a small-signal `.noise`: 6.1 uV rms over 1 Hz-4 kHz input-referred, about 18 uV at the modulator input, a 84 dB limit; `layout/ota/noise/`), supply-wire drop beyond a fixed offset (VDD -65 mV, VGND +26 mV on the whole tile: 59.37 dB, `layout/tile2x2/pex/SUPPLY_DROP.md`; the current-dependent part and the clock generator's pulsed current are not simulated), mismatch beyond what two sets of 8 whole-loop runs of the extracted tile resolve (PDK per-device model: 52.8 to 60.9 dB, mean 57.5, SD 2.5; assumed 20 mV um gate offsets: 54.9 to 60.2 dB, mean 58.3; no-mismatch run 59.5; `layout/tile2x2/pex/MISMATCH_MC.md`; no global process variation, one corner), the decimator's own wiring and clock tree beyond the assumed 5 fF / 30 fF on the level-shifter outputs (the extracted shifters are included, `layout/tile2x2/pex/gate_loads/`), ESD, decimator power-up sequencing with the real supplies (a zero-delay gate-level replay of the tile bitstream through the hardened decimator netlist matches the RTL and the Python model on all 4098 clocks and starts from unknown flip-flop states, `layout/tile2x2/gl/`), and any silicon measurement. Done on the tile in simulation (single runs, several dB of spread): no-resistor SNDR 59.5 dB with the Gear solver, supply rejection 40.5 dB at 2.75 kHz, SNDR at -3/-6/-20/-40 dBFS 62.6/56.4/39.4/8.5 dB, 17-point INL (gain error -0.66 %, max 2.3 LSB10 at a 2-LSB resolution), idle-tone check, matched junction-area controls at SS/FF, sf/fs/110 C, 1 and 10 kohm source resistance, and a paired wire-resistance statistic (8 tones: mean +1.6 dB, 95 % interval -1.6 to +4.8 dB, so no degradation above about 1.6 dB; a 2.5 mV input offset is the only identified effect). Details: `layout/tile2x2/pex/SNDR_NOTES.md`, `layout/tile2x2/pex/CORNERS_SOURCE_Z.md`, `layout/tile2x2/pex_rc/wr_stat/README.md`.
 > Sections below the line are the SMACD README of the earlier floorplans (modulator-only and adc_top versions): their layout numbers (modulator 320.4 x 129.2 um, `adc_top` 532.9 x 172.8 um, SNDR 60.2 dB, 1599 fF) describe those floorplans, not the tile.
 
+## Claims and where to check them
+
+| Claim | Command or file | Expected result |
+|---|---|---|
+| Tile is DRC clean (Magic and the official KLayout deck), no met5, flat LVS matches, 6 injected faults are detected | `make tile-check` (about 3 min); `layout/tile2x2/check/README.md` | `TILE CHECK: PASS`, 5577 devices, 2802 nets |
+| Tiny Tapeout precheck | GitHub Actions `gds` run #102; `reports/tt_precheck/results_run102.md` | 19 of 19 tests |
+| Extracted modulator closes the loop at three corners | `make tile-loop` (about 3 min) | bit density 0.50 / 0.688 / 0.25 at tt, ss, ff |
+| SNDR of the extracted modulator (single runs, several dB of run-to-run spread) | `make tile-sndr` (about 70 min); `layout/tile2x2/pex/results/top_sndr_pexp_tt_r1e10.json`, `top_sndr_pexp_tt_noleak_gear.json`, `SNDR_NOTES.md` | 56.4 dB (10 GOhm on the input), 59.5 dB (no resistor, Gear) |
+| Wire resistance does not degrade the SNDR by more than about 1.6 dB | `layout/tile2x2/pex_rc/wr_stat/`, `layout/tile2x2/pex_rc/README.md` | mean +1.6 dB, 95 % interval -1.6 to +4.8 dB (8 paired tones) |
+| Mismatch (two sets of 8 whole-loop runs) | `layout/tile2x2/pex/MISMATCH_MC.md`, `run_mm_pdk_queue.sh`, `results/mmpdk_summary.json` | PDK model: 52.8 to 60.9 dB, mean 57.5; no-mismatch run 59.5 |
+| Supply-wire drop (fixed offsets) | `layout/tile2x2/pex/SUPPLY_DROP.md`, `run_ir.sh` | 59.37 dB |
+| Integrator OTA noise (small signal) | `make ota-noise` (about 2 min); `layout/ota/noise/README.md` | 6.1 uV rms, 1 Hz to 4 kHz |
+| Decimator is bit exact against the Python model, and the hardened netlist matches the RTL on a tile bitstream | `make reproduce`; `make tile-gl` (needs the sky130_fd_sc_hd cells and `iverilog`, not in CI) | 0 mismatches, 4098 clocks |
+| Everything above except the long runs reproduces on a clean machine | `.github/workflows/ci.yml` (latest run #39, commit c33dbed) | four jobs green |
+| What is not covered | status block above; paper section "Limitations and Conclusion" | no silicon, no whole-loop transistor-level noise, no ESD |
+
+How to test the tile on a bench: `docs/BRINGUP.md`.
+
 ## The tile
 
 | Item | Value |
@@ -16,7 +34,7 @@ Entry to the SMACD 2027 Open-Source Design Challenge. Tiny Tapeout design `tt_um
 | Tile | Tiny Tapeout 2x2 with VAPWR (`tt_analog_2x2_3v3`, 319.24 x 225.76 um = 0.0721 mm2, blocks use 57 %) |
 | Contents | modulator blocks (clkgen, vcm replica, 6 transmission gates, Cs/Ci array, inverter OTA, StrongARM comparator), 2 level shifters, CIC2 decimator macro |
 | Routing | own grid router `layout/tile2x2/top_route.py` (met3/met4 only, no met5), power stripes VGND/VDPWR/VAPWR on met4 at x = 296-310 um |
-| Analog pins | ua[0] vin, ua[1] vrp, ua[2] vrn, ua[3] vcm, ua[4] 3.3 V clock (1.024 MHz), ua[5] probe of the integrator output (`out`; connecting an instrument loads the node) |
+| Analog pins | ua[0] vin, ua[1] vrp, ua[2] vrn, ua[3] vcm (made on the chip by the replica, about 1.63 V; read it, do not drive it), ua[4] 3.3 V clock (1.024 MHz), ua[5] probe of the integrator output (`out`; connecting an instrument loads the node) |
 | Digital pins | uo_out[7:0] and uio_out[1:0]: 10-bit code at 8 kS/s (code = 512 + 640 x vin); unused uio_out/uio_oe tied to VGND |
 | Supplies | VAPWR 3.3 V (modulator), VDPWR 1.8 V (decimator), VGND |
 | Bias | no bias resistor and no `g` pin: the integrator input node `g` is internal and floating. 24-clock power-up runs recover from g = 0 V and 3.3 V. With the default solver ngspice stops at 80.6 us ("timestep too small"), so most SNDR figures below hold `g` with 10 Gohm to `out`; with `method=gear` the full 4160-clock tile run completes with no resistor (59.5 dB, bit density 0.498) and leaks of 1 and 100 Tohm leave the first 400 bits identical, so the stall is numerical. Leakage that sets `g` on silicon is not modelled (`layout/tile2x2/pex/SNDR_NOTES.md`) |

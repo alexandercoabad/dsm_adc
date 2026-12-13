@@ -4,7 +4,7 @@ A first-order, single-bit switched-capacitor delta-sigma modulator (3.3 V, self-
 
 ## How to test
 
-Apply 3.3 V to VAPWR and 1.8 V to VDPWR. Drive ua[4] with a 1.024 MHz, 3.3 V clock, ua[1]/ua[2]/ua[3] with the reference and common-mode voltages, and ua[0] with the input. Read the code on uo_out[7:0] and uio_out[1:0].
+Apply 3.3 V to VAPWR and 1.8 V to VDPWR. Drive ua[4] with a 1.024 MHz, 3.3 V clock. ua[3] is the common-mode voltage made on the chip (a self-biased replica, about 1.63 V in simulation): measure it, do not drive it. Set ua[1] to vcm + 0.8 V and ua[2] to vcm - 0.8 V, and drive ua[0] with the input around vcm. Read the code on uo_out[7:0] and uio_out[1:0].
 
 ## Checks
 
@@ -12,4 +12,4 @@ DRC (Magic and the official KLayout deck), flat LVS with fault-injected negative
 
 ## External hardware
 
-A bench supply or source for each analog pin (vin, vrp, vrn, vcm, a 3.3 V 1.024 MHz clock). No bias resistor is used: the integrator input node is internal and floating; in simulation it settles to the same range from both start states and a full-length no-resistor run works with the Gear solver, but its leakage on silicon is not modelled (see docs/TT_PORT_NOTES.md).
+A bench supply or source for each analog pin (vin, vrp, vrn, a 3.3 V 1.024 MHz clock; vcm is made on the chip and only measured). No bias resistor is used: the integrator input node is internal and floating; in simulation it settles to the same range from both start states and a full-length no-resistor run works with the Gear solver, but its leakage on silicon is not modelled (see docs/TT_PORT_NOTES.md).
