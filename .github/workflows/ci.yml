@@ -33,4 +33,5 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: find . -name '*.sh' -exec chmod +x {} +   # zip uploads lose the executable bit
+      - run: docker pull ubuntu:24.04 && docker inspect --format='base image digest {{index .RepoDigests 0}}' ubuntu:24.04   # copy this into the Dockerfile FROM line to pin it
       - run: docker build -t smacd-dsm . && docker run --rm -v $PWD:/work -w /work smacd-dsm make reproduce
