@@ -104,6 +104,8 @@ transistor-level FFT verification, the decimator in open RTL, and (planned) layo
 
 The modulator alone (without the decimator and level shifters) was submitted as a block proposal to the Chipalooza Challenge #4 (separate public repository `chipalooza4-dsm-modulator`, closed on 23 Nov 2026); it was not selected to continue. That entry describes the first floorplan (`layout/top/`, 0.061 mm2); this repository contains the later tight floorplan and the integrated chip, which are not part of that entry. `docs/chipalooza4_modulator_proposal/` holds the proposal as submitted.
 
+What this entry adds to the Chipalooza one: the decimator and level shifters, the Tiny Tapeout 2x2 tile (319.24 x 225.76 um) with its extracted-tile checks, the whole-loop mismatch runs, the OTA noise run, the gate-level replay of the tile bitstream, the CI workflow and the paper.
+
 ## Use of AI tools, disclosed
 
 Claude Sonnet 5.5 (Anthropic, free account) was used in this project and in the paper for the scripts, simulation runs, analysis and drafting of the repository and the text. The author is responsible for the content.
@@ -201,7 +203,9 @@ Order of work and what each step must not break:
 
 ## Fabrication route
 
-The design is in Sky130A. For the IHP open-source MPW run it would have to be ported to SG13G2 or SG13CMOS5L: device sizes and thick-oxide supplies (3.3 V analog, 1.8 V digital here), MIM capacitors, DRC/LVS decks and the IHP padframe. This port is not done. The chip is 0.092 mm2 (532.9 x 172.8 um), well below the 5 mm2 limit.
+The design is in Sky130A. For the IHP open-source MPW run it would have to be ported to SG13G2 or SG13CMOS5L: device sizes and thick-oxide supplies (3.3 V analog, 1.8 V digital here), MIM capacitors, DRC/LVS decks and the IHP padframe. This port is not done. The chip is 0.092 mm2 (532.9 x 172.8 um), well below the 5 mm2 limit. The Tiny Tapeout tile is 0.072 mm2 (319.24 x 225.76 um), before any IHP padframe, which is the part of the 5 mm2 that this design does not yet account for.
+
+Conditions on the Open Silicon Award (call page updated 10 Dec 2026): 5 packaged chips and 5 bare dies, delivered only to a legal entity the team is affiliated with (never a private person), subject to export-control and sanctions checks; the receiving team publishes measurements within 12 months and presents them at a later SMACD. One presenter must attend SMACD 2027 in Seville in person (14 to 17 June 2027). The IHP port steps and what is unchecked are in `docs/IHP_PORT_PLAN.md`.
 
 ## License
 

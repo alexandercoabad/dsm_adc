@@ -38,3 +38,9 @@ everything marked "check" is still from memory and must be verified before any w
 
 Verified (doc, 26 Nov 2026): 1.2 V thin-oxide and 3.3 V thick-oxide modules; 5 thin plus 2 thick aluminium metals (2 and 3 um) and a MIM layer; LVS device names nmos, nmosHV, pmos, pmosHV, cmim; DRC in Magic and KLayout, LVS in KLayout, PEX in Magic, KLayout and Calibre.
 Not verified: Lmin and Vth of the HV devices, MIM density and voltage rating, the simulator model set, the padframe of the target run.
+
+## Award conditions that affect the port (call page, updated 10 Dec 2026)
+- Fabrication is in an IHP open-source MPW run (SG13G2 or SG13CMOS5L, as the run requires). A winning Sky130 design is taped out only after the authors port it; the PDK plays no part in judging.
+- The design must fit in 5 mm2 including the IHP padframe. The Sky130 tile is 0.072 mm2, so the area budget is not the risk; the pad ring, ESD and the thick-oxide 3.3 V devices are (all unchecked here).
+- Chips go to a legal entity the team is affiliated with, not to a person, after export-control and sanctions checks. The affiliation (the university) must agree before the winners are announced.
+- The receiving team publishes measurements within 12 months and presents them at a later SMACD. No measurement exists today.
