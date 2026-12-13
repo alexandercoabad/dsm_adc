@@ -12,7 +12,7 @@ Entry to the SMACD 2027 Open-Source Design Challenge. Tiny Tapeout design `tt_um
 ## Layout
 Link to 3D viewer: https://gds-viewer.tinytapeout.com/?model=https://alexandercoabad.github.io/dsm_adc/tinytapeout.oas&pdk=sky130A
 
-<img width="1199" height="654" alt="Screenshot 2026-12-13 at 12 57 38 PM" src="https://github.com/user-attachments/assets/e79b9e13-082a-420f-b7a0-e1869fc2fdb1" />
+![Tile layout in the Tiny Tapeout 3D viewer](figures/tt_viewer_layout.png)
 
 
 
