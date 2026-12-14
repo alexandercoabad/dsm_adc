@@ -113,7 +113,13 @@ transistor-level FFT verification, the decimator in open RTL, and (planned) layo
 
 The modulator alone (without the decimator and level shifters) was submitted as a block proposal to the Chipalooza Challenge #4 (separate public repository `chipalooza4-dsm-modulator`, closed on 23 Nov 2026); it was not selected to continue. That entry describes the first floorplan (`layout/top/`, 0.061 mm2); this repository contains the later tight floorplan and the integrated chip, which are not part of that entry. `docs/chipalooza4_modulator_proposal/` holds the proposal as submitted.
 
+A second Chipalooza #4 entry, a programmable-gain inverter amplifier co-authored with I. R. Sta Rita (who also co-authored v1) (public repository `Chipalooza4`, 3.3 V thick-oxide, 8 gain codes), was selected to continue. It is a different design with a different purpose, not a converter. It shares the self-biased inverter core with this entry (same topology), and both descend from the v1 Tiny Tapeout amplifier, which is joint work. The 3.3 V device sizes and the other modifications of the core used here were made by A. C. Abad. Nothing else is shared: the modulator, decimator, level shifters, tile and all results of this entry are not part of that project, and none of the amplifier's results are used here.
+
 What this entry adds to the Chipalooza one: the decimator and level shifters, the Tiny Tapeout 2x2 tile (319.24 x 225.76 um) with its extracted-tile checks, the whole-loop mismatch runs, the OTA noise run, the gate-level replay of the tile bitstream, the CI workflow and the paper.
+
+## Acknowledgment
+
+Thanks to I. R. Sta Rita, co-author of the v1 amplifier and of the Chipalooza #4 amplifier entry.
 
 ## Use of AI tools, disclosed
 
