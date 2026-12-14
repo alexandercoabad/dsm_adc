@@ -2,6 +2,8 @@
 
 # Delta-sigma ADC with CIC decimator on Sky130, built with open tools
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25172428.svg)](https://doi.org/10.5281/zenodo.25172428)
+
 Entry to the SMACD 2027 Open-Source Design Challenge. Tiny Tapeout design `tt_um_alexandercoabad_dsm_adc` (2x2 analog tile, 3.3 V, Sky130A).
 
 > **Status (28 Nov 2026): the submitted design is the routed Tiny Tapeout 2x2 tile** (`gds/tt_um_alexandercoabad_dsm_adc.gds`, 319.24 x 225.76 um): 1st-order switched-capacitor delta-sigma modulator (3.3 V), two 3.3 V to 1.8 V level shifters and the hardened CIC2 decimator macro (1.8 V) in one GDS, routed on met3/met4 only. Nothing here is silicon-proven, and the design is **not** sent to the Tiny Tapeout shuttle of 30 Nov 2026.
