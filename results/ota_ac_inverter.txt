@@ -1,0 +1,5 @@
+inverter tt 27 3.3 {'gain_dB': 42.9, 'gbw_MHz': 96.43, 'pm_deg': 86.6, 'Idd_uA': 486.6}
+inverter ss 125 3.0 {'gain_dB': 42.5, 'gbw_MHz': 58.55, 'pm_deg': 86.8, 'Idd_uA': 276.4}
+inverter ff -40 3.6 {'gain_dB': 42.6, 'gbw_MHz': 158.82, 'pm_deg': 86.5, 'Idd_uA': 896.4}
+inverter sf 27 3.3 {'gain_dB': 43.2, 'gbw_MHz': 92.8, 'pm_deg': 86.6, 'Idd_uA': 461.1}
+inverter fs 27 3.3 {'gain_dB': 42.6, 'gbw_MHz': 100.2, 'pm_deg': 86.6, 'Idd_uA': 506.7}

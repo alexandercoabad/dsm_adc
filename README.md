@@ -29,6 +29,7 @@ Link to 3D viewer: https://gds-viewer.tinytapeout.com/?model=https://alexanderco
 | Wire resistance does not degrade the SNDR by more than about 1.6 dB | `layout/tile2x2/pex_rc/wr_stat/`, `layout/tile2x2/pex_rc/README.md` | mean +1.6 dB, 95 % interval -1.6 to +4.8 dB (8 paired tones) |
 | Mismatch (two sets of 8 whole-loop runs) | `layout/tile2x2/pex/MISMATCH_MC.md`, `run_mm_pdk_queue.sh`, `results/mmpdk_summary.json` | PDK model: 52.8 to 60.9 dB, mean 57.5; no-mismatch run 59.5 |
 | Supply-wire drop (fixed offsets) | `layout/tile2x2/pex/SUPPLY_DROP.md`, `run_ir.sh` | 59.37 dB |
+| Integrator OTA open loop: gain, GBW, phase margin, current (unity-feedback bench, 4 pF load, five corners) | `python3 analog/ota_ac_inverter.py` (about 15 s); `results/ota_ac_inverter.txt` | gain 42.5 to 43.2 dB, phase margin 86.5 to 86.8 deg, GBW 59 to 159 MHz, 276 to 896 uA (the paper's 151 to 409 MHz unity-gain frequency is from the earlier sub-block bench with a different load, not from this one) |
 | Integrator OTA noise (small signal) | `make ota-noise` (about 2 min); `layout/ota/noise/README.md` | 6.1 uV rms, 1 Hz to 4 kHz |
 | Decimator is bit exact against the Python model, and the hardened netlist matches the RTL on a tile bitstream | `make reproduce`; `make tile-gl` (needs the sky130_fd_sc_hd cells and `iverilog`, not in CI) | 0 mismatches, 4098 clocks |
 | Everything above except the long runs reproduces on a clean machine | `.github/workflows/ci.yml` (latest run #39, commit c33dbed) | four jobs green |
