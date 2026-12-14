@@ -6,6 +6,8 @@ export SKY130PR ?= $(PDK_DIR)
 export SIMTMP   ?= $(CURDIR)/.simtmp
 # where tools/setup_open_pdks.sh installed Magic and the PDK (used by the layout targets)
 OPENEDA       ?= $(HOME)/openeda
+# zip uploads and some archive tools drop the executable bit; the layout targets call the scripts directly
+_ := $(shell find $(CURDIR) -name '*.sh' ! -perm -u+x -exec chmod u+x {} + 2>/dev/null)
 
 .PHONY: reproduce pdk cic synth smoke ideal stepcheck comparator analog-corners layout-tg-mf tg-mf-ron layout-ota layout-mim layout-comp layout-vcm layout-top-compact layout-clkgen layout-levelshift layout-adc-top tile-check tile-loop tile-sndr tile-gl ota-noise clean
 reproduce: pdk cic synth smoke ideal   ## everything that runs in a few minutes
