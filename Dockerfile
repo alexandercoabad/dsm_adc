@@ -1,7 +1,7 @@
 # Pinned tool environment for the SMACD 2027 entry (Ubuntu 24.04 packages + Sky130 built from pinned commits).
 # Build: docker build -t smacd-dsm .   Run: docker run --rm -v $PWD:/work -w /work smacd-dsm make reproduce
-# base image digest: see the 'base image digest' line in the CI container job and append @sha256:<digest> to the FROM line below (not pinned yet)
-FROM ubuntu:24.04
+# Base image pinned to the digest that ubuntu:24.04 had on 14 Dec 2026 (printed by the CI container job).
+FROM ubuntu:24.04@sha256:168a88cc61bdd95c8f871e3903d4e0a525e340c2b28a70dadd6d1503ecc7c391
 ENV DEBIAN_FRONTEND=noninteractive
 RUN apt-get update && apt-get install -y --no-install-recommends \
     git ca-certificates build-essential make python3 python3-numpy python3-scipy python3-matplotlib \
